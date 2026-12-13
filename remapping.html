@@ -1,24 +1,28 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Autonomous mapping and remapping | Chaeree Park</title>
-<meta name="description" content="Chaeree Park, machine learning engineer at Bear Robotics. Autonomous mapping and remapping">
-<link rel="stylesheet" href="style.css?v=12">
+<meta name="description" content="Mobile robots learn which areas to explore and when to revisit them to correct a map.">
+<link rel="stylesheet" href="style.css?v=folio1">
+<script defer src="script.js?v=folio1"></script>
 </head><body id="top">
-<header><a class="brand" href="index.html">Chaeree Park<span>.</span></a>
-<nav><a href="index.html#projects">Projects</a><a href="index.html#publications">Publications</a><a href="cv.html">CV</a></nav></header>
+<header><nav aria-label="Main"><a class="brand" href="index.html"><strong>Chaeree</strong> Park</a>
+<a href="index.html">about</a>
+<a href="index.html#publications">publications</a>
+<a href="projects.html" aria-current="page">projects</a>
+<a href="cv.html">vitae</a></nav></header>
 <main>
 <article>
-<a href="index.html#projects">← Projects</a>
-<h1>Autonomous mapping and remapping</h1>
-<p class="role">Bear Robotics · Mar 2025 – present</p>
+<a href="projects.html">← All projects</a>
+<h1>Autonomous mapping and remapping</h1><p class="role">Bear Robotics · Mar 2025 – present</p>
 <p>Revisiting a location can correct a map, but every detour costs time. How can a robot decide when a second visit is worth the trip?</p>
-<!-- Optional media: <img src="media/remapping.jpg" alt="Describe the experiment"> -->
-<h2>Approach</h2>
-<p>I built a goal-selection policy using behavior cloning and reinforcement learning. I developed the simulation, trained the policy and integrated it with the navigation and SLAM systems.</p>
-<h2>Results</h2>
-<p>In Gazebo, the policy reduced both mapping time and trajectory error compared with a rule-based baseline. I also tested regional remapping on a physical robot and worked with a product manager on the beta workflow.</p>
+<figure><div class="media" role="img" aria-label="A robot revisits part of a mapped area. The dashed line shows the planned route and the orange point marks the return goal."><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" aria-hidden="true"><rect x="0" y="0" width="480" height="270" fill="#f6f8fa" rx="0"/><path d="M0 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M30 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M60 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M90 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M120 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M150 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M180 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M210 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M240 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M270 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M300 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M330 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M360 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M390 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M420 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M450 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M480 0v270" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 0h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 30h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 60h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 90h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 120h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 150h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 180h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 210h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 240h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 270h480" fill="none" stroke="#dfe7ef" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><rect x="239" y="98" width="72" height="72" fill="#f8dfcf" rx="0"/><path d="M28 229V32H451V231H28 M125 32V143H78 M125 142v45 M232 32V150 M333 229V179 M331 32V94 M385 134H450" fill="none" stroke="#263c55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" /><path d="M70 189V72H180V175Q180 200 206 200H275V75H394V193H334V135H275" fill="none" stroke="#a0b7ce" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/><path d="M70 189V72H180V175Q180 200 206 200H275V75H394V193H334V135H275" fill="none" stroke="#1566af" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" class="trace" pathLength="1"/><circle cx="70" cy="189" r="18" fill="#263c55"/><circle cx="70" cy="189" r="14" fill="white"/><circle cx="70" cy="189" r="8" fill="#1566af"/><path d="M70 189l18 -13" fill="none" stroke="#1566af" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><circle cx="275" cy="135" r="10" fill="#d65c36"/><g class="blink"><circle cx="275" cy="135" r="5" fill="white"/></g><text x="274" y="259" fill="#d65c36" font-size="17" font-family="Arial" text-anchor="middle">Revisit region</text></svg></div>
+<figcaption>Illustration · A robot revisits part of a mapped area. The dashed line shows the planned route and the orange point marks the return goal.</figcaption>
+<button type="button" data-toggle>Pause illustration</button>
+</figure>
+<h2>Approach</h2><p>I built a goal-selection policy using behavior cloning and reinforcement learning. I developed the simulation, trained the policy and integrated it with the navigation and SLAM systems.</p>
+<h2>Results</h2><p>In Gazebo, the policy reduced both mapping time and trajectory error compared with a rule-based baseline. I also tested regional remapping on a physical robot and worked with a product manager on the beta workflow.</p>
 
 <a class="next" href="proprioception.html">Next · Sim-to-real learning for soft robots →</a>
 </article>

@@ -1,24 +1,28 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadruped locomotion | Chaeree Park</title>
-<meta name="description" content="Chaeree Park, machine learning engineer at Bear Robotics. Quadruped locomotion">
-<link rel="stylesheet" href="style.css?v=12">
+<meta name="description" content="Three reinforcement learning algorithms for simulated walking.">
+<link rel="stylesheet" href="style.css?v=folio1">
+<script defer src="script.js?v=folio1"></script>
 </head><body id="top">
-<header><a class="brand" href="index.html">Chaeree Park<span>.</span></a>
-<nav><a href="index.html#projects">Projects</a><a href="index.html#publications">Publications</a><a href="cv.html">CV</a></nav></header>
+<header><nav aria-label="Main"><a class="brand" href="index.html"><strong>Chaeree</strong> Park</a>
+<a href="index.html">about</a>
+<a href="index.html#publications">publications</a>
+<a href="projects.html" aria-current="page">projects</a>
+<a href="cv.html">vitae</a></nav></header>
 <main>
 <article>
-<a href="index.html#projects">← Projects</a>
-<h1>Quadruped locomotion</h1>
-<p class="role">KAIST · Robotics and Artificial Intelligence Lab · Jul – Aug 2020</p>
+<a href="projects.html">← All projects</a>
+<h1>Quadruped locomotion</h1><p class="role">KAIST · Robotics and Artificial Intelligence Lab · Jul – Aug 2020</p>
 <p>How do different reinforcement learning algorithms approach the same quadruped locomotion task?</p>
-<!-- Optional media: <img src="media/locomotion.jpg" alt="Describe the experiment"> -->
-<h2>Approach</h2>
-<p>During my internship with Prof. Jemin Hwangbo, I implemented PPO, SAC and TD3 in RaiSim.</p>
-<h2>Results</h2>
-<p>I evaluated the three algorithms in simulation, comparing an on-policy approach with two off-policy approaches.</p>
+<figure><div class="media" role="img" aria-label="Diagonal leg pairs alternate during a trot. This illustration shows the gait, not a recorded policy rollout."><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" aria-hidden="true"><rect x="0" y="0" width="480" height="270" fill="#f6f8fa" rx="0"/><path d="M35 218H445" fill="none" stroke="#cad5e0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><g class="ground"><path d="M50 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M82 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M114 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M146 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M178 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M210 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M242 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M274 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M306 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M338 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M370 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M402 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M434 221l-12 12" fill="none" stroke="#cad5e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></g><g class="stride2"><path d="M152 91l-36 62 36 62" fill="none" stroke="#91a8c0" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" /><circle cx="116" cy="153" r="11" fill="#91a8c0"/><circle cx="152" cy="215" r="8" fill="#91a8c0"/></g><g class="stride"><path d="M314 91l-36 62 36 62" fill="none" stroke="#91a8c0" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" /><circle cx="278" cy="153" r="11" fill="#91a8c0"/><circle cx="314" cy="215" r="8" fill="#91a8c0"/></g><rect x="117" y="48" width="228" height="60" fill="#263c55" rx="16"/><rect x="329" y="59" width="49" height="30" fill="#1566af" rx="6"/><circle cx="365" cy="74" r="6" fill="#fff"/><g class="stride"><path d="M152 91l-36 62 36 62" fill="none" stroke="#263c55" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" /><circle cx="116" cy="153" r="11" fill="#1566af"/><circle cx="152" cy="215" r="8" fill="#263c55"/></g><g class="stride2"><path d="M314 91l-36 62 36 62" fill="none" stroke="#263c55" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" /><circle cx="278" cy="153" r="11" fill="#1566af"/><circle cx="314" cy="215" r="8" fill="#263c55"/></g><circle cx="152" cy="89" r="14" fill="#1566af"/><circle cx="314" cy="89" r="14" fill="#1566af"/><path d="M188 26H280M270 17L280 26L270 35" fill="none" stroke="#1566af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /></svg></div>
+<figcaption>Illustration · Diagonal leg pairs alternate during a trot. This illustration shows the gait, not a recorded policy rollout.</figcaption>
+<button type="button" data-toggle>Pause illustration</button>
+</figure>
+<h2>Approach</h2><p>During my internship with Prof. Jemin Hwangbo, I implemented PPO, SAC and TD3 in RaiSim.</p>
+<h2>Evaluation</h2><p>I evaluated the three algorithms in simulation, comparing an on-policy approach with two off-policy approaches.</p>
 
 <a class="next" href="capstone.html">Next · Autonomous ball collection →</a>
 </article>

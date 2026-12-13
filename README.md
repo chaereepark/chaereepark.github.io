@@ -1,9 +1,9 @@
 # Chaeree Park
 
-[Academic portfolio](https://chaereepark.github.io/) · [CV](https://chaereepark.github.io/cv.html)
+[Homepage](https://chaereepark.github.io/) · [Projects](https://chaereepark.github.io/projects.html) · [CV](https://chaereepark.github.io/cv.html)
 
-Open index.html directly for a local preview. Each project has its own HTML file. Edit the short description in index.html and the project narrative in the linked file. Update publication entries in both index.html and cv.html.
+Static HTML, CSS and JavaScript. No build step. The layout takes inspiration from [Mayank Mittal](https://mayankm96.github.io/) and [al-folio](https://github.com/alshedivat/al-folio).
 
-To add a photo, put the file in media/ and uncomment the image in its project page. Replace the alt text with a description. For a video, use a public link or insert `<video controls preload="metadata" src="media/demo.mp4"></video>`. To use a portrait, replace terrain.svg in index.html and add alt text.
+Each project has a permanent HTML page. Update the corresponding entry in projects.html and any featured entry in index.html when changing a title. Keep publication lists in index.html and cv.html synchronized.
 
-No build step or third-party scripts are required.
+The six animated illustrations are conceptual. They contain no fleet logs or internal measurements. Public video previews use YouTube thumbnails with Google Sites and inline illustration fallbacks. To replace an illustration with an approved photo, put the asset under media/ and replace the figure contents with an image and caption. Update the listing thumbnail as well.
