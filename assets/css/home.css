@@ -139,6 +139,7 @@ h2 { margin: 0; font-family: var(--serif); font-size: 28px; font-weight: 600; }
 .area { scroll-margin-top: 84px; }
 .area + .area { margin-top: 40px; }
 .area-head { margin: 0; padding: 12px 0 4px; border-top: 1.5px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 18px; font-weight: 600; line-height: 1.3; }
+.area-focus { margin-right: auto; padding: 1px 7px; border: 1px solid currentColor; border-radius: 4px; font-family: var(--mono); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .area-count { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; font-weight: 400; color: var(--muted); }
 .area.proprio .area-head { color: var(--area-proprio); }
 .area.scene .area-head { color: var(--area-scene); }
