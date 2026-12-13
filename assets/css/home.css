@@ -249,6 +249,10 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
 .portfolio-group h3 { margin: 0; border-top: 1.5px solid var(--ink); padding: 16px 0 2px; font: 600 25px/1.25 var(--serif); color: var(--ink); }
 .portfolio-group + .portfolio-group { margin-top: 44px; }
 .portfolio-group li[id] { scroll-margin-top: 20px; }
+.research-tag { display: inline-block; margin-left: 3px; padding: 2px 7px; border: 1px solid currentColor; border-radius: 4px; font-weight: 500; line-height: 1.4; }
+.research-tag.planning { color: var(--area-planning); }
+.research-tag.scene { color: var(--area-scene); }
+.research-tag.proprio { color: var(--area-proprio); }
 .selected .card { grid-template-columns: minmax(0, 31%) minmax(0, 1fr); padding: 26px 0; }
 .selected .card-title { font-size: 24px; }
 .selected .desc { font-size: 16px; }
