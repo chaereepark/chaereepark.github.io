@@ -40,15 +40,15 @@
 
       <div class="trigger">
 
-        <a class="page-link" href="index.html">about</a>
+        <a class="page-link" href="index.html">About</a>
 
-        <a class="page-link" href="projects.html">projects</a>
+        <a class="page-link" href="projects.html">Projects</a>
 
-        <a class="page-link" href="publications.html">publications</a>
+        <a class="page-link" href="publications.html">Publications</a>
 
-        <a class="page-link" href="activities.html">activities</a>
+        <a class="page-link" href="activities.html">Activities</a>
 
-        <a class="page-link" href="cv.html">vitae</a>
+        <a class="page-link" href="cv.html">CV</a>
 
       </div>
     </nav>
@@ -62,31 +62,31 @@
         <div class="post">
 
   <header class="post-header">
-    <h1 class="post-title">projects</h1>
+    <h1 class="post-title">Projects</h1>
     <h5 class="post-description"></h5>
   </header>
 
   <article class="post-content projects clearfix">
 <section class="topic" id="planning">
-<h3>Learning-based planning and control</h3>
+<h3>Learning-Based Planning and Control</h3>
 <ul class="work-list">
-<li><a href="remapping.html"><span class="media-slot" data-media="remapping"><img loading="lazy" src="media/frontiers.gif" alt="Frontier selection with a learned policy and a nearest-frontier baseline."></span><span><strong>Autonomous Mapping and Regional Remapping</strong><span class="summary">Learning when to explore new space and when to revisit a mapped area.</span></span></a></li>
-<li><a href="mppi.html"><span class="media-slot" data-media="mppi"><img loading="lazy" src="media/visibility.gif" alt="Visibility-aware speed control during a turn. This separate experiment illustrates the effect of camera coverage."></span><span><strong>RL-Guided MPPI</strong><span class="summary">Learning control proposals for motion planning. The replay shows a related visibility study.</span></span></a></li>
+<li><a href="remapping.html"><span class="media-slot" data-media="remapping"><img loading="lazy" src="media/frontiers.gif" alt="Frontier selection with a learned policy and a nearest-frontier baseline."></span><span><strong>Autonomous Mapping and Regional Remapping</strong><span class="summary">I trained a policy to choose when a robot should explore new space and when it should revisit a mapped area. I tested it in Gazebo and on a mobile robot, then used driving logs to model sensor drift.</span><span class="read">View project →</span></span></a></li>
+<li><a href="mppi.html"><span class="media-slot" data-media="mppi"><img loading="lazy" src="media/visibility.gif" alt="Visibility-aware speed control during a turn."><span class="credit">Related visibility study</span></span><span><strong>RL-Guided MPPI</strong><span class="summary">I studied how a learned policy can guide the trajectories sampled by a local motion planner. I tested tight turns and goals behind the robot, where reversing may be necessary.</span><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
 <section class="topic" id="scene">
-<h3>Scene understanding and spatial intelligence</h3>
+<h3>Scene Understanding and Spatial Intelligence</h3>
 <ul class="work-list">
-<li><a href="vision-language.html"><span class="media-slot" data-media="vision-language"><span>Camera view at a stop</span></span><span><strong>On-Device Vision-Language Models</strong><span class="summary">Identifying why a mobile robot stopped from a single camera image.</span></span></a></li>
-<li><a href="semantic-mapping.html"><span class="media-slot" data-media="semantic-mapping"><span>Annotated floor map</span></span><span><strong>Semantic Mapping and Automatic Annotation</strong><span class="summary">Projecting visual observations onto a map to identify and outline obstacles.</span></span></a></li>
-<li><a href="trays.html"><span class="media-slot" data-media="trays"><img loading="lazy" src="media/trays.png" alt="Challenging examples for tray classification."></span><span><strong>Tray Perception and MLOps</strong><span class="summary">Recognizing objects on delivery trays under changes in lighting and camera position.</span></span></a></li>
+<li><a href="vision-language.html"><span class="media-slot" data-media="vision-language"><span>Camera view at a stop</span></span><span><strong>On-Device Vision-Language Models</strong><span class="summary">I fine-tuned a vision–language model to identify what stopped a robot from a single camera frame. I evaluated the quantized model and measured inference time while the robot was driving.</span><span class="read">View project →</span></span></a></li>
+<li><a href="semantic-mapping.html"><span class="media-slot" data-media="semantic-mapping"><span>Annotated floor map</span></span><span><strong>Semantic Mapping and Automatic Annotation</strong><span class="summary">I combined image segmentation, depth estimates and robot poses to place obstacles on a floor map. I compared the resulting outlines with human annotations to identify where automatic labeling could reduce manual edits.</span><span class="read">View project →</span></span></a></li>
+<li><a href="trays.html"><span class="media-slot" data-media="trays"><img loading="lazy" src="media/trays.png" alt="Challenging examples for tray classification."></span><span><strong>Tray Perception and MLOps</strong><span class="summary">Reflections, droplets and objects near the rim can confuse an empty-tray detector. I built tools to review field errors and used these difficult cases to update the training data and evaluate the classifier.</span><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
 <section class="topic" id="interaction">
-<h3>Proprioception and physical interaction</h3>
+<h3>Proprioception and Physical Interaction</h3>
 <ul class="work-list">
-<li><a href="anomalies.html"><span class="media-slot" data-media="anomalies"><img loading="lazy" src="media/contact.png" alt="Motor signals recorded during reverse contact."></span><span><strong>Collision and Driving Anomaly Detection</strong><span class="summary">Using commanded motion and sensor feedback to detect unexpected contact.</span></span></a></li>
-<li><a href="proprioception.html"><span class="media-slot" data-media="proprioception"><span>Soft robot experiment</span><img loading="lazy" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.remove()"></span><span><strong>Sim-to-Real Adaptation of Soft Robot Proprioception</strong><span class="summary">Estimating body shape and detecting contact using embedded sensors.</span><small>Soft Robotics 2025 · ICCAS 2022</small></span></a></li>
+<li><a href="anomalies.html"><span class="media-slot" data-media="anomalies"><img loading="lazy" src="media/contact.png" alt="Motor signals recorded during reverse contact."></span><span><strong>Collision and Driving Anomaly Detection</strong><span class="summary">I used motor signals to detect contact while a robot was reversing. I trained a temporal model on normal driving data and examined wheel slip and repeated false alarms in field logs.</span><span class="read">View project →</span></span></a></li>
+<li><a href="proprioception.html"><span class="media-slot" data-media="proprioception"><span>Soft robot experiment</span><img loading="lazy" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.remove()"></span><span><strong>Sim-to-Real Adaptation of Soft Robot Proprioception</strong><span class="summary">I aligned simulated and physical sensor readings without paired examples to estimate how a soft robot bends. On random motions, our model reduced shape estimation error by about 67% relative to an LSTM trained only in simulation.</span><small>Soft Robotics 2025 · ICCAS 2022</small><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
 </article>

@@ -35,15 +35,15 @@
 
       <div class="trigger">
 
-        <a class="page-link" href="index.html">about</a>
+        <a class="page-link" href="index.html">About</a>
 
-        <a class="page-link" href="projects.html">projects</a>
+        <a class="page-link" href="projects.html">Projects</a>
 
-        <a class="page-link" href="publications.html">publications</a>
+        <a class="page-link" href="publications.html">Publications</a>
 
-        <a class="page-link" href="activities.html">activities</a>
+        <a class="page-link" href="activities.html">Activities</a>
 
-        <a class="page-link" href="cv.html">vitae</a>
+        <a class="page-link" href="cv.html">CV</a>
 
       </div>
     </nav>
@@ -71,50 +71,61 @@
 <p>I am a machine learning engineer at <a href="https://www.bearrobotics.ai/">Bear Robotics</a> in Seoul. I study how robots sense their own motion, interpret their surroundings and decide where to move next.</p>
 <p>At <a href="https://www.kaist.ac.kr/en/">KAIST</a>, I studied how soft robots can sense their shape without a camera. Today I work on navigation for mobile robots, using field observations to improve simulations and testing learned policies on hardware.</p>
 <section class="news" id="projects">
-<h2>projects</h2>
+<h2>Projects</h2>
 <figure class="research-map">
-<div class="map-scroll"><div class="panels">
-<img src="assets/img/research-map.svg" width="1200" height="680" alt="Seven projects span contact sensing, scene understanding and motion planning. Policies are tested on robots, and field data inform simulated sensor drift.">
-<a href="#interaction" aria-label="Proprioception and physical interaction"></a>
-<a href="#scene" aria-label="Scene understanding and spatial intelligence"></a>
-<a href="#planning" aria-label="Learning-based planning and control"></a>
-</div></div>
-<figcaption><a href="assets/img/research-map.svg">Fig. 1</a> &nbsp; Research overview. Select a column to explore its projects. Signals and paths are schematic.</figcaption>
+<figcaption>Research Overview <span>Choose a project to view details</span></figcaption>
+<div class="overview">
+<div class="area">
+<a class="art" href="#interaction" aria-label="Browse Proprioception projects"><img src="assets/img/research-map.svg" alt=""></a>
+<a class="jump" href="proprioception.html">Soft Robot Sensing <span aria-hidden="true">→</span></a>
+<a class="jump" href="anomalies.html">Collision Detection <span aria-hidden="true">→</span></a>
+</div>
+<div class="area">
+<a class="art" href="#scene" aria-label="Browse Scene Understanding projects"><img src="assets/img/research-map.svg" alt=""></a>
+<a class="jump" href="vision-language.html">Vision–Language Models <span aria-hidden="true">→</span></a>
+<a class="jump" href="semantic-mapping.html">Semantic Mapping <span aria-hidden="true">→</span></a>
+<a class="jump" href="trays.html">Tray Perception <span aria-hidden="true">→</span></a>
+</div>
+<div class="area">
+<a class="art" href="#planning" aria-label="Browse Motion Planning projects"><img src="assets/img/research-map.svg" alt=""></a>
+<a class="jump" href="remapping.html">Autonomous Mapping <span aria-hidden="true">→</span></a>
+<a class="jump" href="mppi.html">RL-Guided MPPI <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<div class="transfer"><img src="assets/img/research-map.svg" alt="Testing learned policies on physical robots and modeling sensor drift from field data in simulation."></div>
 </figure>
 <section class="topic" id="planning">
-<h3>Learning-based planning and control</h3>
+<h3>Learning-Based Planning and Control</h3>
 <ul class="work-list">
-<li><a href="remapping.html"><span class="media-slot" data-media="remapping"><img loading="lazy" src="media/frontiers.gif" alt="Frontier selection with a learned policy and a nearest-frontier baseline."></span><span><strong>Autonomous Mapping and Regional Remapping</strong><span class="summary">Learning when to explore new space and when to revisit a mapped area.</span></span></a></li>
-<li><a href="mppi.html"><span class="media-slot" data-media="mppi"><img loading="lazy" src="media/visibility.gif" alt="Visibility-aware speed control during a turn. This separate experiment illustrates the effect of camera coverage."></span><span><strong>RL-Guided MPPI</strong><span class="summary">Learning control proposals for motion planning. The replay shows a related visibility study.</span></span></a></li>
+<li><a href="remapping.html"><span class="media-slot" data-media="remapping"><img loading="lazy" src="media/frontiers.gif" alt="Frontier selection with a learned policy and a nearest-frontier baseline."></span><span><strong>Autonomous Mapping and Regional Remapping</strong><span class="summary">I trained a policy to choose when a robot should explore new space and when it should revisit a mapped area. I tested it in Gazebo and on a mobile robot, then used driving logs to model sensor drift.</span><span class="read">View project →</span></span></a></li>
+<li><a href="mppi.html"><span class="media-slot" data-media="mppi"><img loading="lazy" src="media/visibility.gif" alt="Visibility-aware speed control during a turn."><span class="credit">Related visibility study</span></span><span><strong>RL-Guided MPPI</strong><span class="summary">I studied how a learned policy can guide the trajectories sampled by a local motion planner. I tested tight turns and goals behind the robot, where reversing may be necessary.</span><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
 <section class="topic" id="scene">
-<h3>Scene understanding and spatial intelligence</h3>
+<h3>Scene Understanding and Spatial Intelligence</h3>
 <ul class="work-list">
-<li><a href="vision-language.html"><span class="media-slot" data-media="vision-language"><span>Camera view at a stop</span></span><span><strong>On-Device Vision-Language Models</strong><span class="summary">Identifying why a mobile robot stopped from a single camera image.</span></span></a></li>
-<li><a href="semantic-mapping.html"><span class="media-slot" data-media="semantic-mapping"><span>Annotated floor map</span></span><span><strong>Semantic Mapping and Automatic Annotation</strong><span class="summary">Projecting visual observations onto a map to identify and outline obstacles.</span></span></a></li>
-<li><a href="trays.html"><span class="media-slot" data-media="trays"><img loading="lazy" src="media/trays.png" alt="Challenging examples for tray classification."></span><span><strong>Tray Perception and MLOps</strong><span class="summary">Recognizing objects on delivery trays under changes in lighting and camera position.</span></span></a></li>
+<li><a href="vision-language.html"><span class="media-slot" data-media="vision-language"><span>Camera view at a stop</span></span><span><strong>On-Device Vision-Language Models</strong><span class="summary">I fine-tuned a vision–language model to identify what stopped a robot from a single camera frame. I evaluated the quantized model and measured inference time while the robot was driving.</span><span class="read">View project →</span></span></a></li>
+<li><a href="semantic-mapping.html"><span class="media-slot" data-media="semantic-mapping"><span>Annotated floor map</span></span><span><strong>Semantic Mapping and Automatic Annotation</strong><span class="summary">I combined image segmentation, depth estimates and robot poses to place obstacles on a floor map. I compared the resulting outlines with human annotations to identify where automatic labeling could reduce manual edits.</span><span class="read">View project →</span></span></a></li>
+<li><a href="trays.html"><span class="media-slot" data-media="trays"><img loading="lazy" src="media/trays.png" alt="Challenging examples for tray classification."></span><span><strong>Tray Perception and MLOps</strong><span class="summary">Reflections, droplets and objects near the rim can confuse an empty-tray detector. I built tools to review field errors and used these difficult cases to update the training data and evaluate the classifier.</span><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
 <section class="topic" id="interaction">
-<h3>Proprioception and physical interaction</h3>
+<h3>Proprioception and Physical Interaction</h3>
 <ul class="work-list">
-<li><a href="anomalies.html"><span class="media-slot" data-media="anomalies"><img loading="lazy" src="media/contact.png" alt="Motor signals recorded during reverse contact."></span><span><strong>Collision and Driving Anomaly Detection</strong><span class="summary">Using commanded motion and sensor feedback to detect unexpected contact.</span></span></a></li>
-<li><a href="proprioception.html"><span class="media-slot" data-media="proprioception"><span>Soft robot experiment</span><img loading="lazy" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.remove()"></span><span><strong>Sim-to-Real Adaptation of Soft Robot Proprioception</strong><span class="summary">Estimating body shape and detecting contact using embedded sensors.</span><small>Soft Robotics 2025 · ICCAS 2022</small></span></a></li>
+<li><a href="anomalies.html"><span class="media-slot" data-media="anomalies"><img loading="lazy" src="media/contact.png" alt="Motor signals recorded during reverse contact."></span><span><strong>Collision and Driving Anomaly Detection</strong><span class="summary">I used motor signals to detect contact while a robot was reversing. I trained a temporal model on normal driving data and examined wheel slip and repeated false alarms in field logs.</span><span class="read">View project →</span></span></a></li>
+<li><a href="proprioception.html"><span class="media-slot" data-media="proprioception"><span>Soft robot experiment</span><img loading="lazy" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.remove()"></span><span><strong>Sim-to-Real Adaptation of Soft Robot Proprioception</strong><span class="summary">I aligned simulated and physical sensor readings without paired examples to estimate how a soft robot bends. On random motions, our model reduced shape estimation error by about 67% relative to an LSTM trained only in simulation.</span><small>Soft Robotics 2025 · ICCAS 2022</small><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
 </section>
-<section class="news"><h2>experience</h2>
-<ul class="work-list">
-<li class="position"><span class="media-slot" data-media="bear"><img loading="lazy" src="media/sim-real.gif" alt="Map reconstruction in simulation and on a physical robot."></span><span><strong>Bear Robotics</strong><small>Feb 2025 – present</small>Machine Learning Engineer · Mobile robot navigation and perception</span></li>
-<li class="position"><span class="media-slot" data-media="tefa"><span>Manipulator test rig</span></span><span><strong>TEFA Robotics</strong><small>Jan – May 2024</small>Research Intern · Force and torque estimation for industrial robots</span></li>
-<li class="position"><span class="media-slot" data-media="lab"><span>Soft robot test rig</span></span><span><strong>KAIST Biorobotics Lab</strong><small>Mar 2021 – Jul 2023</small>Graduate Researcher · Soft robot proprioception with Prof. Jung Kim. Co-author of a study on knee proprioception (UR 2023).</span></li>
-<li class="position"><span class="media-slot" data-media="rail"><span>Quadruped in RaiSim</span></span><span><strong>KAIST Robotics and Artificial Intelligence Lab</strong><small>Jul – Aug 2020</small>Research Intern · Quadruped locomotion in RaiSim with Prof. Jemin Hwangbo</span></li>
+<section class="news compact"><h2>Experience</h2><ul class="affiliations">
+<li><img loading="lazy" src="https://www.jointips.or.kr/data/file/team/2038883238_0sBL9SaN_blue_logo.png" alt="" onerror="this.style.visibility='hidden'"><span><strong>Bear Robotics</strong> · Machine Learning Engineer</span><small>Feb 2025 – Present</small></li>
+<li><img loading="lazy" src="https://d3fz21mhsj2acn.cloudfront.net/companies/logo/tefa-robotics.webp" alt="" onerror="this.style.visibility='hidden'"><span><strong>TEFA Robotics</strong> · Research Intern</span><small>Jan – May 2024</small></li>
+<li><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/KAIST_logo.svg" alt="" onerror="this.style.visibility='hidden'"><span><strong>KAIST Biorobotics Lab</strong> · Graduate Researcher</span><small>Mar 2021 – Jul 2023</small></li>
+<li><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/KAIST_logo.svg" alt="" onerror="this.style.visibility='hidden'"><span><strong>KAIST Robotics and AI Lab</strong> · Research Intern</span><small>Jul – Aug 2020</small></li>
 </ul></section>
-<section class="news"><h2>education</h2>
-<ul class="work-list">
-<li class="position"><span class="media-slot" data-media="ms"><span>Thesis presentation</span></span><span><strong>KAIST</strong><small>Mar 2021 – Feb 2023</small>M.S. in Mechanical Engineering · Advisor Prof. Jung Kim</span></li>
-<li class="position"><span class="media-slot" data-media="bs"><span>KAIST campus</span></span><span><strong>KAIST</strong><small>Sep 2016 – Feb 2021</small>B.S. in Mechanical Engineering</span></li>
+<section class="news compact"><h2>Education</h2><ul class="affiliations">
+<li><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/KAIST_logo.svg" alt="" onerror="this.style.visibility='hidden'"><span><strong>KAIST</strong> · M.S. in Mechanical Engineering</span><small>Mar 2021 – Feb 2023</small></li>
+<li><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/KAIST_logo.svg" alt="" onerror="this.style.visibility='hidden'"><span><strong>KAIST</strong> · B.S. in Mechanical Engineering</span><small>Sep 2016 – Feb 2021</small></li>
 </ul></section>
 </article>
 
