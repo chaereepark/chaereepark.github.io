@@ -182,12 +182,16 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
 .list { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
 .list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .list.exp li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
-.item-title { font-size: 16px; font-weight: 600; line-height: 1.45; }
-.list.exp .item-title { font-family: var(--serif); font-size: 18px; }
+.item-title { font-family: var(--serif); font-size: 17.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.list.exp .item-title { font-size: 18px; }
 .item-sub { margin-top: 2px; font-size: 14px; color: var(--muted); }
 .item-sub b { color: var(--ink); }
 .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 600; }
+.links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--mono); font-size: 13px; }
+.links a::before { content: "["; color: var(--muted); }
+.links a::after { content: "]"; color: var(--muted); }
+.links a:hover { text-decoration: none; }
+.links a:hover::before, .links a:hover::after { color: var(--link-hover); }
 .stack { margin-top: 20px; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-2); }
 .stack b { color: var(--ink); }
 
