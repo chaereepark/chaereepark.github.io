@@ -226,3 +226,23 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
   .portrait { max-width: 200px; }
   .nav-right, .nav-links { gap: 6px 18px; }
 }
+
+.research-questions { margin: 14px 0 0; padding: 0 0 0 1.2em; font-size: 17px; line-height: 1.45; }
+.research-questions li::marker { color: var(--area-proprio); }
+.research-questions li:nth-child(2)::marker { color: var(--area-scene); }
+.research-questions li:nth-child(3)::marker { color: var(--area-planning); }
+.research-questions a { display: inline-block; color: var(--ink-2); padding: 5px 0; text-underline-offset: 3px; }
+.research-questions span { color: var(--link); margin-left: 4px; }
+.overview { position: relative; padding-bottom: 42px; }
+.overview-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: absolute; inset: 0; }
+.overview-links a, .mobile-overview a { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; text-align: center; font: 500 14px/1.4 var(--mono); }
+.overview-links a > span, .mobile-overview a > span:last-child { padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
+.overview-links a:hover, .mobile-overview a:hover { text-decoration: none; }
+.overview-links a:is(:hover,:focus-visible) > span, .mobile-overview a:is(:hover,:focus-visible) > span:last-child { background: var(--chip-bg); }
+.mobile-overview { display: none; }
+@media (max-width: 860px) {
+  .mobile-overview { display: block; margin: auto; max-width: 400px; }
+  .research-questions { font-size: 16px; }
+  .research-questions a { padding: 9px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
