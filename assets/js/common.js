@@ -1,39 +1,6 @@
-document.querySelectorAll('a.abstract').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault()
-    const box = document.querySelector(link.hash)
-    link.setAttribute('aria-expanded', String(box.classList.toggle('open')))
-  })
-})
-const menu = document.querySelector('label[for="nav-trigger"]')
-menu.addEventListener('keydown', event => {
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault()
-    menu.click()
-  }
-})
-const toggle = document.getElementById('nav-trigger')
-function syncMenu() {
-  menu.setAttribute('aria-expanded', String(toggle.checked))
-}
-function closeMenu() {
-  toggle.checked = false
-  syncMenu()
-}
-toggle.addEventListener('change', syncMenu)
-window.addEventListener('pageshow', syncMenu)
-document.querySelectorAll('.site-nav a').forEach(link => link.addEventListener('click', closeMenu))
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && toggle.checked) {
-    closeMenu()
-    menu.focus()
-  }
-})
-
-// Keep replay controls separate from project links and preserve the original GIF.
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('img[src$=".gif"]').forEach(img => {
-  const host = img.closest('.study, .work-list li')
+  const host = img.closest('.study, .project-list > li')
   if (!host) return
   function setup() {
     if (!img.naturalWidth) return
@@ -44,6 +11,7 @@ document.querySelectorAll('img[src$=".gif"]').forEach(img => {
     still.height = img.naturalHeight
     still.setAttribute('role', 'img')
     still.setAttribute('aria-label', img.alt)
+    still.className = img.className
     img.after(still)
     const button = document.createElement('button')
     button.type = 'button'

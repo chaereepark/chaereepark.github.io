@@ -1,0 +1,70 @@
+/* Secondary pages use the home page type scale and both color themes. */
+.page { max-width: 920px; line-height: 1.6; overflow-wrap: anywhere; }
+.page h1 { font-size: clamp(34px, 5vw, 46px); line-height: 1.13; text-wrap: balance; }
+.page h2 { font-size: 25px; line-height: 1.25; margin: 36px 0 12px; }
+.page p, .page li { color: var(--body); }
+.page p { margin: 12px 0; }
+.page hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.page :target { scroll-margin-top: 24px; }
+.page .links a, .back, .jump-list a, .page summary { text-decoration: underline; text-underline-offset: 3px; }
+.jump-list, .cv-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; }
+.jump-list { margin: 22px 0; font-size: 15px; }
+.catalog { max-width: 1040px; }
+.catalog .area-head { margin: 0; font: 600 19px/1.35 var(--sans); }
+.catalog .card-title { text-wrap: pretty; }
+.catalog .project-list > li { position: relative; }
+.catalog .area-name { min-width: 0; }
+.catalog .area-head { flex-wrap: wrap; justify-content: flex-start; gap: 6px 12px; }
+.catalog .area-count { margin-left: auto; }
+.jobs, .bibliography { padding: 0; margin: 32px 0; list-style: none; border-top: 1.5px solid var(--ink); }
+.jobs > li, .bibliography > li { border-bottom: 1px solid var(--line); padding: 24px 0; }
+.jobs > li { display: grid; grid-template-columns: 78px 1fr auto; align-items: start; gap: 18px; }
+.jobs img { width: 78px; height: 44px; object-fit: contain; padding: 5px; background: white; border-radius: 4px; }
+.jobs h2, .bibliography .title { margin: 0 0 5px; font-size: 22px; }
+.jobs .when { white-space: nowrap; }
+.jobs p, .job-role, .bibliography .author, .bibliography .periodical { font-size: 15px; margin: 4px 0; }
+.job-role { font-weight: 600; }
+.bibliography .title a { color: var(--ink); }
+.bibliography .author, .bibliography .periodical { display: block; }
+.bibliography .periodical { color: var(--muted); }
+.bibliography li:first-child > div { display: flex; flex-direction: row-reverse; gap: 20px; }
+.bibliography li:first-child .bibtwo { flex: 1; }
+.bibliography .bibone { display: block; width: 152px; height: auto; }
+.bibliography details { margin-top: 10px; font-size: 15px; }
+.bibliography summary { cursor: pointer; color: var(--link); }
+.detail { max-width: 812px; }
+.detail h1 { margin: 14px 0; }
+.detail article { font-size: 17px; margin-top: 30px; }
+.detail .jump-list { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 40px; }
+.detail .study { margin: 24px 0 32px; }
+.study img, .study canvas { width: 100%; height: auto; display: block; }
+.study figcaption { color: var(--muted); margin-top: 8px; font-size: 15px; }
+.media-slot, .detail .slot { display: grid; place-items: center; text-align: center; color: var(--muted); background: var(--slot-bg); aspect-ratio: 16/7; margin: 24px 0; font-size: 15px; }
+.motion { font: 500 13px var(--sans); padding: 9px 14px; margin: 10px 0; color: var(--link); background: var(--surface); border: 1px solid var(--btn-line); border-radius: 5px; cursor: pointer; }
+.catalog .motion { margin: 0 0 16px; }
+.page [hidden] { display: none !important; }
+.cv-heading { justify-content: space-between; }
+.cv-heading button { cursor: pointer; font-family: var(--sans); }
+.vita ul, .vita ol { padding-left: 22px; }
+.vita li { margin: 7px 0; }
+.vita ol > li { margin: 16px 0; }
+.vita hr + h2 { margin-top: 0; }
+@media (max-width: 650px) {
+  .jobs > li { grid-template-columns: 58px 1fr; gap: 6px 12px; }
+  .jobs img { width: 58px; grid-row: span 2; }
+  .jobs .when { grid-column: 2; }
+  .jobs h2, .bibliography .title { font-size: 20px; }
+  .bibliography li:first-child > div { flex-direction: column-reverse; gap: 12px; }
+  .catalog .area-head { font-size: 18px; }
+  .detail article { font-size: 16px; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --ink: black; --body: black; --bg: white; --link: black; --muted: #444; }
+  .skip, .site-header, .site-footer, .cv-heading button, .motion, .jump-list { display: none; }
+  main.wrap { max-width: none; margin: 0; padding: 0; font-size: 10.5pt; line-height: 1.35; }
+  .page h1 { font-size: 23pt; }
+  .page h2 { font-size: 14pt; margin: 14pt 0 5pt; break-after: avoid; }
+  .page hr { margin: 10pt 0; }
+  .vita ul, .vita ol, .vita li, .vita ol > li { margin-block: 5pt; }
+  .vita li { break-inside: avoid; }
+}
