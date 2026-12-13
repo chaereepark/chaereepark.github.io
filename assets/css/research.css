@@ -36,3 +36,8 @@ ul.work-list { list-style: none; padding: 0; margin: 0; }
   .media-slot { font-size: 12px; min-height: 70px; }
 }
 @media print { .panels { min-width: 0; } }
+
+.study { margin: 20px auto 34px; }
+.study img { display: block; width: 100%; height: auto; }
+.study figcaption { font: 14px/1.5 Arial, sans-serif; color: #45565e; text-align: left; margin-top: 8px; }
+.media-slot img { object-fit: contain; background: white; }
