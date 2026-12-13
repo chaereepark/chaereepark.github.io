@@ -35,7 +35,7 @@ section h2,.next,body>footer{border-top:1px solid var(--line);padding-top:17px}
 details{font-size:14px;margin-top:5px}
 details p{padding-top:8px}
 .media{display:block;position:relative;overflow:hidden;background:#f6f8fa;aspect-ratio:16/9}
-.media img,.diagram{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .media img{background:white}
 .play{position:absolute;right:6px;bottom:6px;color:white;background:#000b;font:13px Arial;padding:5px 9px}
 figure{margin:23px auto 28px;max-width:610px}
@@ -47,21 +47,6 @@ article h2{font-size:21px;margin-bottom:8px}
 body>footer{margin:48px auto 25px;justify-content:space-between;font-size:14px;color:var(--muted)}
 .cv~section .row{grid-template-columns:160px 1fr}
 .cv~#publications .row{grid-template-columns:65px 1fr}
-figure .trace{stroke-dasharray:1;animation:route 6s linear infinite}
-@keyframes route{0%{stroke-dashoffset:1}85%,100%{stroke-dashoffset:0}}
-figure .blink{animation:pulse 2s ease-in-out infinite alternate}
-@keyframes pulse{to{opacity:.18}}
-figure .scan,figure .sweep,figure .tray,figure .ground{animation:move 4s linear infinite}
-figure .scan{--x:395px}figure .sweep{--x:0px;--y:161px;animation-direction:alternate;animation-duration:2.6s}
-figure .tray{--x:208px;animation:classify 4s ease-in-out infinite}
-@keyframes classify{0%,32%,100%{transform:translateX(0)}50%,82%{transform:translateX(208px)}}
-figure .ground{--x:-32px;animation-duration:.6s}
-@keyframes move{to{transform:translate(var(--x),var(--y,0px))}}
-figure .stride,figure .stride2{transform-box:fill-box;transform-origin:70% 7%;animation:walk 1.3s linear infinite}
-figure .stride2{animation-delay:-.65s}
-@keyframes walk{0%,100%{transform:rotate(-14deg)}25%{transform:translateY(4px)}50%{transform:rotate(14deg)}75%{transform:translateY(-16px)}}
-figure.paused .diagram *{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){figure:not(.playing) .diagram *{animation-play-state:paused}}
 @media(max-width:600px){
 main{padding-top:25px}nav{gap:14px;justify-content:flex-start;font-size:15px}nav .brand{width:100%}
 h1,article h1{font-size:29px}.portrait{margin:0 0 10px 14px;width:29%}
@@ -70,4 +55,5 @@ h1,article h1{font-size:29px}.portrait{margin:0 0 10px 14px;width:29%}
 .cv~section .row,.cv~#publications .row{grid-template-columns:1fr;gap:4px}
 }
 @media(max-width:440px){.paper{grid-template-columns:1fr}.paper .media{max-width:240px}.play{font-size:11px}}
-@media print{body{font-size:11pt}main{width:100%;padding:0}header,body>footer,button,.next{display:none}h2{break-after:avoid;margin:12px 0 8px}.row{break-inside:avoid}.row p{font-size:10pt}.diagram *{animation:none!important}}
+@media print{body{font-size:11pt}main{width:100%;padding:0}header,body>footer,button,.next{display:none}h2{break-after:avoid;margin:12px 0 8px}.row{break-inside:avoid}.row p{font-size:10pt}}
+[hidden]{display:none!important}
