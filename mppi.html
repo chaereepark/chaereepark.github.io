@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-  <title>Chaeree Park | Sensorless force and torque estimation</title>
-  <meta name="description" content="Chaeree Park. Sensorless force and torque estimation">
+  <title>Chaeree Park | RL-Guided MPPI</title>
+  <meta name="description" content="Chaeree Park. RL-Guided MPPI">
 
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
@@ -41,6 +41,8 @@
 
         <a class="page-link" href="index.html">about</a>
 
+        <a class="page-link" href="projects.html">projects</a>
+
         <a class="page-link" href="index.html#publications">publications</a>
 
         <a class="page-link" href="activities.html">activities</a>
@@ -59,15 +61,21 @@
         <div class="post">
 
   <header class="post-header">
-    <h1 class="post-title" style="line-height:1.15">Sensorless force and torque estimation</h1>
-    <h5 class="post-description">TEFA Robotics</h5>
+    <h1 class="post-title">RL-Guided MPPI</h1>
+    <h5 class="post-description"></h5>
   </header>
 
   <article class="post-content projects clearfix">
-<p><em>Duration</em> &nbsp; January – May 2024</p>
-<p>During my internship at TEFA Robotics, I developed a model to estimate the three components of force and three components of torque at the end effector of a FANUC industrial arm.</p>
+<p>Using a learned policy to propose control sequences for local motion planning.</p>
 
-<p>I used robot dynamics to select motor current and joint state signals. A spatiotemporal Transformer modeled how the measurements varied across joints and over time, allowing the model to estimate the wrench without a dedicated force and torque sensor.</p>
+<h4>Control proposals</h4>
+<p>I studied how learned control sequences affect the trajectories sampled by model predictive path integral control (MPPI).</p>
+
+<h4>Turning and reversing</h4>
+<p>I evaluated cases where a mobile robot needs to turn in a confined space or move toward a goal behind it.</p>
+
+<h4>Related study · Visibility-aware control</h4>
+<p>In a separate simulation study, I examined how the visible area of a depth camera affects speed selection near obstacles.</p>
 
 <p><a href="projects.html">All projects</a></p>
   </article>

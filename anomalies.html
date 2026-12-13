@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-  <title>Chaeree Park | Collision and driving anomaly detection</title>
-  <meta name="description" content="Chaeree Park. Collision and driving anomaly detection">
+  <title>Chaeree Park | Collision and Driving Anomaly Detection</title>
+  <meta name="description" content="Chaeree Park. Collision and Driving Anomaly Detection">
 
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
@@ -41,6 +41,8 @@
 
         <a class="page-link" href="index.html">about</a>
 
+        <a class="page-link" href="projects.html">projects</a>
+
         <a class="page-link" href="index.html#publications">publications</a>
 
         <a class="page-link" href="activities.html">activities</a>
@@ -59,17 +61,21 @@
         <div class="post">
 
   <header class="post-header">
-    <h1 class="post-title" style="line-height:1.15">Collision and driving anomaly detection</h1>
-    <h5 class="post-description">Bear Robotics</h5>
+    <h1 class="post-title" style="line-height:1.15">Collision and Driving Anomaly Detection</h1>
+    <h5 class="post-description"></h5>
   </header>
 
   <article class="post-content projects clearfix">
-<p><em>Duration</em> &nbsp; January 2026 – present</p>
-<p>An abrupt change in motor torque can occur during a commanded stop or when a robot makes contact with an obstacle. I developed a detector for collisions while reversing and integrated it with the robot’s safety stop in ROS and C++.</p>
+<p>Using commanded motion and sensor feedback to detect unexpected contact.</p>
 
-<p>I also trained a temporal convolutional network on normal driving data. Given a driving command and recent sensor readings, the model predicts how the robot will move. The difference between the prediction and the measured response provides an anomaly score.</p>
+<h4>Collision detection</h4>
+<p>I developed a motor-signal detector for contact during reverse motion and trained a temporal model on normal driving data.</p>
 
-<p>I reviewed false alarms in recorded drives. Checking that sensor readings were current and consistent across channels reduced false alarms in offline tests.</p>
+<h4>Location-aware false alarm suppression</h4>
+<p>I explored whether recurring false alarms at the same locations could be identified in offline data.</p>
+
+<h4>Wheel slip analysis</h4>
+<p>I analyzed driving logs to distinguish wheel slip from a collision or a stalled robot.</p>
 
 <p><a href="projects.html">All projects</a></p>
   </article>

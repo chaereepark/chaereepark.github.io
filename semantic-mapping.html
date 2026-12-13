@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-  <title>Chaeree Park | Quadruped locomotion in RaiSim</title>
-  <meta name="description" content="Chaeree Park. Quadruped locomotion in RaiSim">
+  <title>Chaeree Park | Semantic Mapping and Automatic Annotation</title>
+  <meta name="description" content="Chaeree Park. Semantic Mapping and Automatic Annotation">
 
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
@@ -41,6 +41,8 @@
 
         <a class="page-link" href="index.html">about</a>
 
+        <a class="page-link" href="projects.html">projects</a>
+
         <a class="page-link" href="index.html#publications">publications</a>
 
         <a class="page-link" href="activities.html">activities</a>
@@ -59,16 +61,19 @@
         <div class="post">
 
   <header class="post-header">
-    <h1 class="post-title" style="line-height:1.15">Quadruped locomotion in RaiSim</h1>
-    <h5 class="post-description">KAIST Robotics and Artificial Intelligence Lab</h5>
+    <h1 class="post-title" style="line-height:1.15">Semantic Mapping and Automatic Annotation</h1>
+    <h5 class="post-description"></h5>
   </header>
 
   <article class="post-content projects clearfix">
-<p><em>Duration</em> &nbsp; July – August 2020</p>
-<p>During my research internship with Prof. Jemin Hwangbo, I implemented and evaluated three reinforcement learning algorithms for quadruped locomotion in RaiSim.</p>
+<p>Projecting visual observations onto a map to identify and outline obstacles.</p>
 
-<p>I compared proximal policy optimization (PPO), which learns from fresh trajectories, with soft actor-critic (SAC) and twin delayed deep deterministic policy gradient (TD3), which reuse past transitions from a replay buffer.</p>
-<p><a href="https://github.com/chaereeP/simple_RL_environment">Related PyTorch implementations of PPO and SAC</a></p>
+<h4>Semantic mapping</h4>
+<p>I combined image segmentation, estimated depth and robot poses to locate objects on a two-dimensional map.</p>
+
+<h4>Automatic annotation</h4>
+<p>I compared predicted regions with human annotations to study where automatic labeling can reduce manual map editing.</p>
+
 <p><a href="projects.html">All projects</a></p>
   </article>
 

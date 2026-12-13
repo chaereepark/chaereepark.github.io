@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-  <title>Chaeree Park | Vision-language models for mobile robots</title>
-  <meta name="description" content="Chaeree Park. Vision-language models for mobile robots">
+  <title>Chaeree Park | On-Device Vision-Language Models</title>
+  <meta name="description" content="Chaeree Park. On-Device Vision-Language Models">
 
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
@@ -41,6 +41,8 @@
 
         <a class="page-link" href="index.html">about</a>
 
+        <a class="page-link" href="projects.html">projects</a>
+
         <a class="page-link" href="index.html#publications">publications</a>
 
         <a class="page-link" href="activities.html">activities</a>
@@ -59,17 +61,18 @@
         <div class="post">
 
   <header class="post-header">
-    <h1 class="post-title" style="line-height:1.15">Vision-language models for mobile robots</h1>
-    <h5 class="post-description">Bear Robotics</h5>
+    <h1 class="post-title" style="line-height:1.15">On-Device Vision-Language Models</h1>
+    <h5 class="post-description"></h5>
   </header>
 
   <article class="post-content projects clearfix">
-<p><em>Duration</em> &nbsp; May – August 2026</p>
-<p>A robot waiting for someone to walk past and one blocked by furniture may report the same lack of progress. I fine-tuned SmolVLM2 with LoRA to distinguish these situations from a single image.</p>
+<p>Identifying why a mobile robot stopped from a single camera image.</p>
 
-<p>I evaluated whether the model identified the cause correctly and whether its output could be read by the robot’s software. I repeated the evaluation after quantization.</p>
+<h4>Scene understanding</h4>
+<p>I fine-tuned a vision-language model to distinguish obstacles that can cause similar interruptions in motion.</p>
 
-<p>I ran the vision encoder with RKNN and the language model with RKLLM on an RK3588. Inference slowed considerably while the robot was driving. Profiling traced the delay to CPU scheduling, and addressing it reduced response time on the robot.</p>
+<h4>Onboard inference</h4>
+<p>I evaluated the model after quantization and profiled inference while the robot was driving.</p>
 
 <p><a href="projects.html">All projects</a></p>
   </article>

@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-  <title>Chaeree Park | Autonomous mapping and regional remapping</title>
-  <meta name="description" content="Chaeree Park. Autonomous mapping and regional remapping">
+  <title>Chaeree Park | Autonomous Mapping and Regional Remapping</title>
+  <meta name="description" content="Chaeree Park. Autonomous Mapping and Regional Remapping">
 
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
@@ -41,6 +41,8 @@
 
         <a class="page-link" href="index.html">about</a>
 
+        <a class="page-link" href="projects.html">projects</a>
+
         <a class="page-link" href="index.html#publications">publications</a>
 
         <a class="page-link" href="activities.html">activities</a>
@@ -59,21 +61,21 @@
         <div class="post">
 
   <header class="post-header">
-    <h1 class="post-title" style="line-height:1.15">Autonomous mapping and regional remapping</h1>
-    <h5 class="post-description">Bear Robotics</h5>
+    <h1 class="post-title" style="line-height:1.15">Autonomous Mapping and Regional Remapping</h1>
+    <h5 class="post-description"></h5>
   </header>
 
   <article class="post-content projects clearfix">
-<p><em>Duration</em> &nbsp; March 2025 – present</p>
-<p>I work on two related tasks. In a new building, the robot needs to explore unfamiliar space. When part of the building changes, it needs to revisit that area and correct its map without starting over.</p>
+<p>Learning when to explore new space and when to revisit a mapped area.</p>
 
-<p>I built the simulation and trained a goal-selection policy using behavior cloning and reinforcement learning. The policy ranks candidate destinations along the boundary between mapped and unexplored space. I integrated it with the robot’s navigation and SLAM systems.</p>
+<h4>Frontier selection</h4>
+<p>I trained a policy to select navigation goals along the boundary of explored space and tested it in Gazebo and on a mobile robot.</p>
 
-<p>In Gazebo, I compared the policy with a rule-based planner. I measured exploration time separately from time spent revisiting mapped areas. A shorter final pass can reduce total mapping time even when exploration takes just as long.</p>
+<h4>Prior-map-guided exploration</h4>
+<p>I compared how a prior map affects route choices when the robot starts in a different location or enters a new building.</p>
 
-<p>In the simulated environments I tested, the learned policy reduced mapping time and trajectory error relative to the rule-based baseline. The advantage depended on the starting pose and layout.</p>
-
-<p>I also modeled wheel odometry and gyroscope drift using recorded runs, then checked the simulation against trajectories from other robots. I tested regional remapping on a physical robot.</p>
+<h4>Real-to-sim sensor modeling</h4>
+<p>I modeled odometry and gyroscope drift from recorded trajectories and evaluated the simulation on a separate set of robots.</p>
 
 <p><a href="projects.html">All projects</a></p>
   </article>
