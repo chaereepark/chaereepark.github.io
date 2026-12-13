@@ -12,9 +12,11 @@
   <meta name="description" content="Chaeree Park. Sim-to-real adaptation of soft robot proprioception">
 
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/research.css">
 </head>
 
   <body>
+    <a class="skip" href="#main">Skip to content</a>
 
     <header class="site-header">
 
@@ -25,9 +27,9 @@
         <strong>Chaeree</strong> Park
     </span>
 
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-        <label for="nav-trigger" role="button" tabindex="0" aria-label="Menu">
+        <label for="nav-trigger" role="button" tabindex="0" aria-label="Menu" aria-expanded="false" aria-controls="site-links">
           <span class="menu-icon">
             <svg viewBox="0 0 18 15" width="18px" height="15px">
               <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
@@ -37,11 +39,11 @@
           </span>
         </label>
 
-      <div class="trigger">
+      <div class="trigger" id="site-links">
 
         <a class="page-link" href="index.html">About</a>
 
-        <a class="page-link" href="projects.html">Projects</a>
+        <a class="page-link" aria-current="location" href="projects.html">Projects</a>
 
         <a class="page-link" href="publications.html">Publications</a>
 
@@ -56,7 +58,7 @@
 
 </header>
 
-    <div class="page-content">
+    <main class="page-content" id="main">
       <div class="wrapper">
         <div class="post">
 
@@ -76,13 +78,13 @@
 <p>For random motions on the physical robot, the dual autoencoder reduced the shape estimation error reported in Table 2 by about 67% relative to an LSTM trained only in simulation. Contact detection proved harder to transfer. During obstructed crawling, the reconstruction-based detector reached an F1 score of 1.00 in simulation and 0.32 on the physical robot. Tables 2 and 4 of the <a href="https://doi.org/10.1089/soro.2024.0025">paper</a> report the comparisons.</p>
 <p align="center"><a href="https://youtu.be/ztSxwiQSDug"><img style="vertical-align:middle;max-width:100%" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.hidden=true"></a></p>
 <p>[<a href="https://doi.org/10.1089/soro.2024.0025">Paper</a>] [<a href="https://arxiv.org/abs/2310.14075">arXiv</a>] [<a href="https://youtu.be/ztSxwiQSDug">Video</a>] [<a href="https://github.com/chaereeP/Multivariate-time-series-domain-adaptation">Related domain adaptation code</a>]</p>
-<p><a href="projects.html">All projects</a></p>
+<p class="return"><a href="index.html#interaction">← Proprioception and Physical Interaction</a> · <a href="projects.html">All projects</a></p>
   </article>
 
 </div>
 
       </div>
-    </div>
+    </main>
 
     <footer>
 

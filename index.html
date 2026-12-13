@@ -16,14 +16,15 @@
 </head>
 
   <body>
+    <a class="skip" href="#main">Skip to content</a>
 
     <header class="site-header">
 
   <div class="wrapper">
 
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <input type="checkbox" id="nav-trigger" class="nav-trigger">
-        <label for="nav-trigger" role="button" tabindex="0" aria-label="Menu">
+        <label for="nav-trigger" role="button" tabindex="0" aria-label="Menu" aria-expanded="false" aria-controls="site-links">
           <span class="menu-icon">
             <svg viewbox="0 0 18 15" width="18px" height="15px">
               <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"></path>
@@ -33,9 +34,9 @@
           </span>
         </label>
 
-      <div class="trigger">
+      <div class="trigger" id="site-links">
 
-        <a class="page-link" href="index.html">About</a>
+        <a class="page-link" aria-current="page" href="index.html">About</a>
 
         <a class="page-link" href="projects.html">Projects</a>
 
@@ -52,7 +53,7 @@
 
 </header>
 
-    <div class="page-content">
+    <main class="page-content" id="main">
       <div class="wrapper">
         <div class="post">
 
@@ -73,47 +74,47 @@
 <section class="news" id="projects">
 <h2>Projects</h2>
 <figure class="research-map">
-<figcaption>Research Overview <span>Choose a project to view details</span></figcaption>
+<figcaption>Research Overview <span><a href="#interaction">Skip to project summaries ↓</a></span></figcaption>
 <div class="overview">
 <div class="area">
-<a class="art" href="#interaction" aria-label="Browse Proprioception projects"><img src="assets/img/research-map.svg" alt=""></a>
+<a class="art" href="#interaction" aria-label="Browse Proprioception projects"><img src="assets/img/research-map.svg" alt=""><span>Browse topic ↓</span></a>
 <a class="jump" href="proprioception.html">Soft Robot Sensing <span aria-hidden="true">→</span></a>
 <a class="jump" href="anomalies.html">Collision Detection <span aria-hidden="true">→</span></a>
 </div>
 <div class="area">
-<a class="art" href="#scene" aria-label="Browse Scene Understanding projects"><img src="assets/img/research-map.svg" alt=""></a>
+<a class="art" href="#scene" aria-label="Browse Scene Understanding projects"><img src="assets/img/research-map.svg" alt=""><span>Browse topic ↓</span></a>
 <a class="jump" href="vision-language.html">Vision–Language Models <span aria-hidden="true">→</span></a>
 <a class="jump" href="semantic-mapping.html">Semantic Mapping <span aria-hidden="true">→</span></a>
 <a class="jump" href="trays.html">Tray Perception <span aria-hidden="true">→</span></a>
 </div>
 <div class="area">
-<a class="art" href="#planning" aria-label="Browse Motion Planning projects"><img src="assets/img/research-map.svg" alt=""></a>
+<a class="art" href="#planning" aria-label="Browse Motion Planning projects"><img src="assets/img/research-map.svg" alt=""><span>Browse topic ↓</span></a>
 <a class="jump" href="remapping.html">Autonomous Mapping <span aria-hidden="true">→</span></a>
 <a class="jump" href="mppi.html">RL-Guided MPPI <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<div class="transfer"><img src="assets/img/research-map.svg" alt="Testing learned policies on physical robots and modeling sensor drift from field data in simulation."></div>
+<div class="transfer"><img src="assets/img/research-map.svg" alt="Testing learned policies on physical robots and modeling sensor drift from field data in simulation."><p>Simulation ↔ Physical Robots</p></div>
 </figure>
-<section class="topic" id="planning">
-<h3>Learning-Based Planning and Control</h3>
+<section class="topic" id="interaction">
+<h3>Proprioception and Physical Interaction</h3>
 <ul class="work-list">
-<li><a href="remapping.html"><span class="media-slot" data-media="remapping"><img loading="lazy" src="media/frontiers.gif" alt="Frontier selection with a learned policy and a nearest-frontier baseline."></span><span><strong>Autonomous Mapping and Regional Remapping</strong><span class="summary">I trained a policy to choose when a robot should explore new space and when it should revisit a mapped area. I tested it in Gazebo and on a mobile robot, then used driving logs to model sensor drift.</span><span class="read">View project →</span></span></a></li>
-<li><a href="mppi.html"><span class="media-slot" data-media="mppi"><img loading="lazy" src="media/visibility.gif" alt="Visibility-aware speed control during a turn."><span class="credit">Related visibility study</span></span><span><strong>RL-Guided MPPI</strong><span class="summary">I studied how a learned policy can guide the trajectories sampled by a local motion planner. I tested tight turns and goals behind the robot, where reversing may be necessary.</span><span class="read">View project →</span></span></a></li>
+<li><a href="proprioception.html"><span class="media-slot" data-media="proprioception"><span>Soft robot experiment</span><img loading="lazy" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.remove()"></span><span><strong>Sim-to-Real Adaptation of Soft Robot Proprioception</strong><span class="summary">I aligned simulated and physical sensor readings without paired examples to estimate how a soft robot bends. On random motions, our model reduced shape estimation error by about 67% relative to an LSTM trained only in simulation.</span><small>Soft Robotics 2025 · ICCAS 2022</small><span class="read">View project →</span></span></a></li>
+<li><a href="anomalies.html"><span class="media-slot" data-media="anomalies"><img loading="lazy" src="media/contact.png" alt="Motor signals recorded during reverse contact."></span><span><strong>Collision and Driving Anomaly Detection</strong><span class="summary">I used motor signals to detect contact while a robot was reversing. I trained a temporal model on normal driving data and examined wheel slip and repeated false alarms in field logs.</span><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
 <section class="topic" id="scene">
 <h3>Scene Understanding and Spatial Intelligence</h3>
 <ul class="work-list">
-<li><a href="vision-language.html"><span class="media-slot" data-media="vision-language"><span>Camera view at a stop</span></span><span><strong>On-Device Vision-Language Models</strong><span class="summary">I fine-tuned a vision–language model to identify what stopped a robot from a single camera frame. I evaluated the quantized model and measured inference time while the robot was driving.</span><span class="read">View project →</span></span></a></li>
-<li><a href="semantic-mapping.html"><span class="media-slot" data-media="semantic-mapping"><span>Annotated floor map</span></span><span><strong>Semantic Mapping and Automatic Annotation</strong><span class="summary">I combined image segmentation, depth estimates and robot poses to place obstacles on a floor map. I compared the resulting outlines with human annotations to identify where automatic labeling could reduce manual edits.</span><span class="read">View project →</span></span></a></li>
+<li><a href="vision-language.html"><span class="media-slot" data-media="vision-language"><span>Camera view at a stop<br><small>Image pending</small></span></span><span><strong>On-Device Vision-Language Models</strong><span class="summary">I fine-tuned a vision–language model to identify what stopped a robot from a single camera frame. I evaluated the quantized model and measured inference time while the robot was driving.</span><span class="read">View project →</span></span></a></li>
+<li><a href="semantic-mapping.html"><span class="media-slot" data-media="semantic-mapping"><span>Annotated floor map<br><small>Image pending</small></span></span><span><strong>Semantic Mapping and Automatic Annotation</strong><span class="summary">I combined image segmentation, depth estimates and robot poses to place obstacles on a floor map. I compared the resulting outlines with human annotations to identify where automatic labeling could reduce manual edits.</span><span class="read">View project →</span></span></a></li>
 <li><a href="trays.html"><span class="media-slot" data-media="trays"><img loading="lazy" src="media/trays.png" alt="Challenging examples for tray classification."></span><span><strong>Tray Perception and MLOps</strong><span class="summary">Reflections, droplets and objects near the rim can confuse an empty-tray detector. I built tools to review field errors and used these difficult cases to update the training data and evaluate the classifier.</span><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
-<section class="topic" id="interaction">
-<h3>Proprioception and Physical Interaction</h3>
+<section class="topic" id="planning">
+<h3>Learning-Based Planning and Control</h3>
 <ul class="work-list">
-<li><a href="anomalies.html"><span class="media-slot" data-media="anomalies"><img loading="lazy" src="media/contact.png" alt="Motor signals recorded during reverse contact."></span><span><strong>Collision and Driving Anomaly Detection</strong><span class="summary">I used motor signals to detect contact while a robot was reversing. I trained a temporal model on normal driving data and examined wheel slip and repeated false alarms in field logs.</span><span class="read">View project →</span></span></a></li>
-<li><a href="proprioception.html"><span class="media-slot" data-media="proprioception"><span>Soft robot experiment</span><img loading="lazy" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.remove()"></span><span><strong>Sim-to-Real Adaptation of Soft Robot Proprioception</strong><span class="summary">I aligned simulated and physical sensor readings without paired examples to estimate how a soft robot bends. On random motions, our model reduced shape estimation error by about 67% relative to an LSTM trained only in simulation.</span><small>Soft Robotics 2025 · ICCAS 2022</small><span class="read">View project →</span></span></a></li>
+<li><a href="remapping.html"><span class="media-slot" data-media="remapping"><img loading="lazy" src="media/frontiers.gif" alt="Frontier selection with a learned policy and a nearest-frontier baseline."></span><span><strong>Autonomous Mapping and Regional Remapping</strong><span class="summary">I trained a policy to choose when a robot should explore new space and when it should revisit a mapped area. I tested it in Gazebo and on a mobile robot, then used driving logs to model sensor drift.</span><span class="read">View project →</span></span></a></li>
+<li><a href="mppi.html"><span class="media-slot" data-media="mppi"><span>Turning trajectories<br><small>Image pending</small></span></span><span><strong>RL-Guided MPPI</strong><span class="summary">I used reinforcement learning to propose control sequences for a local motion planner (MPPI). I tested tight turns and goals behind the robot, where reversing may be necessary.</span><span class="read">View project →</span></span></a></li>
 </ul>
 </section>
 </section>
@@ -130,21 +131,17 @@
 </article>
 
     <div class="social">
-  <span class="contacticon center">
-    <a href="mailto:cofl0530@gmail.com" aria-label="Email"><i class="fa fa-envelope-square"></i></a>
-    <a href="https://github.com/chaereepark" aria-label="GitHub"><i class="fa fa-github-square"></i></a>
-    <a href="https://www.linkedin.com/in/chaeree-park-902796237/" aria-label="LinkedIn"><i class="fa fa-linkedin-square"></i></a>
-  </span>
-
-  <div class="col three caption">
-
+  <div class="contacts">
+    <a href="mailto:cofl0530@gmail.com" >Email</a>
+    <a href="https://github.com/chaereepark" >GitHub</a>
+    <a href="https://www.linkedin.com/in/chaeree-park-902796237/" >LinkedIn</a>
   </div>
 </div>
 
 </div>
 
       </div>
-    </div>
+    </main>
 
     <footer>
 
