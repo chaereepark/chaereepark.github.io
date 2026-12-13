@@ -1,32 +1,94 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sim-to-real learning for soft robots | Chaeree Park</title>
-<meta name="description" content="A soft robot estimates its shape and detects contact from embedded sensors.">
-<link rel="stylesheet" href="style.css?v=folio2">
-<script defer src="script.js?v=folio2"></script>
-</head><body id="top">
-<header><nav aria-label="Main"><a class="brand" href="index.html"><strong>Chaeree</strong> Park</a>
-<a href="index.html">about</a>
-<a href="index.html#publications">publications</a>
-<a href="projects.html" aria-current="page">projects</a>
-<a href="cv.html">vitae</a></nav></header>
-<main>
-<article>
-<a href="projects.html">← All projects</a>
-<h1>Sim-to-real learning for soft robots</h1><p class="role">KAIST · Biorobotics Lab · Mar 2021 – Jul 2023</p>
-<p>A camera can lose sight of a bending robot. Embedded sensors keep measuring its deformation, but their readings differ across physical devices and simulations.</p>
-<figure><a class="media" href="https://youtu.be/ztSxwiQSDug" aria-label="Watch demo"><img data-preview data-backup="https://sites.google.com/sitesv-images-rt/ACHe0d1FnL0bQVveohjZIvT7gVMxsbZCEBRPcKqnQQbhSmpYrbdHQ03yQtbKivej9F976MRqae6iuezleiIJourd348-eFpigcmZ4cunIflkD9H6MSsa-0FCUA6HomXqfjfDgaOVQiNfQAXM7UCFU8_1AYuf4BFMH98V3ZYtdP3Hpl1G1mtrEgbuFfPCfa8fD3fWzUgYXvXYxFix75fgu9bw3I7AS2DNaBUej88YCoYsERg=w1280" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" referrerpolicy="no-referrer" alt="Sim-to-real learning for soft robots demo" loading="lazy"><span class="play">▶ Watch demo</span></a>
-<figcaption>Demo · The physical soft robot and its simulated counterpart. The demo shows how embedded sensors help estimate shape.</figcaption>
+<!DOCTYPE html>
+<html lang="en">
 
-</figure>
-<h2>Approach</h2><p>I built a finite element simulation in SOFA and a physical soft robot with pressure control, synchronized sensor acquisition and motion capture. I trained a dual cross-modal autoencoder to align simulated and real sensor representations without paired examples.</p>
-<h2>Results</h2><p>I evaluated the learned representation on shape estimation with simulated and physical data. I also combined it with anomaly detection to identify collisions.</p>
-<div class="links"><a href="https://arxiv.org/abs/2310.14075">Preprint ↗</a> <a href="https://youtu.be/ztSxwiQSDug">Video ↗</a></div>
-<h2>Related code</h2><p><a href="https://github.com/chaereeP/Multivariate-time-series-domain-adaptation">Domain adaptation baselines for multivariate sensor data ↗</a></p>
-<a class="next" href="anomalies.html">Next · Collision and driving anomaly detection →</a>
-</article>
-</main>
-<footer>© 2026 Chaeree Park<a href="#top">Back to top ↑</a></footer>
-</body></html>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Chaeree Park | Sim-to-real adaptation of soft robot proprioception</title>
+  <meta name="description" content="Chaeree Park. Sim-to-real adaptation of soft robot proprioception">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="canonical" href="https://chaereepark.github.io/proprioception.html">
+</head>
+
+  <body>
+
+    <header class="site-header">
+
+  <div class="wrapper">
+
+    <span class="site-title">
+
+        <strong>Chaeree</strong> Park
+    </span>
+
+    <nav class="site-nav">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger" role="button" tabindex="0" aria-label="Menu">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+              <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+              <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+      <div class="trigger">
+
+        <a class="page-link" href="index.html">about</a>
+
+        <a class="page-link" href="index.html#publications">publications</a>
+
+        <a class="page-link" href="activities.html">activities</a>
+
+        <a class="page-link" href="cv.html">vitae</a>
+
+      </div>
+    </nav>
+
+  </div>
+
+</header>
+
+    <div class="page-content">
+      <div class="wrapper">
+        <div class="post">
+
+  <header class="post-header">
+    <h1 class="post-title" style="line-height:1.15">Sim-to-real adaptation of soft robot proprioception</h1>
+    <h5 class="post-description">KAIST Biorobotics Lab</h5>
+  </header>
+
+  <article class="post-content projects clearfix">
+<p><em>Duration</em> &nbsp; March 2021 – July 2023</p>
+<p>A soft robot can bend along its entire body. A camera can measure that deformation in the lab, but its view may be blocked when the robot touches an object. My graduate research with Prof. Jung Kim focused on using sensors embedded in the robot itself.</p>
+
+<p>I built a finite element simulation in SOFA and a physical robot with pressure control, sensor acquisition and motion capture. The simulated and physical sensors produced different readings for similar deformations.</p>
+
+<p>With Hyunkyu Park and Jung Kim, I developed a dual cross-modal autoencoder to align the two sensor representations without paired examples. We evaluated the representation on shape estimation and combined it with anomaly detection to identify collisions.</p>
+
+<p>For random motions on the physical robot, the dual autoencoder reduced the shape estimation error reported in Table 2 by about 67% relative to an LSTM trained only in simulation. Contact detection proved harder to transfer. During obstructed crawling, the reconstruction-based detector reached an F1 score of 1.00 in simulation and 0.32 on the physical robot. Tables 2 and 4 of the <a href="https://doi.org/10.1089/soro.2024.0025">paper</a> report the comparisons.</p>
+<p align="center"><a href="https://youtu.be/ztSxwiQSDug"><img style="vertical-align:middle;max-width:100%" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.hidden=true"></a></p>
+<p>[<a href="https://doi.org/10.1089/soro.2024.0025">Paper</a>] [<a href="https://arxiv.org/abs/2310.14075">arXiv</a>] [<a href="https://youtu.be/ztSxwiQSDug">Video</a>] [<a href="https://github.com/chaereeP/Multivariate-time-series-domain-adaptation">Related domain adaptation code</a>]</p>
+<p><a href="projects.html">All projects</a></p>
+  </article>
+
+</div>
+
+      </div>
+    </div>
+
+    <footer>
+
+  <div class="wrapper">
+    <center>© Copyright 2026 Chaeree Park. Based on <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.</center>
+  </div>
+
+</footer>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css">
+<script src="assets/js/common.js"></script>
+</body>
+</html>
