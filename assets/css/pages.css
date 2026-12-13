@@ -18,8 +18,8 @@
 .catalog .area-count { margin-left: auto; }
 .jobs, .bibliography { padding: 0; margin: 32px 0; list-style: none; border-top: 1.5px solid var(--ink); }
 .jobs > li, .bibliography > li { border-bottom: 1px solid var(--line); padding: 24px 0; }
-.jobs > li { display: grid; grid-template-columns: 78px 1fr auto; align-items: start; gap: 18px; }
-.jobs img { width: 78px; height: 44px; object-fit: contain; padding: 5px; background: white; border-radius: 4px; }
+.jobs > li { display: grid; grid-template-columns: 142px minmax(0, 1fr) auto; align-items: start; gap: 18px; }
+.jobs img { width: 142px; height: 76px; object-fit: contain; padding: 5px; background: white; border-radius: 4px; }
 .jobs h2, .bibliography .title { margin: 0 0 5px; font-size: 22px; }
 .jobs .when { white-space: nowrap; }
 .jobs p, .job-role, .bibliography .author, .bibliography .periodical { font-size: 15px; margin: 4px 0; }
@@ -50,13 +50,29 @@
 .vita ol > li { margin: 16px 0; }
 .vita hr + h2 { margin-top: 0; }
 @media (max-width: 650px) {
-  .jobs > li { grid-template-columns: 58px 1fr; gap: 6px 12px; }
-  .jobs img { width: 58px; grid-row: span 2; }
+  .jobs > li { grid-template-columns: 104px minmax(0, 1fr); gap: 6px 12px; }
+  .jobs img { width: 104px; height: 60px; grid-row: span 2; }
   .jobs .when { grid-column: 2; }
   .jobs h2, .bibliography .title { font-size: 20px; }
   .bibliography li:first-child > div { flex-direction: column-reverse; gap: 12px; }
   .catalog .area-head { font-size: 18px; }
   .detail article { font-size: 16px; }
+}
+.detail .project-section { margin: 28px 0; }
+.detail .project-section h2 { margin: 0 0 10px; font-size: 24px; }
+.detail .project-section ul { margin: 0; padding-left: 1.25em; }
+.detail .project-section li { padding-left: 4px; margin: 7px 0; }
+.detail .project-section li::marker { color: var(--link); }
+.detail .project-section strong { font-weight: 600; color: var(--ink); }
+.detail .project-section li a { text-decoration: underline; text-underline-offset: 3px; }
+.detail .project-section + .project-section { border-top: 1px solid var(--line-soft); padding-top: 22px; }
+.detail .project-video { display: block; max-width: 480px; margin: 18px auto; }
+.detail .project-video img { display: block; width: 100%; }
+@media (max-width: 480px) {
+  .jobs > li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .jobs img { width: 128px; height: 64px; grid-row: auto; }
+  .jobs .when { grid-column: 1; }
+  .detail .project-section h2 { font-size: 22px; }
 }
 @media print {
   :root, :root[data-theme="dark"] { color-scheme: light; --ink: black; --body: black; --bg: white; --link: black; --muted: #444; }

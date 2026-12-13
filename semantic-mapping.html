@@ -45,16 +45,32 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#perception">← Scene understanding</a>
-<h1>Semantic Mapping &amp; Auto-Annotation</h1><ul class="tags"><li>Segmentation</li><li>Mapping</li></ul><article><p>Projecting visual observations onto a map to identify and outline obstacles.</p>
-
+<h1>Semantic Mapping &amp; Auto-Annotation</h1><ul class="tags"><li>Segmentation</li><li>Mapping</li></ul>
+<article>
+<section class="project-section">
+  <h2>Overview</h2>
+  <ul>
+    <li>Convert obstacles seen by a mobile robot’s camera into labeled regions on a two-dimensional floor map.</li>
+    <li>The goal was to reduce the manual work involved in outlining obstacles on a map.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>My Role</h2>
+  <ul>
+    <li><strong>Machine Learning Engineer at Bear Robotics.</strong> I developed the image-to-map projection and evaluated automatic annotations against human labels.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>What I Did</h2>
+  <ul>
+    <li><strong>Identify obstacles.</strong> I used image segmentation to isolate regions belonging to objects in the camera view.</li>
+    <li><strong>Locate them on the map.</strong> I combined estimated depth with the robot’s pose to project those regions into floor-map coordinates.</li>
+    <li><strong>Evaluate annotations.</strong> I compared the projected outlines with human annotations to identify where automatic labels could replace manual edits.</li>
+  </ul>
+</section>
 <div class="experiment"><span class="media-slot" data-media="semantic-mapping"><span>Annotated floor map<br><small>Image pending</small></span></span></div>
-<h2>Semantic mapping</h2>
-<p>I combined image segmentation, estimated depth and robot poses to locate objects on a two-dimensional map.</p>
-
-<h2>Automatic annotation</h2>
-<p>I compared predicted regions with human annotations to study where automatic labeling can reduce manual map editing.</p>
-
-</article><div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
+</article>
+<div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
   </main>
 
   <footer class="site-footer">

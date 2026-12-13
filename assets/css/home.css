@@ -231,8 +231,7 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
 .research-questions li::marker { color: var(--area-proprio); }
 .research-questions li:nth-child(2)::marker { color: var(--area-scene); }
 .research-questions li:nth-child(3)::marker { color: var(--area-planning); }
-.research-questions a { display: inline-block; color: var(--ink-2); padding: 5px 0; text-underline-offset: 3px; }
-.research-questions span { color: var(--link); margin-left: 4px; }
+.research-questions li { color: var(--ink-2); padding: 5px 0; }
 .overview { position: relative; padding-bottom: 42px; }
 .overview-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: absolute; inset: 0; }
 .overview-links a, .mobile-overview a { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; text-align: center; font: 500 14px/1.4 var(--mono); }
@@ -243,6 +242,6 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
 @media (max-width: 860px) {
   .mobile-overview { display: block; margin: auto; max-width: 400px; }
   .research-questions { font-size: 16px; }
-  .research-questions a { padding: 9px 0; }
+  .research-questions li { padding: 6px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

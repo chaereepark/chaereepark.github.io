@@ -45,16 +45,37 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#perception">← Scene understanding</a>
-<h1>Tray Perception &amp; MLOps</h1><ul class="tags"><li>Classification</li><li>Data loop</li></ul><article><p>Recognizing objects on delivery trays under changes in lighting and camera position.</p>
-
-<h2>Tray classification</h2>
-<p>I studied how reflections, water droplets and objects at the rim affect empty-tray predictions.</p>
+<h1>Tray Perception &amp; MLOps</h1><ul class="tags"><li>Classification</li><li>Data loop</li></ul>
+<article>
+<section class="project-section">
+  <h2>Overview</h2>
+  <ul>
+    <li>A delivery robot uses tray images to decide when to return. An incorrect prediction can send it back with food still on board or leave it waiting beside an empty tray.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>My Role</h2>
+  <ul>
+    <li><strong>Machine Learning Engineer at Bear Robotics.</strong> I handled field error analysis, training data review and model retraining for tray occupancy detection.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>What I Did</h2>
+  <ul>
+    <li><strong>Failure analysis.</strong> I reviewed predictions under glare, shadows and water droplets, including cases where objects sat near the tray rim.</li>
+    <li><strong>Data tools.</strong> I built assisted labeling, duplicate detection and image review tools to curate difficult examples.</li>
+    <li><strong>Retraining.</strong> I added reviewed examples to the training data and used challenging field cases for evaluation.</li>
+  </ul>
 <figure class="study"><a href="media/trays.png"><img loading="lazy" src="media/trays.png" alt="Challenging examples for tray classification."></a><figcaption>Challenging examples for tray classification.</figcaption></figure>
-
-<h2>Data and evaluation</h2>
-<p>I built tools for reviewing field errors and used difficult examples to guide dataset updates and retraining.</p>
-
-</article><div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
+</section>
+<section class="project-section">
+  <h2>Deployment</h2>
+  <ul>
+    <li>I retrained a MobileNetV3-Small classifier and deployed it on commercial service robots.</li>
+  </ul>
+</section>
+</article>
+<div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
   </main>
 
   <footer class="site-footer">

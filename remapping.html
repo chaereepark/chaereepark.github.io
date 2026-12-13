@@ -45,22 +45,48 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#planning">← Autonomous navigation</a>
-<h1>Autonomous Mapping &amp; Remapping</h1><ul class="tags"><li class="badge">US Patent Filed</li><li>IL / RL</li><li>Gazebo</li><li>SLAM</li></ul><article><p>Learning when to explore new space and when to revisit a mapped area.</p>
-
-<h2>Frontier selection</h2>
-<p>I trained a policy to select navigation goals along the boundary of explored space and tested it in Gazebo and on a mobile robot.</p>
+<h1>Autonomous Mapping &amp; Remapping</h1><ul class="tags"><li class="badge">US Patent Filed</li><li>IL / RL</li><li>Gazebo</li><li>SLAM</li></ul>
+<article>
+<section class="project-section">
+  <h2>Overview</h2>
+  <ul>
+    <li>A mapping robot must choose between exploring unknown space and revisiting a region that may have changed.</li>
+    <li>The project studied how a prior map should influence that decision when the robot starts elsewhere or enters a new building.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>My Role</h2>
+  <ul>
+    <li><strong>Machine Learning Engineer at Bear Robotics.</strong> I was responsible for autonomous mapping and regional remapping, from simulation and policy training through integration and physical robot tests.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>What I Did</h2>
+  <ul>
+    <li><strong>Training data.</strong> I used prior maps to generate examples of how to choose targets along the boundary of explored space.</li>
+    <li><strong>Policy learning.</strong> I trained a goal-selection policy with behavior cloning and evaluated fine-tuning with proximal policy optimization (PPO).</li>
+    <li><strong>Robot integration.</strong> I integrated CPU inference with OpenVINO into a ROS and C++ navigation system.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>Evaluation</h2>
+  <ul>
+    <li>I compared the learned policy with a nearest-frontier baseline and varied how often the robot selected a new goal.</li>
+    <li>I tested exploration strategies in Gazebo and on a mobile robot, including changes in starting position and prior map availability.</li>
+  </ul>
 <figure class="study"><a href="media/frontiers.gif"><img loading="lazy" src="media/frontiers.gif" alt="Frontier selection with a learned policy and a nearest-frontier baseline."></a><figcaption>Frontier selection with a learned policy and a nearest-frontier baseline.</figcaption></figure>
-
-<h2>Prior-map-guided exploration</h2>
-<p>I compared how a prior map affects route choices when the robot starts in a different location or enters a new building.</p>
 <figure class="study"><a href="media/hall.gif"><img loading="lazy" src="media/hall.gif" alt="Two exploration strategies in a simulated hall."></a><figcaption>Two exploration strategies in a simulated hall.</figcaption></figure>
-
-<h2>Real-to-sim sensor modeling</h2>
-<p>I modeled odometry and gyroscope drift from recorded trajectories and evaluated the simulation on a separate set of robots.</p>
+</section>
+<section class="project-section">
+  <h2>Real-to-Sim Calibration</h2>
+  <ul>
+    <li>I modeled odometry and gyroscope drift from recorded trajectories and evaluated the resulting simulation on a separate set of robots.</li>
+  </ul>
 <figure class="study"><a href="media/sim-real.gif"><img loading="lazy" src="media/sim-real.gif" alt="Map reconstruction in simulation and on a physical robot."></a><figcaption>Map reconstruction in simulation and on a physical robot.</figcaption></figure>
 <figure class="study"><a href="media/calibration.png"><img loading="lazy" src="media/calibration.png" alt="SLAM maps before and after sensor calibration."></a><figcaption>SLAM maps before and after sensor calibration.</figcaption></figure>
-
-</article><div class="jump-list"><a href="projects.html#planning">← Autonomous navigation</a><a href="projects.html">All projects</a></div>
+</section>
+</article>
+<div class="jump-list"><a href="projects.html#planning">← Autonomous navigation</a><a href="projects.html">All projects</a></div>
   </main>
 
   <footer class="site-footer">

@@ -45,19 +45,40 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#proprioception">← Robot state estimation</a>
-<h1>Collision &amp; Driving Anomaly Detection</h1><ul class="tags"><li class="badge">US Patent Filed</li><li>Time series</li><li>Anomaly detection</li></ul><article><p>Using commanded motion and sensor feedback to detect unexpected contact.</p>
-
-<h2>Collision detection</h2>
-<p>I developed a motor-signal detector for contact during reverse motion and trained a temporal model on normal driving data.</p>
+<h1>Collision &amp; Driving Anomaly Detection</h1><ul class="tags"><li class="badge">US Patent Filed</li><li>Time series</li><li>Anomaly detection</li></ul>
+<article>
+<section class="project-section">
+  <h2>Overview</h2>
+  <ul>
+    <li>A service robot needs to detect contact while reversing using the motor signals already available on board.</li>
+    <li>Wheel slip and stalled motion can produce similar signals. The challenge is to tell these events apart.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>My Role</h2>
+  <ul>
+    <li><strong>Machine Learning Engineer at Bear Robotics.</strong> I developed the reverse-contact detector and integrated it into the robot’s stopping system.</li>
+    <li>I also worked on a separate model to identify unusual driving behavior from time-series data.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>What I Did</h2>
+  <ul>
+    <li><strong>Contact detection.</strong> I analyzed motor torque during reverse motion and built a detector that tracks changes relative to normal operation.</li>
+    <li><strong>Robot integration.</strong> I implemented the detector in C++ using ROS and deployed it on commercial service robots.</li>
+    <li><strong>Anomaly modeling.</strong> I trained a temporal convolutional network to predict the robot’s normal response to driving commands.</li>
+  </ul>
 <figure class="study"><a href="media/contact.png"><img loading="lazy" src="media/contact.png" alt="Motor signals recorded during reverse contact."></a><figcaption>Motor signals recorded during reverse contact.</figcaption></figure>
-
-<h2>Location-aware false alarm suppression</h2>
-<p>I explored whether recurring false alarms at the same locations could be identified in offline data.</p>
-
-<h2>Wheel slip analysis</h2>
-<p>I analyzed driving logs to distinguish wheel slip from a collision or a stalled robot.</p>
-
-</article><div class="jump-list"><a href="projects.html#proprioception">← Robot state estimation</a><a href="projects.html">All projects</a></div>
+</section>
+<section class="project-section">
+  <h2>Field Analysis</h2>
+  <ul>
+    <li>I reviewed driving logs to distinguish collisions from wheel slip and stalls.</li>
+    <li>I checked whether repeated false alarms clustered at the same locations and whether delayed sensor updates affected the model’s predictions.</li>
+  </ul>
+</section>
+</article>
+<div class="jump-list"><a href="projects.html#proprioception">← Robot state estimation</a><a href="projects.html">All projects</a></div>
   </main>
 
   <footer class="site-footer">

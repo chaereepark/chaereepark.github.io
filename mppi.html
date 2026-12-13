@@ -45,21 +45,45 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#planning">← Autonomous navigation</a>
-<h1>RL-Guided MPPI</h1><ul class="tags"><li>RL</li><li>MPPI</li></ul><article><p>I studied whether a reinforcement learning (RL) policy could guide a local planner through maneuvers such as reversing in a confined space.</p>
-
-<h2>Control proposals</h2>
-<p>I studied how learned control sequences affect the trajectories sampled by model predictive path integral control (MPPI).</p>
-
-<h2>Turning and reversing</h2>
-<p>I evaluated cases where a mobile robot needs to turn in a confined space or move toward a goal behind it.</p>
-
-<h2>Related study · Visibility-aware control</h2>
-<p>In a separate simulation study, I examined how the visible area of a depth camera affects speed selection near obstacles.</p>
+<h1>RL-Guided MPPI</h1><ul class="tags"><li>RL</li><li>MPPI</li></ul>
+<article>
+<section class="project-section">
+  <h2>Overview</h2>
+  <ul>
+    <li>A local planner has to find feasible maneuvers when a corridor leaves little room to turn or the goal lies behind the robot.</li>
+    <li>I investigated whether a reinforcement learning (RL) policy could propose useful control sequences for model predictive path integral control (MPPI).</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>My Role</h2>
+  <ul>
+    <li><strong>Machine Learning Engineer at Bear Robotics.</strong> I studied how learned control proposals affected trajectory sampling and evaluated difficult turning and reversing maneuvers.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>What I Did</h2>
+  <ul>
+    <li><strong>Control proposals.</strong> I used an RL policy to propose sequences of controls for the local planner.</li>
+    <li><strong>Trajectory analysis.</strong> I examined how those proposals changed the candidate trajectories sampled by MPPI.</li>
+    <li><strong>Maneuver tests.</strong> I evaluated tight turns and cases where the robot had to move toward a goal behind it.</li>
+  </ul>
+</section>
+<section class="project-section">
+  <h2>Related Study · Camera Visibility</h2>
+  <ul>
+    <li>In a separate simulation study, I examined how the visible area of a depth camera affected speed selection near obstacles.</li>
+  </ul>
 <figure class="study"><a href="media/visibility.gif"><img loading="lazy" src="media/visibility.gif" alt="Visibility-aware speed control during a turn. This separate experiment illustrates the effect of camera coverage."></a><figcaption>Visibility-aware speed control during a turn. This separate experiment illustrates the effect of camera coverage.</figcaption></figure>
-
-<h2>Related study · Driving log replay</h2>
+</section>
+<section class="project-section">
+  <h2>Related Study · Driving Log Replay</h2>
+  <ul>
+    <li>I compared a recorded trajectory with a policy replay on a fixed costmap. Both resulted in contact, illustrating a failure case.</li>
+  </ul>
 <figure class="study"><a href="media/replay.gif"><img loading="lazy" src="media/replay.gif" alt="Failure analysis. Both the recorded trajectory and the policy replay on a fixed costmap result in contact."></a><figcaption>Failure analysis. Both the recorded trajectory and the policy replay on a fixed costmap result in contact.</figcaption></figure>
-</article><div class="jump-list"><a href="projects.html#planning">← Autonomous navigation</a><a href="projects.html">All projects</a></div>
+</section>
+</article>
+<div class="jump-list"><a href="projects.html#planning">← Autonomous navigation</a><a href="projects.html">All projects</a></div>
   </main>
 
   <footer class="site-footer">
