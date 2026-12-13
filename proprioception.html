@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim-to-real learning for soft robots | Chaeree Park</title>
+<meta name="description" content="Chaeree Park, machine learning engineer at Bear Robotics. Sim-to-real learning for soft robots">
+<link rel="stylesheet" href="style.css?v=12">
+</head><body id="top">
+<header><a class="brand" href="index.html">Chaeree Park<span>.</span></a>
+<nav><a href="index.html#projects">Projects</a><a href="index.html#publications">Publications</a><a href="cv.html">CV</a></nav></header>
+<main>
+<article>
+<a href="index.html#projects">← Projects</a>
+<h1>Sim-to-real learning for soft robots</h1>
+<p class="role">KAIST · Biorobotics Lab · Mar 2021 – Jul 2023</p>
+<p>A camera can lose sight of a bending robot. Embedded sensors keep measuring its deformation, but their readings differ across physical devices and simulations.</p>
+<!-- Optional media: <img src="media/proprioception.jpg" alt="Describe the experiment"> -->
+<h2>Approach</h2>
+<p>I built a finite element simulation in SOFA and a physical soft robot with pressure control, synchronized sensor acquisition and motion capture. I trained a dual cross-modal autoencoder to align simulated and real sensor representations without paired examples.</p>
+<h2>Results</h2>
+<p>I evaluated the learned representation on shape estimation with simulated and physical data. I also combined it with anomaly detection to identify collisions.</p>
+<div class="links"><a href="https://arxiv.org/abs/2310.14075">Preprint ↗</a> <a href="https://youtu.be/ztSxwiQSDug">Video ↗</a></div>
+<a class="next" href="anomalies.html">Next · Collision and driving anomaly detection →</a>
+</article>
+</main>
+<footer>© 2026 Chaeree Park<a href="#top">Back to top ↑</a></footer>
+</body></html>
