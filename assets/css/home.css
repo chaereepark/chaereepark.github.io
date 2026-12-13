@@ -206,13 +206,11 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
   .overview { display: none; }
   .areas { margin-top: 22px; }
   .area-head { margin-top: 16px; justify-content: flex-end; }
-  /* The figure slice above already names the area */
-  .area-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .card { grid-template-columns: 30% minmax(0, 1fr); gap: 20px; }
   .area-art { display: block; position: relative; overflow: hidden; width: 100%; max-width: 400px; margin: 0 auto; aspect-ratio: 400 / 395; }
   .area-art img { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: auto; }
-  .area.scene .area-art img { left: -100%; }
-  .area.planning .area-art img { left: -200%; }
+  .mobile-overview.scene .area-art img { left: -100%; }
+  .mobile-overview.planning .area-art img { left: -200%; }
 }
 @media (max-width: 560px) {
   .area-head { font-size: 17px; }
@@ -245,3 +243,32 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
   .research-questions li { padding: 6px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Home highlights; the project index retains its research areas. */
+.mobile-areas { display: none; }
+.portfolio-group h3 { margin: 0; border-top: 1.5px solid var(--ink); padding: 16px 0 2px; font: 600 25px/1.25 var(--serif); color: var(--ink); }
+.portfolio-group + .portfolio-group { margin-top: 44px; }
+.portfolio-group li[id] { scroll-margin-top: 20px; }
+.selected .card { grid-template-columns: minmax(0, 31%) minmax(0, 1fr); padding: 26px 0; }
+.selected .card-title { font-size: 24px; }
+.selected .desc { font-size: 16px; }
+.case-link { display: inline-block; margin-top: 12px; font: 500 13px var(--mono); color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.additional .card { grid-template-columns: minmax(0, 16%) minmax(0, 1fr); padding: 16px 0; }
+.additional .card-title { font-size: 19px; }
+.additional .slot { font-size: 12px; }
+.additional .tags { display: none; }
+@media (max-width: 860px) {
+  .mobile-areas { display: flex; gap: 16px; margin-top: 20px; padding: 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 4px; }
+  .mobile-areas .mobile-overview { flex: 0 0 min(86%, 360px); scroll-snap-align: start; margin: 0; }
+  .additional .card { grid-template-columns: 24% minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .selected .card { grid-template-columns: 1fr; gap: 14px; padding: 20px 0; }
+  .selected .card-title { font-size: 21px; }
+  .selected .desc { font-size: 15px; }
+  .additional .card { grid-template-columns: 29% minmax(0, 1fr); gap: 12px; align-items: start; }
+  .additional .slot { padding: 5px; font-size: 11px; overflow-wrap: anywhere; }
+  .additional .card-title { font-size: 17px; }
+  .additional .desc { font-size: 14px; line-height: 1.45; }
+  .portfolio-group h3 { font-size: 22px; }
+}
