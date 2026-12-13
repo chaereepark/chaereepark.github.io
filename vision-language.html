@@ -47,27 +47,7 @@
 <a class="back" href="projects.html#perception">← Scene understanding</a>
 <h1>Stuck Situation Understanding</h1><ul class="tags"><li>VLM</li><li>Quantization</li></ul>
 <article>
-<section class="project-section">
-  <h2>Overview</h2>
-  <ul>
-    <li>A mobile robot can stop for different reasons that look similar in its driving signals. The project asked whether a single camera frame could explain the interruption.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>My Role</h2>
-  <ul>
-    <li><strong>Machine Learning Engineer at Bear Robotics.</strong> I fine-tuned a vision–language model for obstacle recognition and evaluated its suitability for onboard inference.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>What I Did</h2>
-  <ul>
-    <li><strong>Visual reasoning.</strong> I fine-tuned the model to distinguish obstacles associated with similar stops.</li>
-    <li><strong>Model evaluation.</strong> I evaluated the quantized model on the task of identifying the cause of a stop from one image.</li>
-    <li><strong>Onboard profiling.</strong> I measured inference time on the robot while it was driving.</li>
-  </ul>
-</section>
-<div class="experiment"><span class="media-slot" data-media="vision-language"><span>Camera view at a stop<br><small>Image pending</small></span></span></div>
+<p class="case-status">Edge VLM prototype · On-robot profiling</p><p class="case-lead">I studied whether a lightweight vision-language model could explain a robot’s driving interruption from a single camera image, then optimized the runtime for an embedded NPU alongside the navigation stack.</p><div class="case-metrics"><div><strong>~40 → ~2 s</strong><span>On-robot latency</span><small>Same converted model; scheduler fix</small></div><div><strong>500M</strong><span>Base model</span><small>SmolVLM2, LoRA adaptation</small></div><div><strong>0.70 → 0.57</strong><span>Macro recall</span><small>Float vs W8A8, 60-image validation</small></div></div><section class="project-section"><h2>Task-specific fine-tuning</h2><figure class="study"><img loading="lazy" src="assets/img/vlm-pipeline.svg" alt="Architecture schematic: frozen vision path and LoRA-adapted language model produce a class and explanation."><figcaption>Architecture schematic: frozen vision path and LoRA-adapted language model produce a class and explanation.</figcaption></figure><ul><li><strong>Task contract.</strong> Five classes: person, furniture, floor object, floor hazard and narrow passage; generate a short explanation with a parseable class.</li><li><strong>Training.</strong> SmolVLM2-500M with LoRA; freeze the vision encoder and connector to reuse the converted vision component. Balance classes and split by situation with a temporal buffer.</li><li><strong>Evaluation.</strong> Compare PyTorch and quantized outputs on the same 60-image validation set; inspect class-wise recall and output-format compliance.</li></ul></section><section class="project-section"><h2>Embedded inference &amp; bottleneck diagnosis</h2><figure class="case-figure"><div class="case-flow"><div class="flow-step"><span class="step-num">01</span><strong>Camera frame</strong><small>RKNN vision encoder</small></div><div class="flow-step"><span class="step-num">02</span><strong>Language model</strong><small>RKLLM W8A8 decode</small></div><div class="flow-step"><span class="step-num">03</span><strong>Runtime profiling</strong><small>Vision, prefill, decode, CPU scheduling</small></div><div class="flow-step"><span class="step-num">04</span><strong>Robot interface</strong><small>Event-triggered class + explanation</small></div></div><figcaption>The deployment path separates perception/reasoning from navigation and safety decisions.</figcaption></figure><ul><li><strong>Root cause.</strong> The same converted model ran quickly on an isolated board but slowly while the robot was active. Stage-by-stage profiling showed the language decode was blocked by CPU scheduling, not NPU compute.</li><li><strong>Fix.</strong> Adjusted process scheduling and verified inference during robot motion; reduced latency from roughly 40 seconds to around 2 seconds without changing the converted model.</li><li><strong>System boundary.</strong> VLM output is intended for high-level reasoning or user messaging, not direct safety-critical control.</li></ul><figure class="case-figure case-chart"><div class="chart-head">Validation macro recall</div><div class="chart-group"><strong>60 held-out images</strong><div class="bar-row"><span>PyTorch</span><div class="bar-track"><span class="bar-fill " style="width:70%"></span></div><b>0.70</b></div><div class="bar-row"><span>W8A8 RKLLM</span><div class="bar-track"><span class="bar-fill accent" style="width:56.99999999999999%"></span></div><b>0.57</b></div></div><figcaption>Quantization lowered recall, especially for narrow passages and floor hazards.</figcaption></figure><p class="case-note"><strong>Interpretation.</strong> This is an on-robot prototype, not an autonomous recovery policy. Validation is small and the quantized model requires further work before action-level integration.</p></section>
 </article>
 <div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
   </main>

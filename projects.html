@@ -73,28 +73,27 @@
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Collision &amp; Driving Anomaly Detection</div>
-              <!-- <div class="result">[Key result — e.g. collision recall / false-alarm rate on field logs]</div> -->
-              <div class="desc">Detects contact while reversing from motor signals; separates wheel slip from collisions in field logs.</div>
-              <ul class="tags"><li class="badge deployed">Commercially deployed</li><li class="badge">US Patent Filed</li><li>Time series</li><li>Anomaly detection</li></ul>
+                            <div class="desc">Deployed deterministic reverse-contact detection; normal-only fleet forecasting reduced offline contact false alarms 5.5× at matched tuning recall.</div>
+              <ul class="tags"><li class="badge deployed">Contact detector deployed</li><li class="badge">US Patent Filed</li><li>Time series</li><li>Anomaly detection</li></ul>
             </div>
           </a></li>
 
           <li><a class="card" href="proprioception.html">
-            <div class="slot">Soft robot experiment</div>
+            <img class="thumb" src="assets/img/soft-proprioception.svg" alt="Soft robot sim-to-real learning schematic" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot kaist" aria-hidden="true"></span>KAIST · 2021–23</div>
               <div class="card-title">Sim-to-Real Soft Robot Proprioception</div>
-              <div class="desc">Aligns sim and real sensors without paired data; ~67% lower shape error than a sim-only LSTM.</div>
+              <div class="desc">Unpaired sim-to-real representation learning for embedded soft-robot sensors; ~67% lower shape estimation error in physical random motions.</div>
               <ul class="tags"><li class="badge">Soft Robotics 2025</li><li>Sim-to-real</li><li>SOFA</li></ul>
             </div>
           </a></li>
 
           <li><a class="card" href="force-torque.html">
-            <div class="slot">Manipulator force/torque</div>
+            <img class="thumb" src="assets/img/force-torque-flow.svg" alt="Sensorless wrench estimation schematic" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="dot tefa" aria-hidden="true"></span>TEFA Robotics · 2024</div>
               <div class="card-title">Manipulator Force/Torque Estimation</div>
-              <div class="desc">Estimates six-axis force and torque for industrial manipulators; research internship at TEFA Robotics.</div>
+              <div class="desc">Sensorless six-axis wrench estimation using joint-state and actuator histories; spatiotemporal Transformer design.</div>
               <ul class="tags"><li>6-axis F/T</li><li>Manipulation</li></ul>
             </div>
           </a></li>
@@ -107,22 +106,21 @@
           <ul class="project-list" role="list">
 
           <li><a class="card" href="semantic-mapping.html">
-            <div class="slot">Annotated floor map</div>
+            <img class="thumb white" src="media/semantic-sim-maps.jpg" alt="Simulated hazard locations projected onto a map" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Semantic Mapping &amp; Auto-Annotation</div>
-              <!-- <div class="result">[Key result — e.g. agreement with human labels / labeling time saved]</div> -->
-              <div class="desc">Segmentation, depth and poses place obstacles on the floor map; compared with human labels.</div>
+                            <div class="desc">Multi-view semantic mapping and geometry-aware hazard verification; evaluated open-vocabulary models and auto-label post-training.</div>
               <ul class="tags"><li>Segmentation</li><li>Mapping</li></ul>
             </div>
           </a></li>
 
           <li><a class="card" href="vision-language.html">
-            <div class="slot">Camera view when the robot is stuck</div>
+            <img class="thumb" src="assets/img/vlm-pipeline.svg" alt="Edge VLM architecture schematic" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Stuck Situation Understanding</div>
-              <div class="desc">A fine-tuned, quantized vision-language model explains from one camera frame why the robot is stuck; inference profiled on the robot.</div>
+              <div class="desc">LoRA-adapted SmolVLM2 with NPU deployment and runtime profiling; on-robot inference reduced from ~40 to ~2 s.</div>
               <ul class="tags"><li>VLM</li><li>Quantization</li></ul>
             </div>
           </a></li>
@@ -132,7 +130,7 @@
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Tray Perception &amp; MLOps</div>
-              <div class="desc">Error-review tools turn reflections and droplets into training data and evaluation sets.</div>
+              <div class="desc">Data quality and evaluation tools for a commercial tray classifier; team release F1 improved from 96.8% to 98.4%.</div>
               <ul class="tags"><li>Classification</li><li>Data loop</li></ul>
             </div>
           </a></li>
@@ -149,19 +147,17 @@
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Autonomous Mapping &amp; Remapping</div>
-              <!-- <div class="result">[Key result — e.g. coverage or mapping time vs. nearest-frontier]</div> -->
-              <div class="desc">A learned policy (BC+PPO) decides when to explore and when to revisit; tested in Gazebo and on a mobile robot.</div>
-              <ul class="tags"><li class="badge deployed">Beta deployed</li><li class="badge">US Patent Filed</li><li>IL / RL</li><li>Gazebo</li><li>SLAM</li></ul>
+                            <div class="desc">End-to-end autonomous mapping and learned exploration/revisit selection; 28.4% shorter mapping time in a paired noisy Gazebo hall study (RL + gate vs rule + sweep).</div>
+              <ul class="tags"><li class="badge deployed">Mapping beta</li><li class="badge">US Patent Filed</li><li>IL / RL</li><li>Gazebo</li><li>SLAM</li></ul>
             </div>
           </a></li>
 
           <li><a class="card" href="mppi.html">
-            <div class="slot">Turning trajectories</div>
+            <img class="thumb white" src="media/mppi-stall-maps.png" alt="Goal-behind controller stall analysis" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-              <div class="card-title">RL-Guided MPPI</div>
-              <!-- <div class="result">[Key result — e.g. success rate in tight turns vs. vanilla MPPI]</div> -->
-              <div class="desc">An RL policy proposes control sequences for MPPI in tight turns and goals behind the robot.</div>
+              <div class="card-title">RL-Guided MPPI Feasibility Study</div>
+                            <div class="desc">Validated MPPI failure modes across controller tests, GPU simulation and Gazebo before deciding whether RL training was justified.</div>
               <ul class="tags"><li>RL</li><li>MPPI</li></ul>
             </div>
           </a></li>

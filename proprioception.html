@@ -47,41 +47,7 @@
 <a class="back" href="projects.html#proprioception">← Robot state estimation</a>
 <h1>Sim-to-Real Soft Robot Proprioception</h1><ul class="tags"><li class="badge">Soft Robotics 2025</li><li>Sim-to-real</li><li>SOFA</li></ul>
 <article>
-<section class="project-section">
-  <h2>Overview</h2>
-  <ul>
-    <li>A soft robot bends along its entire body. External cameras can lose sight of that deformation when the robot touches an object.</li>
-    <li>The goal was to estimate shape and detect contact using embedded sensors, even when simulated and physical sensors produced different readings.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>My Role</h2>
-  <ul>
-    <li><strong>Graduate researcher at KAIST Biorobotics Lab · March 2021 – July 2023.</strong> I built the simulation and physical test setup under Prof. Jung Kim’s supervision.</li>
-    <li>I developed the learning method with Hyunkyu Park and Jung Kim and was first author of the resulting <em>Soft Robotics</em> paper.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>What I Did</h2>
-  <ul>
-    <li><strong>Simulation.</strong> I built a finite element model in SOFA to simulate deformation and sensor readings.</li>
-    <li><strong>Hardware.</strong> I integrated pressure control, sensor acquisition and motion capture on a physical soft robot.</li>
-    <li><strong>Learning.</strong> We trained a dual cross-modal autoencoder to align simulated and physical sensor representations without paired examples.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>Results and Limitations</h2>
-  <ul>
-    <li><strong>Shape estimation.</strong> During random motions on the physical robot, our model reduced shape estimation error by about 67% relative to an LSTM trained only in simulation.</li>
-    <li><strong>Contact detection.</strong> During obstructed crawling, the reconstruction-based detector achieved an F1 score of 1.00 in simulation and 0.32 on hardware. See Tables 2 and 4 in the <a href="https://doi.org/10.1089/soro.2024.0025">paper</a>.</li>
-  </ul>
-</section>
-<section class="project-section">
-<h2>Paper and Video</h2>
-<p><a class="project-video" href="https://youtu.be/ztSxwiQSDug"><img style="vertical-align:middle;max-width:100%" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Soft robot experiment" onerror="this.hidden=true"></a></p>
-<p>[<a href="https://doi.org/10.1089/soro.2024.0025">Paper</a>] [<a href="https://arxiv.org/abs/2310.14075">arXiv</a>] [<a href="https://arxiv.org/pdf/2310.14075">Preprint PDF</a>] [<a href="https://youtu.be/ztSxwiQSDug">Video</a>] [<a href="https://github.com/chaereeP/Multivariate-time-series-domain-adaptation">Related domain adaptation code</a>]</p>
-
-</section>
+<p class="case-status">First-author research · Soft Robotics, 2025</p><p class="case-lead">A soft robot’s body deforms continuously, making external-camera tracking unreliable during contact. I studied how simulation supervision can transfer to a physical robot using embedded proprioceptive signals without paired sim–real examples.</p><div class="case-metrics"><div><strong>~67%</strong><span>Lower shape error</span><small>Physical random motions vs sim-only LSTM</small></div><div><strong>1.00</strong><span>Contact F1</span><small>Simulated obstructed crawling</small></div><div><strong>0.32</strong><span>Contact F1</span><small>Physical obstructed crawling</small></div></div><section class="project-section"><h2>Experimental system</h2><ul><li><strong>Hardware.</strong> Integrated a pneumatic soft robot, embedded liquid-metal strain sensors, pressure control, data acquisition and motion-capture reference.</li><li><strong>Simulation.</strong> Built a finite-element model in SOFA to generate deformation and sensor sequences with simulated shape supervision.</li><li><strong>My contribution.</strong> Designed the experiment, implemented the simulation and learning pipeline, and led the first-author research with my coauthors.</li></ul><figure class="study"><img loading="lazy" src="assets/img/soft-proprioception.svg" alt="Conceptual illustration: sensorized soft robot, finite-element simulation and shape estimation."><figcaption>Conceptual illustration: sensorized soft robot, finite-element simulation and shape estimation.</figcaption></figure></section><section class="project-section"><h2>Unsupervised sim-to-real adaptation</h2><figure class="case-figure"><div class="case-flow"><div class="flow-step"><span class="step-num">01</span><strong>Sim sensor sequences</strong><small>Simulated sensing + shape supervision</small></div><div class="flow-step"><span class="step-num">02</span><strong>Dual cross-modal AE</strong><small>LSTM-based temporal representation learning</small></div><div class="flow-step"><span class="step-num">03</span><strong>Real sensor sequences</strong><small>Unpaired physical measurements</small></div><div class="flow-step"><span class="step-num">04</span><strong>Proprioception</strong><small>Shape estimation and contact-related residuals</small></div></div><figcaption>Conceptual learning overview; see the linked paper for the exact loss formulation and architecture.</figcaption></figure><ul><li><strong>Domain gap.</strong> Align representations across simulated and real sensor domains instead of requiring synchronized simulation–hardware pairs.</li><li><strong>Evaluation.</strong> Test on physical random motions and obstructed crawling; compare shape estimation with a simulation-only LSTM baseline and examine contact reconstruction error.</li></ul><figure class="case-figure case-chart"><div class="chart-head">Shape estimation error (relative)</div><div class="chart-group"><strong>Physical random motions</strong><div class="bar-row"><span>Sim-only LSTM</span><div class="bar-track"><span class="bar-fill " style="width:100%"></span></div><b>100</b></div><div class="bar-row"><span>Proposed model</span><div class="bar-track"><span class="bar-fill accent" style="width:33%"></span></div><b>~33</b></div></div><figcaption>Normalized illustration of the approximately 67% relative reduction reported in the paper.</figcaption></figure><p class="case-note"><strong>Interpretation.</strong> The hardware contact-detection F1 was 0.32 despite perfect simulation F1 in this test, demonstrating a remaining sim-to-real gap.</p></section><section class="project-section"><h2>Publication &amp; video</h2><p><a class="project-video" href="https://youtu.be/ztSxwiQSDug"><img loading="lazy" src="https://i.ytimg.com/vi/ztSxwiQSDug/hqdefault.jpg" alt="Video of the physical soft robot experiments"></a></p><p class="links"><a href="https://doi.org/10.1089/soro.2024.0025">Paper (Soft Robotics)</a> · <a href="https://arxiv.org/abs/2310.14075">arXiv</a> · <a href="https://youtu.be/ztSxwiQSDug">Experiment video</a> · <a href="https://github.com/chaereeP/Multivariate-time-series-domain-adaptation">Related code</a></p></section>
 </article>
 <div class="jump-list"><a href="projects.html#proprioception">← Robot state estimation</a><a href="projects.html">All projects</a></div>
   </main>

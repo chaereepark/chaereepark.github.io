@@ -47,29 +47,7 @@
 <a class="back" href="projects.html#proprioception">← Robot state estimation</a>
 <h1>Manipulator Force/Torque Estimation</h1><ul class="tags"><li>6-axis F/T</li><li>Manipulation</li></ul>
 <article>
-<section class="project-section">
-  <h2>Overview</h2>
-  <ul>
-    <li>Estimate the three forces and three torques acting on an industrial manipulator without a dedicated force/torque sensor.</li>
-    <li>Motor current reflects the arm’s own motion and friction as well as external contact.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>My Role</h2>
-  <ul>
-    <li><strong>Research Intern at TEFA Robotics · January – May 2024.</strong> I designed model inputs and a learning architecture for six-axis force and torque estimation.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>What I Did</h2>
-  <ul>
-    <li><strong>Signal analysis.</strong> I examined how robot dynamics and actuator behavior affect the relationship between motor current and external loads.</li>
-    <li><strong>Input design.</strong> I combined motor current with joint states to capture how the arm was moving when the load changed.</li>
-    <li><strong>Model design.</strong> I designed a spatiotemporal Transformer to model interactions across joints and changes in their signals over time.</li>
-  </ul>
-</section>
-<div class="slot">Manipulator force and torque estimation · Image pending</div>
-<p><a href="experience.html">Research experience →</a></p>
+<p class="case-status">Research internship · TEFA Robotics, 2024</p><p class="case-lead">I investigated sensorless estimation of six-axis external wrench for industrial manipulators, where actuator signals reflect both external contact and the robot’s own motion.</p><section class="project-section"><h2>Research approach</h2><figure class="study"><img loading="lazy" src="assets/img/force-torque-flow.svg" alt="Conceptual schematic: joint and actuator histories feed a temporal model to estimate Cartesian force and torque."><figcaption>Conceptual schematic: joint and actuator histories feed a temporal model to estimate Cartesian force and torque.</figcaption></figure><ul><li><strong>Input design.</strong> Combine motor current and joint-state information so the model can account for motion-dependent actuator loading.</li><li><strong>Model architecture.</strong> Design a spatiotemporal Transformer to capture interactions between joints as well as temporal changes.</li><li><strong>Output.</strong> Estimate three Cartesian force and three torque components without adding a dedicated force/torque sensor to the deployed system.</li></ul></section><section class="project-section"><h2>Engineering considerations</h2><ul><li><strong>Identifiability.</strong> External load must be distinguished from inertial, gravitational and friction effects.</li><li><strong>Evaluation requirements.</strong> Assess error across motion, direction, load and unseen trajectories; compare with a dynamics-based estimator and force/torque reference where available.</li></ul><p class="case-note"><strong>Interpretation.</strong> These are research objectives and evaluation considerations. A verified quantitative experiment report was not available in the connected project notes, so no accuracy or deployment claim is made.</p><p><a href="experience.html">Research experience →</a></p></section>
 </article>
 <div class="jump-list"><a href="projects.html#proprioception">← Robot state estimation</a><a href="projects.html">All projects</a></div>
   </main>

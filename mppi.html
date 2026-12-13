@@ -5,7 +5,7 @@
   <meta name="referrer" content="no-referrer">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RL-Guided MPPI · Chaeree Park</title>
+  <title>RL-Guided MPPI Feasibility Study · Chaeree Park</title>
   <meta name="description" content="Chaeree Park. Robot state estimation, scene understanding and autonomous navigation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,43 +45,9 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#planning">← Autonomous navigation</a>
-<h1>RL-Guided MPPI</h1><ul class="tags"><li>RL</li><li>MPPI</li></ul>
+<h1>RL-Guided MPPI Feasibility Study</h1><ul class="tags"><li>RL research</li><li>MPPI</li><li>Simulation</li></ul>
 <article>
-<section class="project-section">
-  <h2>Overview</h2>
-  <ul>
-    <li>A local planner has to find feasible maneuvers when a corridor leaves little room to turn or the goal lies behind the robot.</li>
-    <li>I investigated whether a reinforcement learning (RL) policy could propose useful control sequences for model predictive path integral control (MPPI).</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>My Role</h2>
-  <ul>
-    <li><strong>Machine Learning Engineer at Bear Robotics.</strong> I studied how learned control proposals affected trajectory sampling and evaluated difficult turning and reversing maneuvers.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>What I Did</h2>
-  <ul>
-    <li><strong>Control proposals.</strong> I used an RL policy to propose sequences of controls for the local planner.</li>
-    <li><strong>Trajectory analysis.</strong> I examined how those proposals changed the candidate trajectories sampled by MPPI.</li>
-    <li><strong>Maneuver tests.</strong> I evaluated tight turns and cases where the robot had to move toward a goal behind it.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>Related Study · Camera Visibility</h2>
-  <ul>
-    <li>In a separate simulation study, I examined how the visible area of a depth camera affected speed selection near obstacles.</li>
-  </ul>
-<figure class="study"><a href="media/visibility.gif"><img loading="lazy" src="media/visibility.gif" alt="Visibility-aware speed control during a turn. This separate experiment illustrates the effect of camera coverage."></a><figcaption>Visibility-aware speed control during a turn. This separate experiment illustrates the effect of camera coverage.</figcaption></figure>
-</section>
-<section class="project-section">
-  <h2>Related Study · Driving Log Replay</h2>
-  <ul>
-    <li>I compared a recorded trajectory with a policy replay on a fixed costmap. Both resulted in contact, illustrating a failure case.</li>
-  </ul>
-<figure class="study"><a href="media/replay.gif"><img loading="lazy" src="media/replay.gif" alt="Failure analysis. Both the recorded trajectory and the policy replay on a fixed costmap result in contact."></a><figcaption>Failure analysis. Both the recorded trajectory and the policy replay on a fixed costmap result in contact.</figcaption></figure>
-</section>
+<p class="case-status">Research &amp; feasibility study · December 2026</p><p class="case-lead">Before training an RL policy for Model Predictive Path Integral control (MPPI), I investigated whether local-planner failures were caused by insufficient sampling, the objective function, or the available control modes.</p><div class="case-metrics"><div><strong>29/30</strong><span>Simulator agreement</span><small>Static controller test cells</small></div><div><strong>25/27</strong><span>Stall cases repaired</span><small>Open-room rule study; in-sample</small></div><div><strong>0/49</strong><span>Sampling misses</span><small>Narrow diagnostic definition</small></div></div><section class="project-section"><h2>Hypotheses</h2><ul><li><strong>Sampling proposal.</strong> Could a learned proposal produce useful control sequences that Gaussian MPPI misses?</li><li><strong>Recovery.</strong> Could a learned reverse gate resolve local minima while controlling rear-contact risk?</li><li><strong>Objective mismatch.</strong> Is the planner scoring feasible motion worse than staying still or choosing a control that will be clamped?</li></ul><figure class="case-figure"><div class="case-flow"><div class="flow-step"><span class="step-num">01</span><strong>State &amp; costmap</strong><small>Pose, goal, reference path, obstacle costs</small></div><div class="flow-step"><span class="step-num">02</span><strong>MPPI rollouts</strong><small>Sample controls and simulate trajectories</small></div><div class="flow-step"><span class="step-num">03</span><strong>Cost evaluation</strong><small>Path, goal, collision and motion terms</small></div><div class="flow-step"><span class="step-num">04</span><strong>Execution</strong><small>Weighted control update and recovery checks</small></div></div><figcaption>Schematic of the controller under study; the RL proposal was a research hypothesis, not a trained or deployed component.</figcaption></figure></section><section class="project-section"><h2>Experiment design</h2><ul><li><strong>Three fidelity levels.</strong> Production-controller ROS tests, a GPU lightweight simulator for parameter sweeps, and closed-loop Gazebo tests.</li><li><strong>Simulator parity.</strong> Found a missing cost normalization factor in the lightweight reimplementation; invalidated early results, fixed the mismatch and checked representative controller behavior.</li><li><strong>Matched baselines.</strong> Compared sample budgets, reverse-control availability and non-learned recovery/objective changes before committing to training.</li></ul><figure class="study"><a href="media/mppi-stall-maps.png"><img loading="lazy" decoding="async" src="media/mppi-stall-maps.png" alt="Controller failure analysis: goal-behind stall maps from the December review."></a><figcaption>Controller failure analysis: goal-behind stall maps from the December review.</figcaption></figure></section><section class="project-section"><h2>What the evidence showed</h2><figure class="case-figure case-chart"><div class="chart-head">Static path-following success (%)</div><div class="chart-group"><strong>Lightweight simulation, mixed cases</strong><div class="bar-row"><span>Baseline</span><div class="bar-track"><span class="bar-fill " style="width:78%"></span></div><b>78%</b></div><div class="bar-row"><span>Larger budget A</span><div class="bar-track"><span class="bar-fill " style="width:77%"></span></div><b>77%</b></div><div class="bar-row"><span>Larger budget B</span><div class="bar-track"><span class="bar-fill " style="width:76%"></span></div><b>76%</b></div><div class="bar-row"><span>Reverse allowed</span><div class="bar-track"><span class="bar-fill accent" style="width:87%"></span></div><b>87%</b></div></div><figcaption>113 mixed path-following instances × 3 seeds; a separate reverse-required subset and planner failures are excluded. Larger sampling budgets use the same distribution and objective.</figcaption></figure><ul><li><strong>Objective versus sampling.</strong> More samples did not repair the production-controller failure shapes. A non-learned objective adjustment repaired 25 of 27 open-room stall cells, but corridor cases remained difficult.</li><li><strong>Research decision.</strong> No candidate met the study’s threshold for proceeding to RL training. The upper bound for different proposal distributions remains unmeasured.</li></ul><p class="case-note"><strong>Interpretation.</strong> Dynamic-person safety was not established. The lightweight simulator did not reproduce rear contact; Gazebo and real-robot tests are needed before making safety claims.</p></section><section class="project-section"><h2>Related driving studies</h2><div class="case-gallery"><figure class="study"><a href="media/visibility.gif"><img loading="lazy" decoding="async" src="media/visibility.gif" alt="Separate simulation: visibility-aware speed control during turning."></a><figcaption>Separate simulation: visibility-aware speed control during turning.</figcaption></figure><figure class="study"><a href="media/replay.gif"><img loading="lazy" decoding="async" src="media/replay.gif" alt="Separate recorded-log replay: both the recorded trajectory and replay contacted an obstacle."></a><figcaption>Separate recorded-log replay: both the recorded trajectory and replay contacted an obstacle.</figcaption></figure></div></section>
 </article>
 <div class="jump-list"><a href="projects.html#planning">← Autonomous navigation</a><a href="projects.html">All projects</a></div>
   </main>

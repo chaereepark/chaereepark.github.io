@@ -47,33 +47,7 @@
 <a class="back" href="projects.html#perception">← Scene understanding</a>
 <h1>Tray Perception &amp; MLOps</h1><ul class="tags"><li>Classification</li><li>Data loop</li></ul>
 <article>
-<section class="project-section">
-  <h2>Overview</h2>
-  <ul>
-    <li>A delivery robot uses tray images to decide when to return. An incorrect prediction can send it back with food still on board or leave it waiting beside an empty tray.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>My Role</h2>
-  <ul>
-    <li><strong>Machine Learning Engineer at Bear Robotics.</strong> I handled field error analysis, training data review and model retraining for tray occupancy detection.</li>
-  </ul>
-</section>
-<section class="project-section">
-  <h2>What I Did</h2>
-  <ul>
-    <li><strong>Failure analysis.</strong> I reviewed predictions under glare, shadows and water droplets, including cases where objects sat near the tray rim.</li>
-    <li><strong>Data tools.</strong> I built assisted labeling, duplicate detection and image review tools to curate difficult examples.</li>
-    <li><strong>Retraining.</strong> I added reviewed examples to the training data and used challenging field cases for evaluation.</li>
-  </ul>
-<figure class="study"><a href="media/trays.png"><img loading="lazy" src="media/trays.png" alt="Challenging examples for tray classification."></a><figcaption>Challenging examples for tray classification.</figcaption></figure>
-</section>
-<section class="project-section">
-  <h2>Deployment</h2>
-  <ul>
-    <li>I retrained a MobileNetV3-Small classifier and deployed it on commercial service robots.</li>
-  </ul>
-</section>
+<p class="case-status">Commercial model · Team project | Individual ownership: data quality &amp; evaluation</p><p class="case-lead">I improved the data and evaluation loop for a lightweight tray occupancy classifier. The main challenge was not adding model capacity, but handling systematic field failures and preventing contaminated evaluation.</p><div class="case-metrics"><div><strong>96.8 → 98.4</strong><span>Offline F1 (%)</span><small>Team release, fixed test</small></div><div><strong>72 → 93%</strong><span>Field reproduction success</span><small>Team release, 130 robot tests</small></div><div><strong>2,886</strong><span>Labels recovered</span><small>Individual pipeline fix</small></div></div><section class="project-section"><h2>Data-centric ML pipeline</h2><figure class="case-figure"><div class="case-flow"><div class="flow-step"><span class="step-num">01</span><strong>Field logs</strong><small>Review glare, water, shadows and rim objects</small></div><div class="flow-step"><span class="step-num">02</span><strong>Data curation</strong><small>Assisted labels, exact/near-duplicate review</small></div><div class="flow-step"><span class="step-num">03</span><strong>Training</strong><small>Human-approved hard cases; MobileNetV3-Small</small></div><div class="flow-step"><span class="step-num">04</span><strong>Evaluation &amp; release</strong><small>Held-out condition slices; robot QA</small></div></div><figcaption>Data and evaluation workflow. Synthetic images are restricted to training.</figcaption></figure><ul><li><strong>My contribution.</strong> Built assisted labeling and review tools, duplicate filtering, hard-negative generation with a human approval gate, and condition-specific model comparison.</li><li><strong>Dataset integrity.</strong> Investigated train/validation leakage, session-level splits, label loss and mask-label inconsistencies. Recovered missing labels caused by the storage split.</li><li><strong>Deployment.</strong> Team retrained the MobileNetV3-Small classifier and released it using RKNN/NPU inference and temporal voting.</li></ul><figure class="study"><a href="media/trays.png"><img loading="lazy" decoding="async" src="media/trays.png" alt="Field hard cases for tray occupancy classification."></a><figcaption>Field hard cases for tray occupancy classification.</figcaption></figure><figure class="study"><a href="media/tray-condition-distribution.png"><img loading="lazy" decoding="async" src="media/tray-condition-distribution.png" alt="Evaluation data: distribution across environmental conditions."></a><figcaption>Evaluation data: distribution across environmental conditions.</figcaption></figure></section><section class="project-section"><h2>Evaluation by failure mode</h2><figure class="case-figure case-chart"><div class="chart-head">Offline F1 by condition (%)</div><div class="chart-group"><strong>Overall</strong><div class="bar-row"><span>Previous</span><div class="bar-track"><span class="bar-fill " style="width:96.8%"></span></div><b>96.8</b></div><div class="bar-row"><span>Release</span><div class="bar-track"><span class="bar-fill accent" style="width:98.4%"></span></div><b>98.4</b></div></div><div class="chart-group"><strong>Direct sunlight</strong><div class="bar-row"><span>Previous</span><div class="bar-track"><span class="bar-fill " style="width:91.9%"></span></div><b>91.9</b></div><div class="bar-row"><span>Release</span><div class="bar-track"><span class="bar-fill accent" style="width:99.2%"></span></div><b>99.2</b></div></div><div class="chart-group"><strong>Water spill</strong><div class="bar-row"><span>Previous</span><div class="bar-track"><span class="bar-fill " style="width:86%"></span></div><b>86.0</b></div><div class="bar-row"><span>Release</span><div class="bar-track"><span class="bar-fill accent" style="width:96.5%"></span></div><b>96.5</b></div></div><div class="chart-group"><strong>Dark</strong><div class="bar-row"><span>Previous</span><div class="bar-track"><span class="bar-fill " style="width:96.8%"></span></div><b>96.8</b></div><div class="bar-row"><span>Release</span><div class="bar-track"><span class="bar-fill accent" style="width:95.7%"></span></div><b>95.7</b></div></div><figcaption>Fixed test of 16,155 images. Team release metrics, not an isolated ablation of my changes.</figcaption></figure><p class="case-note"><strong>Interpretation.</strong> The dark slice regressed by 1.1 points. The isolated benefit of synthetic augmentation was not measured; the results are for the released model and data pipeline together.</p></section>
 </article>
 <div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
   </main>
