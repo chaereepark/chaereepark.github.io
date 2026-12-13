@@ -134,30 +134,37 @@ h2 { margin: 0; font-family: var(--serif); font-size: 28px; font-weight: 600; }
 /* The illustration is drawn on white: keep it on a light panel in dark mode */
 :root[data-theme="dark"] .overview img,
 :root[data-theme="dark"] .area-art { background: #fff; border-radius: 10px; }
-.areas { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
-.area { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.area-head { margin: 0; padding-bottom: 8px; border-bottom: 2px solid currentColor; display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; }
-.area-head span { white-space: nowrap; margin-left: 6px; font-weight: 400; color: var(--muted); }
+.areas { margin-top: 34px; }
+.area { scroll-margin-top: 84px; }
+.area + .area { margin-top: 40px; }
+.area-head { margin: 0; padding-bottom: 10px; border-bottom: 2px solid currentColor; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 21px; font-weight: 600; line-height: 1.3; }
+.area-head span { white-space: nowrap; font-size: 13px; font-weight: 400; color: var(--muted); }
 .area.proprio .area-head { color: var(--area-proprio); }
 .area.scene .area-head { color: var(--area-scene); }
 .area.planning .area-head { color: var(--area-planning); }
 .area-art { display: none; }
 
-.card { display: block; border: 1px solid var(--card-line); border-radius: 10px; overflow: hidden; color: var(--ink); background: var(--surface); }
-a.card:hover { text-decoration: none; color: var(--ink); border-color: var(--card-line-hover); box-shadow: 0 2px 10px var(--shadow); }
-a.card:hover .card-title { text-decoration: underline; text-underline-offset: 3px; }
-.thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--photo-bg); }
+.project-list { list-style: none; margin: 0; padding: 0; }
+.project-list > li + li { border-top: 1px solid var(--line); }
+.card { display: grid; grid-template-columns: minmax(0, 25%) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; padding: 22px 0; color: var(--ink); }
+a.card:hover { color: var(--ink); text-decoration: none; }
+a.card:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+a.card .card-title { color: var(--link); }
+a.card .card-title::after { content: " →"; white-space: nowrap; }
+a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text-underline-offset: 3px; }
+.thumb, .slot { width: 100%; aspect-ratio: 16 / 9; }
+.thumb { display: block; object-fit: contain; background: var(--photo-bg); }
 .thumb.white { background: #fff; }
-.slot { width: 100%; aspect-ratio: 16 / 9; background: var(--slot-bg); color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; font-size: 13px; }
-.card-body { padding: 14px 16px 16px; }
+.slot { background: var(--slot-bg); color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 12px; font-size: 13px; }
+.card-body { min-width: 0; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
 .featured { font-weight: 700; padding: 2px 7px; border-radius: 4px; background: var(--featured-bg); color: var(--featured-fg); letter-spacing: 0.06em; }
 .dot { width: 8px; height: 8px; border-radius: 4px; background: var(--bear); flex: none; }
 .dot.kaist { background: var(--kaist); }
 .dot.tefa { background: var(--tefa); }
-.card-title { margin-top: 6px; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card-title { margin-top: 5px; font-size: 19px; font-weight: 600; line-height: 1.3; }
 .result { margin-top: 10px; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--ink); }
-.desc { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.desc { margin-top: 7px; max-width: 76ch; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 .tags { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
 .tags li { font-size: 12px; padding: 3px 8px; border-radius: 4px; background: var(--tag-bg); color: var(--ink-2); }
 .tags li.badge { font-weight: 600; background: var(--chip-bg); color: var(--link); }
@@ -189,13 +196,20 @@ a.card:hover .card-title { text-decoration: underline; text-underline-offset: 3p
 /* Narrow screens: each area gets its own slice of the figure */
 @media (max-width: 860px) {
   .overview { display: none; }
-  .areas { grid-template-columns: 1fr; gap: 40px; }
+  .areas { margin-top: 22px; }
+  .area-head { margin-top: 16px; }
+  .card { grid-template-columns: 30% minmax(0, 1fr); gap: 20px; }
   .area-art { display: block; position: relative; overflow: hidden; width: 100%; max-width: 400px; margin: 0 auto; aspect-ratio: 400 / 395; }
   .area-art img { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: auto; }
   .area.scene .area-art img { left: -100%; }
   .area.planning .area-art img { left: -200%; }
 }
 @media (max-width: 560px) {
+  .area-head { font-size: 18px; }
+  .card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .card-title { font-size: 18px; }
+  .slot { aspect-ratio: auto; min-height: 76px; }
+  .thumb { max-height: 220px; }
   .wrap { padding: 0 20px; }
   main.wrap { padding-top: 40px; }
   h1 { font-size: 42px; }

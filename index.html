@@ -81,22 +81,23 @@
 
       <div class="areas">
 
-        <div class="area proprio" id="proprioception">
+        <section class="area proprio" id="proprioception">
           <div class="area-art" aria-hidden="true"><img src="assets/img/research-overview.svg#individual" alt=""></div>
           <h3 class="area-head">Robot state estimation <span>3 projects</span></h3>
+          <ul class="project-list" role="list">
 
-          <a class="card" href="anomalies.html">
+          <li><a class="card" href="anomalies.html">
             <img class="thumb white" src="media/contact.png" alt="Motor signals during reverse contact" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Collision &amp; Driving Anomaly Detection</div>
-              <div class="result">[Key result — e.g. collision recall / false-alarm rate on field logs]</div>
+              <!-- <div class="result">[Key result — e.g. collision recall / false-alarm rate on field logs]</div> -->
               <div class="desc">Detects contact while reversing from motor signals; separates wheel slip from collisions in field logs.</div>
               <ul class="tags"><li class="badge">US Patent Filed</li><li>Time series</li><li>Anomaly detection</li></ul>
             </div>
-          </a>
+          </a></li>
 
-          <a class="card" href="proprioception.html">
+          <li><a class="card" href="proprioception.html">
             <div class="slot">Soft robot experiment</div>
             <div class="card-body">
               <div class="meta"><span class="dot kaist" aria-hidden="true"></span>KAIST · 2021–23</div>
@@ -104,9 +105,9 @@
               <div class="desc">Aligns sim and real sensors without paired data; ~67% lower shape error than a sim-only LSTM.</div>
               <ul class="tags"><li class="badge">Soft Robotics 2025</li><li>Sim-to-real</li><li>SOFA</li></ul>
             </div>
-          </a>
+          </a></li>
 
-          <article class="card">
+          <li><article class="card">
             <div class="slot">Manipulator force/torque</div>
             <div class="card-body">
               <div class="meta"><span class="dot tefa" aria-hidden="true"></span>TEFA Robotics · 2024</div>
@@ -114,25 +115,27 @@
               <div class="desc">Estimates six-axis force and torque for industrial manipulators; research internship at TEFA Robotics.</div>
               <ul class="tags"><li>6-axis F/T</li><li>Manipulation</li></ul>
             </div>
-          </article>
-        </div>
+          </article></li>
+          </ul>
+        </section>
 
-        <div class="area scene" id="perception">
+        <section class="area scene" id="perception">
           <div class="area-art" aria-hidden="true"><img src="assets/img/research-overview.svg#individual" alt=""></div>
           <h3 class="area-head">Scene understanding <span>3 projects</span></h3>
+          <ul class="project-list" role="list">
 
-          <a class="card" href="semantic-mapping.html">
+          <li><a class="card" href="semantic-mapping.html">
             <div class="slot">Annotated floor map</div>
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Semantic Mapping &amp; Auto-Annotation</div>
-              <div class="result">[Key result — e.g. agreement with human labels / labeling time saved]</div>
+              <!-- <div class="result">[Key result — e.g. agreement with human labels / labeling time saved]</div> -->
               <div class="desc">Segmentation, depth and poses place obstacles on the floor map; compared with human labels.</div>
               <ul class="tags"><li>Segmentation</li><li>Mapping</li></ul>
             </div>
-          </a>
+          </a></li>
 
-          <a class="card" href="vision-language.html">
+          <li><a class="card" href="vision-language.html">
             <div class="slot">Camera view when the robot is stuck</div>
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
@@ -140,9 +143,9 @@
               <div class="desc">A fine-tuned, quantized vision-language model explains from one camera frame why the robot is stuck; inference profiled on the robot.</div>
               <ul class="tags"><li>VLM</li><li>Quantization</li></ul>
             </div>
-          </a>
+          </a></li>
 
-          <a class="card" href="trays.html">
+          <li><a class="card" href="trays.html">
             <img class="thumb" src="media/trays.png" alt="Hard cases for empty-tray classification" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
@@ -150,35 +153,38 @@
               <div class="desc">Error-review tools turn reflections and droplets into training data and evaluation sets.</div>
               <ul class="tags"><li>Classification</li><li>Data loop</li></ul>
             </div>
-          </a>
-        </div>
+          </a></li>
+          </ul>
+        </section>
 
-        <div class="area planning" id="planning">
+        <section class="area planning" id="planning">
           <div class="area-art" aria-hidden="true"><img src="assets/img/research-overview.svg#individual" alt=""></div>
           <h3 class="area-head">Autonomous navigation <span>2 projects</span></h3>
+          <ul class="project-list" role="list">
 
-          <a class="card" href="remapping.html">
+          <li><a class="card" href="remapping.html">
             <img class="thumb" src="media/frontiers.gif" alt="Learned frontier selection versus nearest-frontier baseline" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Autonomous Mapping &amp; Remapping</div>
-              <div class="result">[Key result — e.g. coverage or mapping time vs. nearest-frontier]</div>
+              <!-- <div class="result">[Key result — e.g. coverage or mapping time vs. nearest-frontier]</div> -->
               <div class="desc">A learned policy (BC+PPO) decides when to explore and when to revisit; tested in Gazebo and on a mobile robot.</div>
               <ul class="tags"><li class="badge">US Patent Filed</li><li>IL / RL</li><li>Gazebo</li><li>SLAM</li></ul>
             </div>
-          </a>
+          </a></li>
 
-          <a class="card" href="mppi.html">
+          <li><a class="card" href="mppi.html">
             <div class="slot">Turning trajectories</div>
             <div class="card-body">
               <div class="meta"><span class="featured">Featured</span><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">RL-Guided MPPI</div>
-              <div class="result">[Key result — e.g. success rate in tight turns vs. vanilla MPPI]</div>
+              <!-- <div class="result">[Key result — e.g. success rate in tight turns vs. vanilla MPPI]</div> -->
               <div class="desc">An RL policy proposes control sequences for MPPI in tight turns and goals behind the robot.</div>
               <ul class="tags"><li>RL</li><li>MPPI</li></ul>
             </div>
-          </a>
-        </div>
+          </a></li>
+          </ul>
+        </section>
 
       </div>
 
