@@ -170,7 +170,7 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
 .desc { margin-top: 6px; max-width: 76ch; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
 .tags { margin: 9px 0 0; display: flex; flex-wrap: wrap; gap: 2px 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-transform: lowercase; }
 .tags li + li::before { content: "·"; margin: 0 8px; }
-.tags li.badge.deployed { color: var(--area-proprio); background: var(--slot-bg); border-radius: 3px; padding: 1px 6px; }
+.tags li.badge.release-status { color: var(--area-proprio); background: var(--slot-bg); border-radius: 3px; padding: 1px 6px; }
 .tags li.badge { font-weight: 500; color: var(--link); text-transform: none; }
 
 .legend { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
@@ -261,7 +261,9 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
 .additional .card { grid-template-columns: minmax(0, 16%) minmax(0, 1fr); padding: 16px 0; }
 .additional .card-title { font-size: 19px; }
 .additional .slot { font-size: 12px; }
-.additional .tags { display: none; }
+.additional .tags { margin: 0; }
+.additional .tags li:not(.release-status) { display: none; }
+.additional .tags .release-status { margin-top: 8px; }
 @media (max-width: 860px) {
   .mobile-areas { display: flex; gap: 16px; margin-top: 20px; padding: 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 4px; }
   .mobile-areas .mobile-overview { flex: 0 0 min(86%, 360px); scroll-snap-align: start; margin: 0; }
