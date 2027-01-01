@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=5">
+  <link rel="stylesheet" href="assets/css/home.css?v=8">
   <script>
     (function () {
       var t = null;
@@ -50,11 +50,11 @@
       <div class="hero-text">
         <h1>Chaeree Park</h1>
         <p class="role">Machine Learning Engineer · <a href="https://www.bearrobotics.ai/">Bear Robotics</a> · Seoul</p>
-        <p class="bio">I build physical AI systems for mobile robots, from simulation and policy learning to onboard inference.</p>
-        <p class="bio">At Bear Robotics, I use real driving logs to calibrate simulators, train robots to explore unfamiliar spaces and deploy perception models on service robots.</p>
-        <p class="bio">At KAIST, I studied how a soft robot can estimate its shape by transferring what it learns in simulation to its own sensors.</p>
+        <p class="bio">I build simulators from real robot motion and train perception models that run on service robots.</p>
+        <p class="bio">At Bear Robotics, I use driving logs to calibrate simulation, train exploration policies with imitation and reinforcement learning, and deploy a hazard detector trained with synthetic data from Isaac Sim.</p>
+        <p class="bio">At KAIST, I trained a soft robot to estimate its shape by combining simulated deformations with readings from its own sensors.</p>
         <ul class="chips" aria-label="Research interests">
-          <li>Robot learning</li>
+          <li>Physical AI</li>
           <li>Sim-to-real transfer</li>
           <li>Autonomous navigation</li>
           <li>Proprioception</li>
@@ -99,9 +99,15 @@
 <li id="planning"><a class="card" href="teacher-student.html">
 <span class="project-photo photo-teacher-student"><img loading="lazy" src="media/covers/nav.jpg" alt="Mobile robot platform in a corridor, shown for hardware context"><span class="route-pane"><img loading="lazy" src="media/covers/route.jpg" alt="Learned navigation trajectory in one Gazebo test map"></span></span>
 <div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-<div class="card-title">Teacher–Student Learning for Mobile Robot Navigation</div>
+<div class="card-title">System Identification and Teacher–Student Learning for Mobile Robots</div>
 <div class="desc">I built a navigation simulator and identified the robot’s motion dynamics from driving logs. Median position error over two seconds fell from 2.7 cm to 0.3 cm.</div>
 <div class="project-status">System identification · Imitation learning · Gazebo</div></div></a></li>
+<li id="perception"><a class="card" href="floor-hazard.html">
+<span class="project-photo photo-floor-hazard"><img loading="lazy" src="media/covers/hazard.jpg" alt="Cables and power strip detected on a simulated warehouse floor"></span>
+<div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+<div class="card-title">On-Device Floor Hazard Detection</div>
+<div class="desc">I trained a detector with Isaac Sim images and deployed it on a robot’s integrated GPU. It reached 0.832 F1 at a median latency of 90 ms.</div>
+<div class="project-status">Isaac Sim · OpenVINO INT8 · ROS</div></div></a></li>
 <li><a class="card" href="remapping.html">
 <span class="project-photo photo-remapping"><img loading="lazy" src="media/covers/area.jpg" alt="Service robot displaying the remapping interface, paired with a simulated exploration route"><span class="photo-plan"><img loading="lazy" src="media/covers/explore.png" alt=""></span></span>
 <div class="card-body">
@@ -111,18 +117,12 @@
               <div class="project-status">Beta release · US patent filed</div>
             </div>
           </a></li>
-<li id="perception"><a class="card" href="semantic-mapping.html">
+<li><a class="card" href="semantic-mapping.html">
 <span class="project-photo photo-semantic-mapping"><img loading="lazy" src="media/covers/hospital.jpg" alt="Robot approaching the reception desk in an Isaac Sim hospital"></span>
 <div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
 <div class="card-title">Semantic Mapping &amp; Language-Guided Navigation</div>
 <div class="desc">I turned object names into navigation goals. In an Isaac Sim hospital, the robot found 17 of 24 targets and reached 15 without contact.</div>
 <div class="project-status">Isaac Sim hospital · 24 instructions</div></div></a></li>
-<li><a class="card" href="floor-hazard.html">
-<span class="project-photo photo-floor-hazard"><img loading="lazy" src="media/covers/hazard.jpg" alt="Cables and power strip detected on a simulated warehouse floor"></span>
-<div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-<div class="card-title">On-Device Floor Hazard Detection</div>
-<div class="desc">I trained a detector with Isaac Sim images and deployed it on a robot’s integrated GPU. It reached 0.832 F1 at a median latency of 90 ms.</div>
-<div class="project-status">Isaac Sim · OpenVINO INT8 · ROS</div></div></a></li>
 <li id="proprioception"><a class="card" href="proprioception.html">
 <span class="project-photo photo-proprioception"><img loading="lazy" src="media/covers/physical.png" alt="Physical soft robot with embedded sensors from Figure 4c of the paper"></span>
 <div class="card-body">
@@ -189,7 +189,7 @@
             <div class="when">2021 – 23</div>
           </li>
         </ol>
-        <p class="stack"><b>Stack</b> — Python, C++, PyTorch, ROS, Isaac Sim, Gazebo, SOFA, OpenVINO</p>
+        <p class="stack"><b>Stack</b> — Python, C++, PyTorch, ROS 1, ROS 2 Nav2, Isaac Sim, OpenUSD, Gazebo, SOFA, OpenVINO, Docker</p>
       </div>
 
       <div id="publications">
@@ -246,6 +246,6 @@
       });
     })();
   </script>
-  <script src="assets/js/language.js?v=5"></script>
+  <script src="assets/js/language.js?v=8"></script>
 </body>
 </html>

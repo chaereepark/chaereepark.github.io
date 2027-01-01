@@ -407,3 +407,26 @@ html[lang="ko"] .card .desc {font-size:15px}
   html[lang="ko"] .detail h1 {font-size:clamp(25px,7vw,32px)}
   html[lang="ko"] .bio {font-size:16px}
 }
+
+/* Research figures retain a light plotting surface in both themes. */
+.detail .method-plate {margin:20px 0 24px;break-inside:avoid}
+.method-plate .panels {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:20px 14px 16px;background:#fff;color:#1d3048;border-block:1.5px solid #51657c}
+.method-plate .panel {position:relative;text-align:center;font:400 15px/1.35 var(--sans)}
+.method-plate .panel svg {width:100%;height:auto;max-width:198px;display:block;margin:0 auto 12px}
+.method-plate .panel b {display:block;font-weight:650}
+.method-plate .panel i {font:italic 15px Georgia,serif;color:#275cb5}
+.method-plate small {display:block;margin-top:5px;color:#445870;font:400 13.5px/1.42 var(--sans);text-wrap:balance}
+.method-plate .panels:not(.parallel) .panel+.panel::before {position:absolute;content:'';width:24px;height:12px;left:-26px;top:40px;background:#51657c;clip-path:polygon(0 44%,70% 44%,70% 8%,100% 50%,70% 92%,70% 56%,0 56%)}
+.detail .method-plate figcaption {margin:10px 0 0;font:400 14px/1.55 var(--sans);color:var(--muted);text-align:left}
+.method-plate figcaption b {color:var(--ink)}
+@media(max-width:680px){
+ .method-plate .panels {grid-template-columns:1fr;padding:14px 6px;gap:24px}
+ .method-plate .panel {display:grid;grid-template-columns:43% minmax(0,1fr);gap:12px;align-items:center;text-align:left}
+ .method-plate .panel svg {margin:0}
+ .method-plate .panels:not(.parallel) .panel+.panel::before {left:calc(21.5% - 10px);top:-18px;transform:rotate(90deg);width:20px}
+ .method-plate small {text-wrap:pretty}
+}
+
+.chips {text-transform:none}
+.method-plate .plate-ko,html[lang="ko"] .method-plate .plate-en {display:none}
+html[lang="ko"] .method-plate .plate-ko {display:inline;font-family:var(--sans)!important}
