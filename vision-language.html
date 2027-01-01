@@ -52,15 +52,12 @@
 <ul class="tags"><li>VLM</li><li>Quantization</li></ul>
 <article>
 <div style="font:600 13px/1.5 var(--mono,monospace);color:var(--muted);margin-bottom:6px">TL;DR</div>
-<ul class="facts case-summary"><li>Fine-tuned SmolVLM2 to explain why a mobile robot stopped</li><li>Reduced onboard inference from about 40 s to 2 s without changing the model</li></ul>
-<nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a></nav>
-<section class="project-section" id="problem"><h2>Problem</h2><ul class="facts"><li>The same board responded much more slowly during navigation</li></ul></section>
-<section class="project-section" id="role"><h2>My role</h2><ul class="facts"><li>Fine-tuned the model with LoRA and profiled it during navigation</li></ul></section>
-<section class="project-section" id="approach"><h2>Approach</h2><ul class="facts"><li>Froze the vision encoder and trained the language model to identify five causes from one frame</li><li>Timed image encoding, prefill and decoding separately</li><li>Traced token generation delays to CPU scheduling</li></ul></section>
-<section class="project-section" id="results"><h2>Results</h2><ul class="facts"><li>Changing CPU scheduling restored a response time of about 2 s</li><li>W8A8 quantization reduced macro recall from 0.70 to 0.57 on 60 validation images</li></ul><figure class="measure"><figcaption>Onboard inference time during navigation</figcaption><div class="key"><span>Original scheduling</span><span>Revised scheduling</span></div><div class="sample">Same model, approximate time per response</div><div class="rail"><i aria-hidden="true" style="--extent:100.00%"></i><span>40 s</span></div><div class="rail"><i aria-hidden="true" style="--extent:5.00%"></i><span>2 s</span></div></figure></section>
-<section class="project-section" id="takeaway"><h2>Takeaway</h2><ul class="facts"><li>The prototype explains stops to operators while navigation software handles motion and safety</li><li>W8A8 recall and CPU scheduling latency came from separate tests</li></ul></section>
-
-
+<ul class="facts case-summary"><li>Fine-tuned SmolVLM2 to explain why a mobile robot stopped.</li><li>Changing CPU scheduling cut response time during navigation from about 40 s to 2 s.</li></ul>
+<nav class="contents" aria-label="On this page"><a href="#problem">Problem definition</a><a href="#role">My role</a><a href="#approach">Method</a><a href="#results">Results</a></nav>
+<section class="project-section" id="problem"><h2>Problem definition</h2><ul class="facts"><li>The same model ran much more slowly when it shared the onboard computer with navigation software.</li></ul></section>
+<section class="project-section" id="role"><h2>My role</h2><ul class="facts"><li>Trained the model with LoRA and measured each stage of inference during navigation.</li></ul></section>
+<section class="project-section" id="approach"><h2>Method</h2><ul class="facts"><li>Trained the model to distinguish five causes from a single frame and traced the delay to CPU scheduling during token generation.</li></ul></section>
+<section class="project-section" id="results"><h2>Results</h2><ul class="facts"><li>In a separate test on 60 images, W8A8 quantization lowered macro recall from 0.70 to 0.57.</li></ul><figure class="measure"><figcaption>Onboard inference time during navigation</figcaption><div class="key"><span>Original scheduling</span><span>Revised scheduling</span></div><div class="sample">Same model, approximate time per response</div><div class="rail"><i aria-hidden="true" style="--extent:100.00%"></i><span>40 s</span></div><div class="rail"><i aria-hidden="true" style="--extent:5.00%"></i><span>2 s</span></div></figure></section>
 </article>
 <div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
   </main>
@@ -88,6 +85,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=11"></script>
+  <script src="assets/js/language.js?v=17"></script>
 </body>
 </html>
