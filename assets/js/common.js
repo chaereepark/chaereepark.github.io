@@ -21,9 +21,12 @@ document.querySelectorAll('img[src$=".gif"]').forEach(img => {
       if (stop) context.drawImage(img, 0, 0)
       img.hidden = stop
       still.hidden = !stop
-      button.textContent = stop ? 'Play replay' : 'Show still frame'
+      const korean = document.documentElement.lang === 'ko'
+      still.setAttribute('aria-label', img.alt)
+      button.textContent = korean ? (stop ? '다시 재생' : '정지 화면 보기') : (stop ? 'Play replay' : 'Show still frame')
       button.setAttribute('aria-label', button.textContent + ' — ' + img.alt)
     }
+    document.addEventListener('portfolio-language', () => pause(img.hidden))
     pause(reduced.matches)
     button.addEventListener('click', () => pause(!img.hidden))
     reduced.addEventListener?.('change', event => pause(event.matches))
