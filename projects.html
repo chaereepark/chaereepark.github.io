@@ -73,7 +73,7 @@
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Collision &amp; Driving Anomaly Detection</div>
-              <div class="desc">Developed motor-based contact detection deployed on 115 customer robots in four countries. A separate TCN-based detector produced 5.5× fewer false alarms in offline tests at matched tuning recall.</div>
+              <div class="desc">I built a motor-based contact detector deployed on 115 robots and trained a separate model to spot unexpected responses to driving commands.</div>
               <div class="project-status">Contact detector in production · US patent filed</div>
             </div>
           </a></li>
@@ -83,7 +83,7 @@
             <div class="card-body">
               <div class="meta"><span class="dot kaist" aria-hidden="true"></span>KAIST · 2021–23</div>
               <div class="card-title">Sim-to-Real Soft Robot Proprioception</div>
-              <div class="desc">Studied unsupervised sim-to-real learning to estimate soft robot shape from embedded sensors. Shape estimation error decreased by approximately 67% in physical random-motion tests.</div>
+              <div class="desc">I used simulated deformation to estimate a physical soft robot’s shape from embedded strain sensors, without pairing each real motion with a simulated one.</div>
               <div class="project-status">Soft Robotics 2025</div>
             </div>
           </a></li>
@@ -93,7 +93,7 @@
             <div class="card-body">
               <div class="meta"><span class="dot tefa" aria-hidden="true"></span>TEFA Robotics · 2024</div>
               <div class="card-title">Manipulator Force/Torque Estimation</div>
-              <div class="desc">Investigated Transformer-based six-axis force and torque estimation from joint and actuator histories.</div>
+              <div class="desc">I designed a Transformer to estimate six-axis forces and torques on an industrial arm from motor currents and joint motion.</div>
 
             </div>
           </a></li>
@@ -109,8 +109,8 @@
             <img class="thumb white" src="media/semantic-sim-maps.jpg" alt="Simulated hazard locations projected onto a map" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-              <div class="card-title">Semantic Mapping &amp; Auto-Annotation</div>
-              <div class="desc">Mapped indoor hazards using multiple camera views and evaluated open-vocabulary models and automatic annotation.</div>
+              <div class="card-title">Semantic Mapping &amp; Language-Guided Navigation</div>
+              <div class="desc">I turned camera views into map annotations and tested whether a robot could find a named object, approach it and face it in Isaac Sim.</div>
 
             </div>
           </a></li>
@@ -120,7 +120,7 @@
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Stuck Situation Understanding</div>
-              <div class="desc">Fine-tuned SmolVLM2 to identify why a robot gets stuck. NPU optimization reduced on-robot inference time from about 40 to 2 seconds.</div>
+              <div class="desc">I fine-tuned SmolVLM2 to explain why a robot stopped. A CPU scheduling fix cut on-robot inference from about 40 seconds to 2.</div>
 
             </div>
           </a></li>
@@ -130,7 +130,7 @@
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Tray Perception &amp; MLOps</div>
-              <div class="desc">Worked on data quality and evaluation for a tray classifier deployed on 115 customer robots. The team's release F1 improved from 96.8% to 98.4%.</div>
+              <div class="desc">I recovered 2,886 training labels and built condition-level tests for a tray classifier. The team’s release passed 93% of 130 robot trials.</div>
               <div class="project-status">In production</div>
             </div>
           </a></li>
@@ -147,7 +147,7 @@
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Autonomous Mapping &amp; Remapping</div>
-              <div class="desc">Developed an exploration and revisit policy using imitation and reinforcement learning. Mapping time was 28.4% shorter than the rule-based baseline in a Gazebo hall test.</div>
+              <div class="desc">I combined learned exploration with selective revisits to cut mapping time by 28.4% in a Gazebo hall, then tested each decision separately.</div>
               <div class="project-status">Beta release · US patent filed</div>
             </div>
           </a></li>
@@ -156,8 +156,8 @@
             <img class="thumb white" src="media/mppi-stall-maps.png" alt="Goal-behind controller stall analysis" loading="lazy">
             <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-              <div class="card-title">RL-Guided MPPI Feasibility Study</div>
-              <div class="desc">Investigated MPPI failures in confined navigation scenarios and assessed whether reinforcement learning could help.</div>
+              <div class="card-title">RL-Guided MPPI &amp; Robot Navigation</div>
+              <div class="desc">I traced stalled turns to the way a motion planner scored trajectories and tested whether changing its objective could recover motion.</div>
 
             </div>
           </a></li>

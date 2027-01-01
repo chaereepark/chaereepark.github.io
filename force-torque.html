@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manipulator Force/Torque Estimation · Chaeree Park</title>
-  <meta name="description" content="Chaeree Park. Robot state estimation, scene understanding and autonomous navigation.">
+  <meta name="description" content="I designed a Transformer to estimate six-axis forces and torques on an industrial arm from motor currents and joint motion.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
@@ -47,7 +47,18 @@
 <a class="back" href="projects.html#proprioception">← Robot state estimation</a>
 <h1>Manipulator Force/Torque Estimation</h1><ul class="tags"><li>6-axis F/T</li><li>Manipulation</li></ul>
 <article>
-<p class="case-status">Research internship · TEFA Robotics, 2024</p><p class="case-lead">I investigated sensorless estimation of six-axis external wrench for industrial manipulators, where actuator signals reflect both external contact and the robot’s own motion.</p><section class="project-section"><h2>Research approach</h2><figure class="study"><img loading="lazy" src="assets/img/force-torque-flow.svg" alt="Conceptual schematic: joint and actuator histories feed a temporal model to estimate Cartesian force and torque."><figcaption>Conceptual schematic: joint and actuator histories feed a temporal model to estimate Cartesian force and torque.</figcaption></figure><ul><li><strong>Input design.</strong> Combine motor current and joint-state information so the model can account for motion-dependent actuator loading.</li><li><strong>Model architecture.</strong> Design a spatiotemporal Transformer to capture interactions between joints as well as temporal changes.</li><li><strong>Output.</strong> Estimate three Cartesian force and three torque components without adding a dedicated force/torque sensor to the deployed system.</li></ul></section><section class="project-section"><h2>Engineering considerations</h2><ul><li><strong>Identifiability.</strong> External load must be distinguished from inertial, gravitational and friction effects.</li><li><strong>Evaluation requirements.</strong> Assess error across motion, direction, load and unseen trajectories; compare with a dynamics-based estimator and force/torque reference where available.</li></ul><p class="case-note"><strong>Interpretation.</strong> These are research objectives and evaluation considerations. A verified quantitative experiment report was not available in the connected project notes, so no accuracy or deployment claim is made.</p><p><a href="experience.html">Research experience →</a></p></section>
+<p class="case-status">Research internship · TEFA Robotics, 2024</p>
+<p class="case-lead">How much of a motor’s current comes from contact with the outside world? I investigated how an industrial arm could estimate that load using signals already available in its joints.</p>
+<section class="project-section">
+<h2>Separating contact from motion</h2>
+<p>Acceleration, gravity and friction all change motor current. I combined current histories with joint states so the model could interpret changes in the context of the arm’s motion.</p>
+<figure class="study"><img loading="lazy" src="assets/img/force-torque-flow.svg" alt="Conceptual schematic: joint and actuator histories feed a temporal model to estimate Cartesian force and torque."><figcaption>Conceptual schematic: joint and actuator histories feed a temporal model to estimate Cartesian force and torque.</figcaption></figure>
+</section>
+<section class="project-section">
+<h2>Estimating the load at the tool</h2>
+<p>I designed a spatiotemporal Transformer to relate movement across joints over time and estimate three forces and three torques at the tool. The next validation step is to compare those estimates with a reference sensor on trajectories excluded from training.</p>
+
+</section>
 </article>
 <div class="jump-list"><a href="projects.html#proprioception">← Robot state estimation</a><a href="projects.html">All projects</a></div>
   </main>
