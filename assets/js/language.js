@@ -316,6 +316,7 @@
   "Future work · Finding a moved object": "향후 확장 · 이동한 물체 다시 찾기",
   "The hospital test used a static scene. If a supply cart moves, the robot may reach the right coordinates and find an empty space.": "병원 주행 실험에서는 물체의 위치가 고정돼 있었습니다. 실제 병원에서 의료용 카트가 옮겨지면 로봇이 지도에 기록된 위치에 정확히 도착해도 카트를 찾지 못할 수 있습니다.",
   "I plan to adapt the revisit strategy from Auto Remapping to check the cart from a second viewpoint before updating its location. I’ll compare this with a static map on retrieval success and extra distance travelled.": "자율 재매핑의 재방문 전략을 적용해 보려 합니다. 카트가 보이지 않으면 다른 각도에서 다시 살펴보고 이동이 확인되면 지도에 새 위치를 반영할 계획입니다. 정적 지도를 쓸 때와 비교해 카트를 다시 찾은 비율과 추가 주행 거리를 측정하겠습니다.",
+  "Related project → On-Device Floor Hazard Detection": "온디바이스 바닥 위험물 검출 보기",
   "Related project → Autonomous Mapping and Remapping": "자율 탐사와 자동 재매핑 보기",
   "Future work · Updating a digital twin as the scene changes": "향후 확장 · 현장 변화에 맞춘 디지털 트윈 갱신",
   "The current revisit rule uses uncertainty in the robot’s pose. I plan to add a second trigger from Semantic Mapping when an object is missing from its recorded location.": "현재는 로봇의 위치 추정이 불확실할 때 재방문을 결정합니다. 앞으로는 시맨틱 지도에 기록된 위치에 물체가 보이지 않을 때도 그곳을 재방문 후보에 넣을 계획입니다.",
