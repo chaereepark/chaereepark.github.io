@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=9">
+  <link rel="stylesheet" href="assets/css/home.css?v=11">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script>
     (function () {
@@ -20,7 +20,21 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-</head>
+<style>
+main.career.wrap{max-width:1120px}.career .work{list-style:disc}.career .jobs{margin:22px 0 40px}
+.career .jobs>li{display:block;padding:24px 0}
+.job-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 20px;flex-wrap:wrap}
+.job-head h2{font-size:clamp(20px,2.1vw,25px);letter-spacing:-.02em}
+.career .job-role{font-weight:550;color:var(--muted);margin:0 0 14px}
+.career .when{font:500 14px var(--mono,monospace);color:var(--muted);font-variant-numeric:tabular-nums}
+.career .work{padding-left:1.2em;margin:0;line-height:1.68;font-size:16px}
+.career .work li{margin:7px 0;padding-left:3px}
+.career .work li::marker{color:var(--muted);font-size:.8em}
+.career .work a{font-weight:600;margin-right:.45em;text-underline-offset:4px}
+.career .stack{margin:16px 0 0;font-size:14px;color:var(--muted)}.stack strong{margin-right:8px}.career .degrees{margin:16px 0 28px}
+.degrees span{color:var(--muted);margin-left:10px}
+@media(max-width:620px){.career .job-role{margin-top:6px}.career .work{font-size:15px}.career .when{font-size:13px}.degrees span{display:block;margin:0}.career .work a{display:block}.career .jobs>li{padding:20px 0}}
+</style></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -47,13 +61,13 @@
 
   <main id="main" class="wrap page career">
 <h1 id="experience">Experience</h1>
-<ol class="jobs"><li><img loading="lazy" src="https://www.jointips.or.kr/data/file/team/2038883238_0sBL9SaN_blue_logo.png" alt="" onerror="this.style.visibility='hidden'"><div><h2>Bear Robotics</h2><div class="job-role">Machine Learning Engineer</div><p>I calibrate simulators from fleet logs, train exploration policies and deploy perception models on service robots. My development work is primarily in ROS 1, and I also use Nav2 in ROS 2.</p><p>I helped build an MLOps pipeline for data quality and model evaluation. I use Docker and GPU servers for model development.</p><p>Bear Robotics uses Google Kubernetes Engine (GKE) in production.</p><div class="links"><a href="semantic-mapping.html">Language-guided navigation</a> <a href="floor-hazard.html">On-device hazard detection</a> <a href="teacher-student.html">System identification and imitation learning</a> <a href="remapping.html">Mapping and remapping →</a> <a href="anomalies.html">Collision detection →</a></div></div><span class="when">Feb 2025 – Present</span></li>
-<li><img loading="lazy" src="https://d3fz21mhsj2acn.cloudfront.net/companies/logo/tefa-robotics.webp" alt="" onerror="this.style.visibility='hidden'"><div><h2>TEFA Robotics</h2><div class="job-role">Research Intern</div><p>Six-axis force and torque estimation for industrial manipulators.</p><div class="links"><a href="force-torque.html">Force and torque estimation →</a></div></div><span class="when">Jan – May 2024</span></li>
-<li><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/KAIST_logo.svg" alt="" onerror="this.style.visibility='hidden'"><div><h2>KAIST Biorobotics Lab</h2><div class="job-role">Graduate Researcher</div><p>I used SOFA finite-element simulations and real strain signals to learn a shared representation, then tested shape estimation and contact detection on a physical soft robot. This work led to a first-author paper in Soft Robotics.</p><div class="links"><a href="proprioception.html">Soft robot proprioception →</a></div></div><span class="when">Mar 2021 – Jul 2023</span></li>
-<li><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/KAIST_logo.svg" alt="" onerror="this.style.visibility='hidden'"><div><h2>KAIST Robotics and AI Lab</h2><div class="job-role">Research Intern</div><p>Quadruped locomotion in RaiSim with Prof. Jemin Hwangbo.</p></div><span class="when">Jul – Aug 2020</span></li></ol>
+<ol class="jobs"><li><div class="job-head"><h2>Bear Robotics</h2><span class="when">Feb 2025 – Present</span></div><div class="job-role">Machine Learning Engineer</div><ul class="work"><li><a href="teacher-student.html">LightSim</a> <span>Built a mobile robot simulator and identified motion parameters from driving logs. Median position error at 2 s fell from 2.7 to 0.3 cm.</span></li><li><a href="remapping.html">Autonomous mapping</a> <span>Built autonomous exploration and remapping for service robots. Modeled sensor errors in Gazebo using logs from 87 robots.</span></li><li><a href="anomalies.html">Reverse-contact detection</a> <span>Deployed torque-based stopping during reverse travel on 115 robots across 83 sites.</span></li><li><a href="trays.html">Tray perception and MLOps</a> <span>Recovered 2,886 labels and built NPU evaluation tests. The team’s release improved robot test performance from 72% to 93%.</span></li><li><a href="floor-hazard.html">Floor hazards</a> <span>Quantized the detector to INT8 with OpenVINO for inference on the robot’s integrated GPU.</span></li><li><a href="semantic-mapping.html">Semantic mapping</a> <span>Converted object names into navigation goals in Isaac Sim. The robot reached 15 of 24 requested targets.</span></li></ul><div class="stack"><strong>Development environment</strong> <span>Docker, GPU servers, ROS 2 Nav2</span></div></li>
+<li><div class="job-head"><h2>TEFA Robotics</h2><span class="when">Jan – May 2024</span></div><div class="job-role">Research Intern</div><ul class="work"><li><a href="force-torque.html">Force and torque estimation</a> <span>Designed a Transformer to estimate six-axis loads from motor currents and joint motion.</span></li></ul></li>
+<li><div class="job-head"><h2>KAIST Biorobotics Lab</h2><span class="when">Mar 2021 – Jul 2023</span></div><div class="job-role">Graduate Researcher</div><ul class="work"><li><a href="proprioception.html">Soft robot proprioception</a> <span>Combined SOFA simulation and strain measurements to reduce marker error from 2.12 to 1.68 mm during random motion.</span></li><li><a href="https://doi.org/10.1089/soro.2024.0025">First-author paper in Soft Robotics (2025)</a></li></ul></li>
+<li><div class="job-head"><h2>KAIST Robotics and AI Lab</h2><span class="when">Jul – Aug 2020</span></div><div class="job-role">Research Intern</div><ul class="work"><li>Quadruped locomotion in RaiSim with Prof. Jemin Hwangbo.</li></ul></li></ol>
 <h2>Education</h2>
 
-<ul><li><strong>KAIST</strong>, M.S. in Mechanical Engineering, Mar 2021 – Feb 2023<br>Advisor: Prof. Jung Kim</li><li><strong>KAIST</strong>, B.S. in Mechanical Engineering, Sep 2016 – Feb 2021</li></ul>
+<ul class="work degrees"><li><strong>KAIST</strong>, M.S. in Mechanical Engineering, Mar 2021 – Feb 2023 <span>Advisor: Prof. Jung Kim</span></li><li><strong>KAIST</strong>, B.S. in Mechanical Engineering, Sep 2016 – Feb 2021</li></ul>
 
 <div class="links"><a href="cv.html">Full CV →</a><a href="publications.html">Conference contributions →</a></div>
   </main>
@@ -80,7 +94,7 @@
       });
     })();
   </script>
-  <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=9"></script>
+  <script src="assets/js/common.js?v=4"></script>
+  <script src="assets/js/language.js?v=29"></script>
 </body>
 </html>
