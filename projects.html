@@ -65,38 +65,25 @@
 </nav>
 <div class="areas">
 
-        <section class="area proprio" id="proprioception"><span id="interaction"></span>
+        <section class="area planning" id="planning">
 
-          <h2 class="area-head"><span class="area-name">Robot state estimation</span> <span class="area-count">3 projects</span></h2>
+          <h2 class="area-head"><span class="area-name">Autonomous navigation</span> <span class="area-count">2 projects</span></h2>
           <ul class="project-list" role="list">
 
-          <li><a class="card" href="anomalies.html">
-<span class="project-photo photo-anomalies"><img loading="lazy" src="media/covers/base.jpg" alt="Drive base of the service robot used to illustrate motor-based contact sensing"></span>
+          <li><a class="card" href="teacher-student.html">
+<span class="project-photo photo-teacher-student"><img loading="lazy" src="media/covers/nav.jpg" alt="Mobile robot platform in a corridor, shown for hardware context"><span class="route-pane"><img loading="lazy" src="media/covers/route.jpg" alt="Learned navigation trajectory in one Gazebo test map"></span></span>
+<div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+<div class="card-title">Teacher–Student Learning for Mobile Robot Navigation</div>
+<div class="desc">I built a navigation simulator and identified the robot’s motion dynamics from driving logs. Median position error over two seconds fell from 2.7 cm to 0.3 cm.</div>
+<div class="project-status">System identification · Imitation learning · Gazebo</div></div></a></li>
+
+          <li><a class="card" href="remapping.html">
+<span class="project-photo photo-remapping"><img loading="lazy" src="media/covers/area.jpg" alt="Service robot displaying the remapping interface, paired with a simulated exploration route"><span class="photo-plan"><img loading="lazy" src="media/covers/explore.png" alt=""></span></span>
 <div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-              <div class="card-title">Collision &amp; Driving Anomaly Detection</div>
-              <div class="desc">I built a motor-based contact detector deployed on 115 robots and trained a separate model to spot unexpected responses to driving commands.</div>
-              <div class="project-status">Contact detector in production · US patent filed</div>
-            </div>
-          </a></li>
-
-          <li><a class="card" href="proprioception.html">
-<span class="project-photo photo-proprioception"><img loading="lazy" src="media/covers/physical.png" alt="Physical soft robot with embedded sensors from Figure 4c of the paper"></span>
-<div class="card-body">
-              <div class="meta"><span class="dot kaist" aria-hidden="true"></span>KAIST · 2021–23</div>
-              <div class="card-title">Sim-to-Real Soft Robot Proprioception</div>
-              <div class="desc">I used simulated deformation to estimate a physical soft robot’s shape from embedded strain sensors, without pairing each real motion with a simulated one.</div>
-              <div class="project-status">Soft Robotics 2025</div>
-            </div>
-          </a></li>
-
-          <li><a class="card" href="force-torque.html">
-<span class="project-photo photo-force-torque"><img loading="lazy" src="media/covers/arm.png" alt="Industrial manipulator illustration from the research presentation"></span>
-<div class="card-body">
-              <div class="meta"><span class="dot tefa" aria-hidden="true"></span>TEFA Robotics · 2024</div>
-              <div class="card-title">Manipulator Force/Torque Estimation</div>
-              <div class="desc">I designed a Transformer to estimate six-axis forces and torques on an industrial arm from motor currents and joint motion.</div>
-
+              <div class="card-title">Autonomous Mapping &amp; Remapping</div>
+              <div class="desc">I combined learned exploration with selective revisits to cut mapping time by 28.4% in a Gazebo hall, then tested each decision separately.</div>
+              <div class="project-status">Beta release · US patent filed</div>
             </div>
           </a></li>
           </ul>
@@ -134,27 +121,40 @@
           </ul>
         </section>
 
-        <section class="area planning" id="planning">
+        <section class="area proprio" id="proprioception"><span id="interaction"></span>
 
-          <h2 class="area-head"><span class="area-name">Autonomous navigation</span> <span class="area-count">2 projects</span></h2>
+          <h2 class="area-head"><span class="area-name">Robot state estimation</span> <span class="area-count">3 projects</span></h2>
           <ul class="project-list" role="list">
 
-          <li><a class="card" href="remapping.html">
-<span class="project-photo photo-remapping"><img loading="lazy" src="media/covers/area.jpg" alt="Service robot displaying the remapping interface, paired with a simulated exploration route"><span class="photo-plan"><img loading="lazy" src="media/covers/explore.png" alt=""></span></span>
+          <li><a class="card" href="proprioception.html">
+<span class="project-photo photo-proprioception"><img loading="lazy" src="media/covers/physical.png" alt="Physical soft robot with embedded sensors from Figure 4c of the paper"></span>
 <div class="card-body">
-              <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-              <div class="card-title">Autonomous Mapping &amp; Remapping</div>
-              <div class="desc">I combined learned exploration with selective revisits to cut mapping time by 28.4% in a Gazebo hall, then tested each decision separately.</div>
-              <div class="project-status">Beta release · US patent filed</div>
+              <div class="meta"><span class="dot kaist" aria-hidden="true"></span>KAIST · 2021–23</div>
+              <div class="card-title">Sim-to-Real Soft Robot Proprioception</div>
+              <div class="desc">I used simulated deformation to estimate a physical soft robot’s shape from embedded strain sensors, without pairing each real motion with a simulated one.</div>
+              <div class="project-status">Soft Robotics 2025</div>
             </div>
           </a></li>
 
-          <li><a class="card" href="teacher-student.html">
-<span class="project-photo photo-teacher-student"><img loading="lazy" src="media/covers/nav.jpg" alt="Mobile robot platform in a corridor, shown for hardware context"><span class="route-pane"><img loading="lazy" src="media/covers/route.jpg" alt="Learned navigation trajectory in one Gazebo test map"></span></span>
-<div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-<div class="card-title">Teacher–Student Learning for Mobile Robot Navigation</div>
-<div class="desc">I built a navigation simulator and identified the robot’s motion dynamics from driving logs. Median position error over two seconds fell from 2.7 cm to 0.3 cm.</div>
-<div class="project-status">System identification · Imitation learning · Gazebo</div></div></a></li>
+          <li><a class="card" href="anomalies.html">
+<span class="project-photo photo-anomalies"><img loading="lazy" src="media/covers/base.jpg" alt="Drive base of the service robot used to illustrate motor-based contact sensing"></span>
+<div class="card-body">
+              <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+              <div class="card-title">Collision &amp; Driving Anomaly Detection</div>
+              <div class="desc">I built a motor-based contact detector deployed on 115 robots and trained a separate model to spot unexpected responses to driving commands.</div>
+              <div class="project-status">Contact detector in production · US patent filed</div>
+            </div>
+          </a></li>
+
+          <li><a class="card" href="force-torque.html">
+<span class="project-photo photo-force-torque"><img loading="lazy" src="media/covers/arm.png" alt="Industrial manipulator illustration from the research presentation"></span>
+<div class="card-body">
+              <div class="meta"><span class="dot tefa" aria-hidden="true"></span>TEFA Robotics · 2024</div>
+              <div class="card-title">Manipulator Force/Torque Estimation</div>
+              <div class="desc">I designed a Transformer to estimate six-axis forces and torques on an industrial arm from motor currents and joint motion.</div>
+
+            </div>
+          </a></li>
           </ul>
         </section>
 
