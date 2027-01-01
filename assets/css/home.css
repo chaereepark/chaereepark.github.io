@@ -455,3 +455,26 @@ html[lang="ko"] .hero .bio {line-height:1.72}
   .additional .card {grid-template-columns:1fr;gap:12px}
   .additional .project-photo {aspect-ratio:1.9}
 }
+
+/* Project notes and experiment evidence */
+main.detail article ul.facts {list-style:disc;padding:0 0 0 1.16em;margin:0;text-align:left}
+main.detail article ul.facts > li {padding:0 0 0 .12em;margin:0;line-height:1.58;text-wrap:pretty}
+main.detail article ul.facts > li + li {margin-top:6px}
+main.detail article ul.facts > li::marker {color:var(--muted);font-size:.8em}
+main.detail article ul.facts.case-summary {font-size:clamp(16px,1.55vw,18px);margin:0 0 24px;color:var(--ink);font-weight:520}
+main.detail article .case-summary.facts li:first-child {font-weight:640}
+main.detail article .project-section .facts {font-size:16px}
+main.detail article figure .facts,.detail .trial-set .facts {font:400 14px/1.5 var(--sans);color:var(--muted);margin-top:12px}
+.detail .trial-figure {margin:10px 0 0;break-inside:avoid}
+.detail .trial-figure img,.detail .trial-figure video {display:block;width:100%;max-height:440px;object-fit:contain;background:white}
+.detail .trial-figure video {aspect-ratio:16/9}
+.detail .trial-figure figcaption {margin-top:7px;font:400 14px/1.5 var(--sans);color:var(--muted)}
+.detail .trial-set {display:grid;gap:14px}
+.detail .link-facts a {text-underline-offset:3px}
+.detail .paper-video img {max-width:100%}
+@media(max-width:680px){
+ main.detail article .project-section .facts {font-size:15.5px}
+ main.detail article .project-section h2 {margin-bottom:9px}
+ main.detail article .project-section ul+.trial-figure {margin-top:16px}
+ main.detail article .project-section .link-facts {margin-top:12px}
+}

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=9">
+  <link rel="stylesheet" href="assets/css/home.css?v=10">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script>
     (function () {
@@ -49,16 +49,16 @@
 <a class="back" href="projects.html#proprioception">← Robot state estimation</a>
 <h1>Collision &amp; Driving Anomaly Detection</h1><ul class="tags"><li class="badge release-status">Contact detector in production</li><li class="badge">US Patent Filed</li><li>Time series</li><li>Anomaly detection</li></ul>
 <article>
-<p class="case-summary">My reverse-contact detector runs on 115 service robots across four countries.</p>
+<ul class="facts case-summary"><li>Reverse-contact stopping logic deployed on 115 robots at 83 sites in four countries</li><li>A separate model flags unusual sensor responses in recorded drives</li></ul>
 <nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a><a href="#future">Future work</a></nav>
-<section class="project-section" id="problem"><h2>Problem</h2><p>Heavy payloads and rough floors can both raise motor torque. A stop based on a single threshold can mistake normal driving for contact.</p></section>
-<section class="project-section" id="role"><h2>My role</h2><p>I built the ROS/C++ stopping logic and trained a separate diagnostic model on normal driving logs from 78 robots.</p></section>
+<section class="project-section" id="problem"><h2>Problem</h2><ul class="facts"><li>Heavy loads and uneven floors can raise motor torque without contact</li><li>A fixed threshold can stop the robot during normal driving</li></ul></section>
+<section class="project-section" id="role"><h2>My role</h2><ul class="facts"><li>Implemented the stop logic in ROS and C++</li><li>Trained a diagnostic model on normal driving logs from 78 robots</li></ul></section>
 <section class="project-section" id="approach"><h2>Approach</h2>
 <figure class="method-plate"><div class="panels parallel"><div class="panel"><svg aria-hidden="true" viewBox="0 0 180 88" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10V76H169M20 54H166M20 32H166M55 12V76M92 12V76M129 12V76" stroke="#92a4bc" stroke-width="0.7" fill="none" stroke-dasharray="2 3"/><path d="M20 10V76H169" stroke="#25354a" stroke-width="1" fill="none" stroke-dasharray=""/><path d="M21 57L34 53 42 58 51 47 60 53 70 49 79 57 90 51 98 52 106 23 113 17 118 40 125 49 140 54 151 51 163 53" stroke="#275cb5" stroke-width="2" fill="none" stroke-dasharray=""/></svg><div><b><i>(a)</i> <span>Robot telemetry</span></b><small>Motion commands and motor torque</small></div></div><div class="panel"><svg aria-hidden="true" viewBox="0 0 180 88" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10V76H169M20 54H166M20 32H166M55 12V76M92 12V76M129 12V76" stroke="#92a4bc" stroke-width="0.7" fill="none" stroke-dasharray="2 3"/><path d="M20 10V76H169" stroke="#25354a" stroke-width="1" fill="none" stroke-dasharray=""/><path d="M20 36H166" stroke="#bb5027" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/><path d="M21 57L34 53 42 58 51 47 60 53 70 49 79 57 90 51 98 52 106 23 113 17 118 40 125 49 140 54 151 51 163 53" stroke="#275cb5" stroke-width="2" fill="none" stroke-dasharray=""/><path d="M109 10V75" stroke="#097b70" stroke-width="2" fill="none" stroke-dasharray=""/><text x="135" y="17" fill="#097b70" text-anchor="middle" style="font:10px Arial,sans-serif" class="plate-en">STOP</text><text x="135" y="17" fill="#097b70" text-anchor="middle" style="font:10px Arial,sans-serif" class="plate-ko">정지</text></svg><div><b><i>(b)</i> <span>Onboard stop</span></b><small>Torque change → reverse-contact stop</small></div></div><div class="panel"><svg aria-hidden="true" viewBox="0 0 180 88" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10V76H169M20 54H166M20 32H166M55 12V76M92 12V76M129 12V76" stroke="#92a4bc" stroke-width="0.7" fill="none" stroke-dasharray="2 3"/><path d="M20 10V76H169" stroke="#25354a" stroke-width="1" fill="none" stroke-dasharray=""/><path d="M20 52H165" stroke="#097b70" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/><path d="M21 57L34 53 42 58 51 47 60 53 70 49 79 57 90 51 98 52 106 23 113 17 118 40 125 49 140 54 151 51 163 53" stroke="#275cb5" stroke-width="2" fill="none" stroke-dasharray=""/><path d="M111 22V51m-3 -4 3 4 3 -4" stroke="#bb5027" stroke-width="2" fill="none" stroke-dasharray=""/></svg><div><b><i>(c)</i> <span>Offline diagnostics</span></b><small>Temporal model → prediction error</small></div></div></div><figcaption><span>The stop logic and the diagnostic model process telemetry independently. Only the stop logic controls the robot.</span></figcaption></figure>
-<p>I tracked changes in motor torque against a running baseline. For diagnostics, a temporal convolutional network predicted how sensors should respond to commands. I checked whether the deviation persisted across time or sensors.</p></section>
-<section class="project-section" id="results"><h2>Results</h2><p>The stopping system reached 83 sites. In a separate 21.7-hour offline test, false contact windows fell from 32.1 to 5.8 per hour. Both settings detected the five tuning clips.</p></section>
-<section class="project-section" id="takeaway"><h2>Deployment decision</h2><p>I kept the learned detector diagnostic. Five examples used for tuning cannot establish recall on unseen collisions.</p></section>
-<section class="project-section" id="future"><h2>Fleet monitoring</h2><p>I plan to connect fleet telemetry to an MLOps pipeline and build a dashboard for support staff. It will flag drops in site usage and changes in tire, gyroscope or motor signals for review before a customer reports a problem.</p></section>
+<ul class="facts"><li>Tracked torque changes against a running baseline</li><li>Predicted sensor responses to commands with a temporal convolutional network</li><li>Checked whether errors persisted or appeared across multiple sensors</li></ul></section>
+<section class="project-section" id="results"><h2>Results</h2><ul class="facts"><li>In 21.7 hours of offline testing, false contact windows fell from 32.1 to 5.8 per hour</li><li>Both settings detected the same five tuning clips</li></ul></section>
+<section class="project-section" id="takeaway"><h2>Deployment decision</h2><ul class="facts"><li>Five tuning clips cannot establish recall on unseen collisions</li><li>Kept the learned model in diagnostics and the stop logic in control</li></ul></section>
+<section class="project-section" id="future"><h2>Fleet monitoring</h2><ul class="facts"><li>Connect fleet telemetry to the MLOps pipeline and build a support dashboard</li><li>Flag site usage drops and tire, gyro or motor issues before customers report them</li></ul></section>
 <div class="evidence"><figure class="study"><a href="media/contact.png"><img loading="lazy" decoding="async" src="media/contact.png" alt="Measured motor signals during reverse contact."></a><figcaption>Measured motor signals during reverse contact.</figcaption></figure></div>
 
 </article>
@@ -88,6 +88,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=9"></script>
+  <script src="assets/js/language.js?v=10"></script>
 </body>
 </html>
