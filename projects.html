@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=9">
+  <link rel="stylesheet" href="assets/css/home.css?v=11">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script>
     (function () {
@@ -70,16 +70,16 @@
           <h2 class="area-head"><span class="area-name">Autonomous navigation</span> <span class="area-count">2 projects</span></h2>
           <ul class="project-list" role="list">
 
-          <li><a class="card" href="teacher-student.html">
+          <li><a class="card featured-item" href="teacher-student.html">
 <span class="project-photo photo-teacher-student"><img loading="lazy" src="media/covers/nav.jpg" alt="Mobile robot platform in a corridor, shown for hardware context"><span class="route-pane"><img loading="lazy" src="media/covers/route.jpg" alt="Learned navigation trajectory in one Gazebo test map"></span></span>
-<div class="card-body"><div class="meta">Bear Robotics</div>
+<div class="card-body"><div class="meta"><span class="featured-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7l3.12 6.55 7.23.94-5.29 5.04 1.35 7.15L12 17.9l-6.41 3.48 1.35-7.15-5.29-5.04 7.23-.94Z"/></svg><span>Selected</span></span>Bear Robotics</div>
 <div class="card-title">System Identification and Teacher–Student Learning for Mobile Robots</div>
 <ul class="desc project-points"><li>Calibrated a custom simulator with velocity commands and motion logs from a service robot</li><li>Reduced median position error at two seconds from 2.7 cm to 0.3 cm</li><li>Trained a policy to imitate MPPI and compared it with MPC on 80 Gazebo maps</li></ul></div></a></li>
 
-          <li><a class="card" href="remapping.html">
+          <li><a class="card featured-item" href="remapping.html">
 <span class="project-photo photo-remapping"><img loading="lazy" src="media/covers/area.jpg" alt="Service robot displaying the remapping interface, paired with a simulated exploration route"><span class="photo-plan"><img loading="lazy" src="media/covers/explore.png" alt=""></span></span>
 <div class="card-body">
-              <div class="meta">Bear Robotics<span class="credit">US patent filed</span></div>
+              <div class="meta"><span class="featured-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7l3.12 6.55 7.23.94-5.29 5.04 1.35 7.15L12 17.9l-6.41 3.48 1.35-7.15-5.29-5.04 7.23-.94Z"/></svg><span>Selected</span></span>Bear Robotics<span class="credit">US patent filed</span></div>
               <div class="card-title">Autonomous Mapping &amp; Remapping</div>
               <ul class="desc project-points"><li>Trained a policy to choose exploration goals and used the pose graph to decide when to revisit</li><li>Mapped a Gazebo hall 28.4% faster than nearest-frontier exploration with a fixed return route</li></ul>
             </div>
@@ -92,14 +92,14 @@
           <h2 class="area-head"><span class="area-name">Scene understanding</span> <span class="area-count">3 projects</span></h2>
           <ul class="project-list" role="list">
 
-          <li><a class="card" href="floor-hazard.html">
+          <li><a class="card featured-item" href="floor-hazard.html">
 <span class="project-photo photo-floor-hazard"><img loading="lazy" src="media/covers/hazard.jpg" alt="Cables and power strip detected on a simulated warehouse floor"></span>
-<div class="card-body"><div class="meta">Bear Robotics</div>
+<div class="card-body"><div class="meta"><span class="featured-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7l3.12 6.55 7.23.94-5.29 5.04 1.35 7.15L12 17.9l-6.41 3.48 1.35-7.15-5.29-5.04 7.23-.94Z"/></svg><span>Selected</span></span>Bear Robotics</div>
 <div class="card-title">On-Device Floor Hazard Detection</div>
 <ul class="desc project-points"><li>Added 5,588 Isaac Sim images to train a cable and power strip detector</li><li>Deployed an INT8 model with OpenVINO on the robot’s integrated GPU</li><li>Office F1 of 0.832 at the deployed threshold, with 90 ms median inference time</li></ul></div></a></li>
-<li><a class="card" href="semantic-mapping.html">
+<li><a class="card featured-item" href="semantic-mapping.html">
 <span class="project-photo photo-semantic-mapping"><img loading="lazy" src="media/covers/hospital.jpg" alt="Robot approaching the reception desk in an Isaac Sim hospital"></span>
-<div class="card-body"><div class="meta">Bear Robotics</div>
+<div class="card-body"><div class="meta"><span class="featured-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7l3.12 6.55 7.23.94-5.29 5.04 1.35 7.15L12 17.9l-6.41 3.48 1.35-7.15-5.29-5.04 7.23-.94Z"/></svg><span>Selected</span></span>Bear Robotics</div>
 <div class="card-title">Semantic Mapping &amp; Language-Guided Navigation</div>
 <ul class="desc project-points"><li>Matched objects across camera views and converted natural-language requests into goal poses</li><li>Identified 17 of 24 targets in an Isaac Sim hospital and reached 15 without contact</li></ul></div></a></li>
 
@@ -121,10 +121,10 @@
           <h2 class="area-head"><span class="area-name">Robot state estimation</span> <span class="area-count">3 projects</span></h2>
           <ul class="project-list" role="list">
 
-          <li><a class="card" href="proprioception.html">
+          <li><a class="card featured-item" href="proprioception.html">
 <span class="project-photo photo-proprioception"><img loading="lazy" src="media/covers/physical.png" alt="Physical soft robot with embedded sensors from Figure 4c of the paper"></span>
 <div class="card-body">
-              <div class="meta">KAIST · 2021–23<span class="credit"><cite>Soft Robotics</cite> 2025</span></div>
+              <div class="meta"><span class="featured-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7l3.12 6.55 7.23.94-5.29 5.04 1.35 7.15L12 17.9l-6.41 3.48 1.35-7.15-5.29-5.04 7.23-.94Z"/></svg><span>Selected</span></span>KAIST · 2021–23<span class="credit"><cite>Soft Robotics</cite> 2025</span></div>
               <div class="card-title">Sim-to-Real Soft Robot Proprioception</div>
               <ul class="desc project-points"><li>Combined simulated deformations with strain sensor readings to estimate a soft robot’s shape</li><li>Trained without matching simulated and physical motions frame by frame</li><li>Reduced marker error from 2.12 to 1.68 mm in random-motion tests on the physical robot</li></ul>
             </div>
@@ -179,6 +179,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=9"></script>
+  <script src="assets/js/language.js?v=11"></script>
 </body>
 </html>

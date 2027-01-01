@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=10">
+  <link rel="stylesheet" href="assets/css/home.css?v=11">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script>
     (function () {
@@ -54,8 +54,8 @@
 <section class="project-section" id="problem"><h2>Problem</h2><ul class="facts"><li>The same board responded much more slowly during navigation</li></ul></section>
 <section class="project-section" id="role"><h2>My role</h2><ul class="facts"><li>Fine-tuned the model with LoRA and profiled it during navigation</li></ul></section>
 <section class="project-section" id="approach"><h2>Approach</h2><ul class="facts"><li>Froze the vision encoder and trained the language model to identify five causes from one frame</li><li>Timed image encoding, prefill and decoding separately</li><li>Traced token generation delays to CPU scheduling</li></ul></section>
-<section class="project-section" id="results"><h2>Results</h2><ul class="facts"><li>Changing CPU scheduling restored a response time of about 2 s</li><li>W8A8 quantization reduced macro recall from 0.70 to 0.57 on 60 validation images</li></ul></section>
-<section class="project-section" id="takeaway"><h2>Takeaway</h2><ul class="facts"><li>The prototype explains stops to operators while navigation software handles motion and safety</li></ul></section>
+<section class="project-section" id="results"><h2>Results</h2><ul class="facts"><li>Changing CPU scheduling restored a response time of about 2 s</li><li>W8A8 quantization reduced macro recall from 0.70 to 0.57 on 60 validation images</li></ul><figure class="measure"><figcaption>Onboard inference time during navigation</figcaption><div class="key"><span>Original scheduling</span><span>Revised scheduling</span></div><div class="sample">Same model, approximate time per response</div><div class="rail"><i aria-hidden="true" style="--extent:100.00%"></i><span>40 s</span></div><div class="rail"><i aria-hidden="true" style="--extent:5.00%"></i><span>2 s</span></div></figure></section>
+<section class="project-section" id="takeaway"><h2>Takeaway</h2><ul class="facts"><li>The prototype explains stops to operators while navigation software handles motion and safety</li><li>W8A8 recall and CPU scheduling latency came from separate tests</li></ul></section>
 <div class="evidence"><figure class="study"><img loading="lazy" src="assets/img/vlm-pipeline.svg" alt="Architecture schematic: frozen vision path and LoRA-adapted language model produce a class and explanation."><figcaption>Architecture schematic: frozen vision path and LoRA-adapted language model produce a class and explanation.</figcaption></figure></div>
 
 </article>
@@ -85,6 +85,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=10"></script>
+  <script src="assets/js/language.js?v=11"></script>
 </body>
 </html>
