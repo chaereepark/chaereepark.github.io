@@ -303,7 +303,17 @@
   "Industrial manipulator illustration from the research presentation": "연구 발표 자료의 산업용 로봇 팔 예시",
   "Figure 4c · The physical soft robot and its simulated counterpart during motion.": "그림 4(c) · 동작 중인 실물 소프트 로봇과 이에 대응하는 시뮬레이션 모델입니다.",
   "Simulated deformation of the soft robot from Figure 4c": "논문 그림 4(c)의 소프트 로봇 변형 시뮬레이션",
-  "Learned navigation trajectory in one Gazebo test map": "Gazebo 테스트 맵 한 곳에서 학습 정책으로 주행한 경로"
+  "Learned navigation trajectory in one Gazebo test map": "Gazebo 테스트 맵 한 곳에서 학습 정책으로 주행한 경로",
+  "Future work": "향후 확장",
+  "I compared a VLMaps-style feature map with an object map built from multiple views. I connected language queries to goal selection and tested navigation in an unseen Isaac Sim hospital using ground-truth poses and a floor plan derived from scene geometry.": "VLMaps 방식의 특징 지도와 여러 시점의 관측을 합친 객체 지도를 비교했습니다. 자연어 명령을 주행 목표로 변환하고, 처음 보는 Isaac Sim 병원에서 시뮬레이터가 제공한 로봇 위치와 공간 형상으로 만든 지도를 사용해 주행을 평가했습니다.",
+  "Future work · Finding a moved object": "향후 확장 · 이동한 물체 다시 찾기",
+  "The hospital test used a static scene. If a supply cart moves, the robot may reach the right coordinates and find an empty space.": "병원 주행 실험에서는 물체의 위치가 고정돼 있었습니다. 실제 병원에서 의료용 카트가 옮겨지면 로봇이 지도에 기록된 위치에 정확히 도착해도 카트를 찾지 못할 수 있습니다.",
+  "I plan to adapt the revisit strategy from Auto Remapping to check the cart from a second viewpoint before updating its location. I’ll compare this with a static map on retrieval success and extra distance travelled.": "자율 재매핑의 재방문 전략을 응용해, 카트가 보이지 않을 때 다른 각도에서 다시 관측하고 이동이 확인되면 지도에 새 위치를 반영할 계획입니다. 정적 지도를 쓸 때와 비교해 카트 재발견 성공률과 추가 주행 거리를 측정하겠습니다.",
+  "Related project → Autonomous Mapping and Remapping": "연관 프로젝트 → 자율 매핑과 구역 재매핑",
+  "Future work · Updating a digital twin as the scene changes": "향후 확장 · 현장 변화에 맞춘 디지털 트윈 갱신",
+  "The current revisit rule uses uncertainty in the robot’s pose. I plan to add a second trigger from Semantic Mapping when an object is missing from its recorded location.": "현재는 로봇의 위치 추정이 불확실할 때 재방문을 결정합니다. 여기에 시맨틱 지도를 활용해 기록된 위치에서 물체가 보이지 않는 경우도 재방문 후보에 넣을 계획입니다.",
+  "If a cart moves and blocks an aisle, I’ll test updating just the cart’s position and the affected passage in the digital twin. I’ll compare update time and map accuracy against a full rescan.": "예를 들어 카트가 이동해 통로를 막으면 디지털 트윈에서 카트 위치와 해당 통로의 주행 가능 여부만 갱신하는 방식을 실험하려 합니다. 전체 공간을 다시 탐사할 때와 비교해 갱신 시간과 지도 정확도를 평가하겠습니다.",
+  "Related project → Semantic Mapping and Language-Guided Navigation": "연관 프로젝트 → 시맨틱 지도와 언어 기반 주행"
 };
   const root = document.documentElement;
   const button = document.querySelector('.language-toggle');

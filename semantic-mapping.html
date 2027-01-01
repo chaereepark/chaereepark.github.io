@@ -49,13 +49,17 @@
 <a class="back" href="projects.html#perception">← Scene understanding</a>
 <h1>Semantic Mapping &amp; Language-Guided Navigation</h1><ul class="tags"><li>Isaac Sim</li><li>OWLv2</li><li>VLM</li><li>Navigation</li></ul>
 <article><p class="case-summary">The robot found 17 of 24 targets, up from 7 with LSeg. It reached 15, stopped within one metre and faced the right object without contact.</p>
-<nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a><a href="#future">Future work</a></nav>
 <figure class="study demo-study"><video controls playsinline preload="metadata" aria-label="Language-guided navigation in a simulated hospital" src="media/go_to_object.mp4"></video><figcaption>Isaac Sim · 55 seconds at 13× speed. The demo includes successes and two failed attempts. Scores cover all 24 commands.</figcaption></figure>
 <section class="project-section" id="problem"><h2>Problem</h2><p>“Go to the hospital bed” leaves two questions. Which bed does the instruction refer to, and where can the robot stop to face it? A 2D lidar map alone cannot answer either.</p></section>
-<section class="project-section" id="role"><h2>My role</h2><p>I built an object map from RGB images, camera poses and lidar. I connected open-vocabulary search to goal selection and evaluated the full drive in an unseen Isaac Sim hospital.</p></section>
+<section class="project-section" id="role"><h2>My role</h2><p>I compared a VLMaps-style feature map with an object map built from multiple views. I connected language queries to goal selection and tested navigation in an unseen Isaac Sim hospital using ground-truth poses and a floor plan derived from scene geometry.</p></section>
 <section class="project-section" id="approach"><h2>Approach</h2><p>I stored OWLv2 features from 1,281 photos, aligned monocular depth to the floor and merged detections across views. A vision-language model inspected the top five matches. I then selected a nearby free position and oriented the robot toward the object.</p></section>
 <section class="project-section" id="results"><h2>Results</h2><p>I fixed 24 instructions before mapping. The robot made no contact in any run, but two correct searches still failed the final approach. In a separate real office, adding image-based obstacles raised AUROC from 0.714 to 0.873 across 345 map tiles.</p></section><figure class="comparison"><figcaption>Object retrieval on the same 24 instructions</figcaption><div class="score-row"><span>LSeg</span><b>7 / 24</b></div><div class="score-row"><span>OWLv2</span><b>15 / 24</b></div><div class="score-row"><span>OWLv2 + VLM</span><b>17 / 24</b></div><p>The final drive also had to stop within one metre, face the object and avoid contact.</p></figure>
 <section class="project-section" id="takeaway"><h2>Takeaway</h2><p>The biggest improvement came from finding objects in the images. Switching from LSeg to OWLv2 raised retrieval from 7 to 15 commands. The final vision-language check added two more, too few to establish a separate gain.</p></section>
+<section class="project-section" id="future"><h2>Future work · Finding a moved object</h2>
+<p>The hospital test used a static scene. If a supply cart moves, the robot may reach the right coordinates and find an empty space.</p>
+<p>I plan to adapt the revisit strategy from Auto Remapping to check the cart from a second viewpoint before updating its location. I’ll compare this with a static map on retrieval success and extra distance travelled.</p>
+<p><a href="remapping.html">Related project → Autonomous Mapping and Remapping</a></p></section>
 </article>
 <div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
   </main>
@@ -83,6 +87,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=5"></script>
+  <script src="assets/js/language.js?v=6"></script>
 </body>
 </html>

@@ -50,12 +50,16 @@
 <h1>Autonomous Mapping &amp; Remapping</h1><ul class="tags"><li class="badge release-status">Mapping · Beta release</li><li class="badge">US Patent Filed</li><li>IL / RL</li><li>Gazebo</li><li>SLAM</li></ul>
 <article>
 <p class="case-summary">Learned exploration and selective revisits cut mapping time by 28.4% in a Gazebo hall.</p>
-<nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a><a href="#future">Future work</a></nav>
 <section class="project-section" id="problem"><h2>Problem</h2><p>A robot can correct accumulated drift by returning to familiar places. Always following the same return route adds travel even when the map is already well constrained.</p></section>
 <section class="project-section" id="role"><h2>My role</h2><p>I led the mapping workflow from simulator calibration to ROS/C++ integration and beta testing on service robots. I evaluated the learned policy separately in simulation.</p></section>
 <section class="project-section" id="approach"><h2>Approach</h2><p>I calibrated Gazebo using driving logs from 87 robots. Across 28 held-out robots, median wheel-odometry error over 20 m was 0.57 m in reality, 0.08 m in the original simulator and 0.74 m after calibration. I trained a goal ranker with behavior cloning and PPO, then used the pose graph to decide when to revisit.</p></section>
 <section class="project-section" id="results"><h2>Results</h2><p>Across 10 paired hall runs, mean trajectory error was 0.110 m versus 0.144 m for nearest-frontier exploration with a fixed return route. The combined system also finished 28.4% sooner.</p></section>
 <section class="project-section" id="takeaway"><h2>Takeaway</h2><p>In a separate 30-pair test, changing only the revisit rule saved 27.5% in time. Mean trajectory error rose from 0.142 m to 0.169 m. The uncertainty exceeded our 5 cm tolerance, so the faster route still needed accuracy checks.</p></section>
+<section class="project-section" id="future"><h2>Future work · Updating a digital twin as the scene changes</h2>
+<p>The current revisit rule uses uncertainty in the robot’s pose. I plan to add a second trigger from Semantic Mapping when an object is missing from its recorded location.</p>
+<p>If a cart moves and blocks an aisle, I’ll test updating just the cart’s position and the affected passage in the digital twin. I’ll compare update time and map accuracy against a full rescan.</p>
+<p><a href="semantic-mapping.html">Related project → Semantic Mapping and Language-Guided Navigation</a></p></section>
 <div class="evidence"><div class="case-gallery"><figure class="study"><a href="media/sim-real.gif"><img loading="lazy" decoding="async" src="media/sim-real.gif" alt="Simulation versus physical robot map reconstruction."></a><figcaption>Simulation versus physical robot map reconstruction.</figcaption></figure>
 <figure class="study"><a href="media/calibration.png"><img loading="lazy" decoding="async" src="media/calibration.png" alt="SLAM maps before and after sensor calibration."></a><figcaption>SLAM maps before and after sensor calibration.</figcaption></figure>
 <figure class="study"><a href="media/frontiers.gif"><img loading="lazy" decoding="async" src="media/frontiers.gif" alt="Grid simulation: learned frontier selection versus nearest-frontier baseline."></a><figcaption>Grid simulation: learned frontier selection versus nearest-frontier baseline.</figcaption></figure>
@@ -88,6 +92,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=5"></script>
+  <script src="assets/js/language.js?v=6"></script>
 </body>
 </html>
