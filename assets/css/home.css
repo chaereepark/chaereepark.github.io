@@ -178,14 +178,8 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 
 /* Experience + publications */
-.career-sections { margin-top:clamp(52px,7vw,80px); }
-.career-sections > section { scroll-margin-top:84px; }
-.career-sections > section + section { margin-top:clamp(40px,5vw,60px); }
-.selected .meta .project-area { color:var(--link); font-weight:650; padding-right:10px; margin-right:2px; border-right:1px solid var(--line); }
-@media (max-width:540px) {
-  .selected .meta .project-area { flex-basis:100%; border:0; }
-  .selected .card .meta { row-gap:3px; }
-}
+.two-col { margin-top: 88px; display: flex; flex-wrap: wrap; gap: 32px 56px; }
+.two-col > div { flex: 1 1 400px; min-width: 0; }
 .col-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
 .col-head a { font-size: 14px; }
 .list { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
@@ -295,7 +289,7 @@ a.card:is(:hover, :focus-visible) .card-title { text-decoration: underline; text
 html[lang="en"] .language-toggle [lang="en"],html[lang="ko"] .language-toggle [lang="ko"] {color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:5px}
 html[lang="ko"] body {word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 html[lang="ko"] .detail p {line-height:1.8}
-
+.patent-heading {margin-top:34px}
 main.detail.wrap {padding-top:36px}
 main.detail article {margin-top:20px}
 main.detail .case-summary {font-size:clamp(19px,2vw,22px);line-height:1.5;font-weight:500;color:var(--link);text-wrap:pretty;margin:0 0 22px}
@@ -509,3 +503,37 @@ main.detail article figure .facts,.detail .trial-set .facts {font:400 14px/1.5 v
 .detail .paper-footage summary {color:var(--link);cursor:pointer;font:600 16px/1.55 var(--sans);margin-bottom:8px}
 .detail .paper-footage iframe {display:block;width:100%;border:0;aspect-ratio:16/9}
 @media(max-width:680px){.catalog .featured-mark{flex-basis:100%}.detail .measure .key{flex-wrap:wrap;gap:5px 14px}.detail .measure .rail{grid-template-columns:minmax(0,1fr) 65px}.detail .measure{margin:16px 0}.detail .trial-figure{margin-top:16px}}
+
+/* LightSim experiment notes */
+.ls-study .ls-flow {margin:0 0 8px;text-align:center;font:400 14px/1.45 var(--sans)}
+.ls-strip {display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:12px;color:var(--ink-2)}
+.ls-strip b {color:var(--link)}
+.ls-box {padding:12px 14px;border:1px solid var(--link);background:var(--slot-bg)}
+.ls-box strong {display:block;font-size:18px;letter-spacing:-.02em}
+.ls-loop {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:14px 0}
+.ls-loop div {position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--bg);border:1px solid var(--line);padding:12px 5px}
+.ls-loop div+div::before {position:absolute;content:"→";left:-23px;top:50%;transform:translateY(-50%);width:22px;color:var(--link)}
+.ls-loop small {color:var(--muted);font-size:13px}
+.ls-feedback {color:var(--link);font-size:13px}
+.ls-flow figcaption {margin-top:8px;color:var(--muted);text-align:left}
+.ls-equation {display:flex;align-items:baseline;justify-content:space-around;flex-wrap:wrap;gap:6px 16px;padding:13px 8px;background:var(--slot-bg);color:var(--ink);font:italic 19px/1.4 Georgia,serif}
+.ls-equation small {font:400 14px/1.5 var(--sans)}
+.ls-data {border-collapse:collapse;width:100%;font:400 14px/1.45 var(--sans);font-variant-numeric:tabular-nums;text-align:right;margin:6px 0 14px}
+.ls-data caption {text-align:left;font-size:15px;color:var(--ink);font-weight:650;margin:0 0 9px}
+.ls-data th,.ls-data td {padding:8px 5px;border-bottom:1px solid var(--line)}
+.ls-data th:first-child {text-align:left;padding-left:0}
+.ls-data thead {color:var(--muted);border-top:1.5px solid var(--ink)}
+.ls-data tbody th {font-weight:500}
+.ls-data td {white-space:nowrap}
+#approach .ls-data td:last-child {color:var(--link);font-weight:650}
+.ls-study .trial-set {margin:0}
+.ls-study .trial-set video {aspect-ratio:16/9}
+@media(max-width:680px){
+ .ls-study .ls-flow,.ls-study .ls-equation,.ls-study .ls-data {margin-block:15px}
+ .ls-loop {grid-template-columns:1fr;gap:18px}
+ .ls-loop div {padding:8px 4px;gap:2px}
+ .ls-loop div+div::before {left:50%;top:-20px;transform:translateX(-50%) rotate(90deg)}
+ .ls-data {font-size:13px}
+ .ls-data th,.ls-data td {padding:8px 3px}
+ .detail .ls-study .contents {justify-content:flex-start;gap:0 16px}
+}
