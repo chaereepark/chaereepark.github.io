@@ -80,8 +80,8 @@
 <span class="project-photo photo-remapping"><img loading="lazy" src="media/covers/area.jpg" alt="Service robot displaying the remapping interface, paired with a simulated exploration route"><span class="photo-plan"><img loading="lazy" src="media/covers/explore.png" alt=""></span></span>
 <div class="card-body">
               <div class="meta"><span class="featured-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7l3.12 6.55 7.23.94-5.29 5.04 1.35 7.15L12 17.9l-6.41 3.48 1.35-7.15-5.29-5.04 7.23-.94Z"/></svg><span>Selected</span></span>Bear Robotics<span class="credit">US patent filed</span></div>
-              <div class="card-title">Autonomous Mapping &amp; Remapping</div>
-              <ul class="desc project-points"><li>Trained a policy to choose exploration goals and used the pose graph to decide when to revisit</li><li>Mapped a Gazebo hall 28.4% faster than nearest-frontier exploration with a fixed return route</li></ul>
+              <div class="card-title">Autonomous Mapping with Calibrated Simulation and RL</div>
+              <ul class="desc project-points"><li>Modeled sensor errors from 87 robots and tested the calibration on 28 others</li><li>Trained an RL policy to select exploration goals and tested it with SLAM in Gazebo</li><li>Cut hall mapping time by 28.4% in simulation with the policy and a selective return rule</li></ul>
             </div>
           </a></li>
           </ul>
@@ -179,6 +179,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=20"></script>
+  <script src="assets/js/language.js?v=22"></script>
 </body>
 </html>
