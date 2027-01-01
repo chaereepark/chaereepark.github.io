@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=2">
+  <link rel="stylesheet" href="assets/css/home.css?v=4">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script>
     (function () {
@@ -53,9 +53,9 @@
 <nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a></nav>
 <section class="project-section" id="problem"><h2>Problem</h2><p>A robot can correct accumulated drift by returning to familiar places. Always following the same return route adds travel even when the map is already well constrained.</p></section>
 <section class="project-section" id="role"><h2>My role</h2><p>I led the mapping workflow from simulator calibration to ROS/C++ integration and beta testing on service robots. I evaluated the learned policy separately in simulation.</p></section>
-<section class="project-section" id="approach"><h2>Approach</h2><p>I calibrated Gazebo with wheel and gyroscope drift from real drives and checked it against held-out trajectories. I trained an attention model with behavior cloning and PPO to rank reachable goals, then used the pose graph to decide when to revisit.</p></section>
+<section class="project-section" id="approach"><h2>Approach</h2><p>I calibrated Gazebo using driving logs from 87 robots. Across 28 held-out robots, median wheel-odometry error over 20 m was 0.57 m in reality, 0.08 m in the original simulator and 0.74 m after calibration. I trained a goal ranker with behavior cloning and PPO, then used the pose graph to decide when to revisit.</p></section>
 <section class="project-section" id="results"><h2>Results</h2><p>Across 10 paired hall runs, mean trajectory error was 0.110 m versus 0.144 m for nearest-frontier exploration with a fixed return route. The combined system also finished 28.4% sooner.</p></section>
-<section class="project-section" id="takeaway"><h2>Takeaway</h2><p>Keeping the original exploration rule and changing only the return decision preserved most of the time savings. I would verify trajectory accuracy across more layouts before adopting the simpler option.</p></section>
+<section class="project-section" id="takeaway"><h2>Takeaway</h2><p>In a separate 30-pair test, changing only the revisit rule saved 27.5% in time. Mean trajectory error rose from 0.142 m to 0.169 m. The uncertainty exceeded our 5 cm tolerance, so the faster route still needed accuracy checks.</p></section>
 <div class="evidence"><div class="case-gallery"><figure class="study"><a href="media/sim-real.gif"><img loading="lazy" decoding="async" src="media/sim-real.gif" alt="Simulation versus physical robot map reconstruction."></a><figcaption>Simulation versus physical robot map reconstruction.</figcaption></figure>
 <figure class="study"><a href="media/calibration.png"><img loading="lazy" decoding="async" src="media/calibration.png" alt="SLAM maps before and after sensor calibration."></a><figcaption>SLAM maps before and after sensor calibration.</figcaption></figure>
 <figure class="study"><a href="media/frontiers.gif"><img loading="lazy" decoding="async" src="media/frontiers.gif" alt="Grid simulation: learned frontier selection versus nearest-frontier baseline."></a><figcaption>Grid simulation: learned frontier selection versus nearest-frontier baseline.</figcaption></figure>
@@ -88,6 +88,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=3"></script>
+  <script src="assets/js/language.js?v=4"></script>
 </body>
 </html>

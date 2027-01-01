@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-Device Floor Hazard Detection · Chaeree Park</title>
+  <meta name="description" content="I trained a detector with Isaac Sim images and deployed it on a robot’s integrated GPU. It reached 0.832 F1 at a median latency of 90 ms.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/home.css?v=4">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="index.html">Chaeree Park</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="index.html">About</a>
+          <a href="projects.html" aria-current="location">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="publications.html">Publications</a>
+          <a href="patents.html">Patents</a>
+          <a href="cv.html">CV</a>
+        </div>
+        <button type="button" class="language-toggle" aria-label="한국어로 전환" hidden><span lang="ko">한글</span><span lang="en">EN</span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap page detail">
+<a class="back" href="projects.html#perception">← Scene understanding</a>
+<h1>On-Device Floor Hazard Detection</h1><ul class="tags"><li>Isaac Sim</li><li>LoRA</li><li>DINOv2-S</li><li>OpenVINO INT8</li><li>ROS</li></ul>
+<article><p class="case-summary">Adding simulated images raised office F1 from 0.47 to 0.82. The final detector ran in 90 ms on the robot’s integrated GPU.</p>
+<nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a></nav>
+<figure class="study demo-study"><a href="media/floor-hazard.gif"><img src="media/floor-hazard.gif" alt="Isaac Sim · The lidar-only robot crosses two cables and a power strip. With a visual hazard layer, it drives around them." width="760" height="238"></a><figcaption>Isaac Sim · The lidar-only robot crosses two cables and a power strip. With a visual hazard layer, it drives around them.</figcaption></figure>
+<section class="project-section" id="problem"><h2>Problem</h2><p>Cables and power strips sit below the lidar scan. A height threshold also flags harmless floor markings, so the robot needs visual context to decide what to avoid.</p></section>
+<section class="project-section" id="role"><h2>My role</h2><p>I built the pipeline from synthetic scene generation and model training to a C++ ROS node that projects detections onto the planner’s costmap.</p></section>
+<section class="project-section" id="approach"><h2>Approach</h2><p>I varied lighting and object placement in Isaac Sim. I adapted Qwen3-VL-4B with LoRA and used boxes agreed on by two teacher runs to train a DINOv2-S detector. I quantized the student with OpenVINO INT8.</p></section>
+<section class="project-section" id="results"><h2>Results</h2><p>In the office evaluation, the student scored 0.832 F1 at its deployed threshold versus 0.823 for the teacher. On the robot, median student latency was 90 ms and p95 was 100 ms. In three of five simulated scenes, the number of hazards touched fell from three to zero.</p></section><figure class="comparison"><figcaption>Office box F1 by training data</figcaption><div class="score-row"><span>229 human-labeled frames</span><b>0.47</b></div><div class="score-row"><span>+ 5,588 simulated frames</span><b>0.82</b></div><div class="score-row"><span>+ 3,340 teacher-labeled frames</span><b>0.85</b></div><p>Each row uses its best threshold across three seeds. At the deployed threshold of 0.20, the final INT8 model scored 0.832 F1 on 228 hazards within 3 m.</p></figure>
+<section class="project-section" id="takeaway"><h2>Takeaway</h2><p>Synthetic data accounted for most of the measured gain. The extra teacher labels did not produce a clear improvement in this office. I used the office set during early design, so a fully independent site test remains important.</p></section>
+</article>
+<div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Chaeree Park</span>
+      <span>Based on <a href="https://github.com/alshedivat/al-folio">al-folio</a> · Hosted by <a href="https://pages.github.com/">GitHub Pages</a></span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.querySelector('.theme-toggle');
+      function label() {
+        btn.setAttribute('aria-label', root.getAttribute('data-theme') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      label();
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+  <script src="assets/js/common.js?v=2"></script>
+  <script src="assets/js/language.js?v=4"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=2">
+  <link rel="stylesheet" href="assets/css/home.css?v=4">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script>
     (function () {
@@ -52,14 +52,14 @@
         <img src="assets/img/research-overview.svg" width="1200" height="395" alt="Robot state estimation from joint torque, strain and motor current. Scene understanding through obstacle reasoning, tray detection and semantic mapping. Autonomous navigation from exploration goal selection to local motion planning.">
         <div class="overview-links">
           <a href="#proprioception" aria-label="View 3 projects in Robot state estimation"><span>View 3 projects <span aria-hidden="true">↓</span></span></a>
-          <a href="#perception" aria-label="View 3 projects in Scene understanding"><span>View 3 projects <span aria-hidden="true">↓</span></span></a>
+          <a href="#perception" aria-label="View 4 projects in Scene understanding"><span>View 4 projects <span aria-hidden="true">↓</span></span></a>
           <a href="#planning" aria-label="View 2 projects in Autonomous navigation"><span>View 2 projects <span aria-hidden="true">↓</span></span></a>
         </div>
       </figure>
 
       <div class="mobile-areas">
         <div class="mobile-overview proprio"><a href="#proprioception" aria-label="View 3 projects in Robot state estimation"><span class="area-art"><img src="assets/img/research-overview.svg#individual" alt=""></span><span>View 3 projects <span aria-hidden="true">↓</span></span></a></div>
-        <div class="mobile-overview scene"><a href="#perception" aria-label="View 3 projects in Scene understanding"><span class="area-art"><img src="assets/img/research-overview.svg#individual" alt=""></span><span>View 3 projects <span aria-hidden="true">↓</span></span></a></div>
+        <div class="mobile-overview scene"><a href="#perception" aria-label="View 4 projects in Scene understanding"><span class="area-art"><img src="assets/img/research-overview.svg#individual" alt=""></span><span>View 4 projects <span aria-hidden="true">↓</span></span></a></div>
         <div class="mobile-overview planning"><a href="#planning" aria-label="View 2 projects in Autonomous navigation"><span class="area-art"><img src="assets/img/research-overview.svg#individual" alt=""></span><span>View 2 projects <span aria-hidden="true">↓</span></span></a></div>
       </div>
 </nav>
@@ -104,18 +104,19 @@
 
         <section class="area scene" id="perception"><span id="scene"></span>
 
-          <h2 class="area-head"><span class="area-name">Scene understanding</span> <span class="area-count">3 projects</span></h2>
+          <h2 class="area-head"><span class="area-name">Scene understanding</span> <span class="area-count">4 projects</span></h2>
           <ul class="project-list" role="list">
 
           <li><a class="card" href="semantic-mapping.html">
-            <img class="thumb white" src="media/semantic-sim-maps.jpg" alt="Simulated hazard locations projected onto a map" loading="lazy">
-            <div class="card-body">
-              <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-              <div class="card-title">Semantic Mapping &amp; Language-Guided Navigation</div>
-              <div class="desc">I turned camera views into map annotations and tested whether a robot could find a named object, approach it and face it in Isaac Sim.</div>
-
-            </div>
-          </a></li>
+<img class="thumb demo-thumb" loading="lazy" src="media/go_to_object.gif" alt="Isaac Sim hospital · Three successful approaches at 13× speed. The scores cover all 24 instructions."><div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+<div class="card-title">Semantic Mapping &amp; Language-Guided Navigation</div>
+<div class="desc">I turned object names into navigation goals. In an Isaac Sim hospital, the robot found 17 of 24 targets and reached 15 without contact.</div>
+<div class="project-status">Isaac Sim hospital · 24 instructions</div></div></a></li>
+<li><a class="card" href="floor-hazard.html">
+<img class="thumb demo-thumb" loading="lazy" src="media/floor-hazard.gif" alt="Isaac Sim · The lidar-only robot crosses two cables and a power strip. With a visual hazard layer, it drives around them."><div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+<div class="card-title">On-Device Floor Hazard Detection</div>
+<div class="desc">I trained a detector with Isaac Sim images and deployed it on a robot’s integrated GPU. It reached 0.832 F1 at a median latency of 90 ms.</div>
+<div class="project-status">Isaac Sim · OpenVINO INT8 · ROS</div></div></a></li>
 
           <li><a class="card" href="vision-language.html">
             <img class="thumb" src="assets/img/vlm-pipeline.svg" alt="Edge VLM architecture schematic" loading="lazy">
@@ -154,15 +155,11 @@
             </div>
           </a></li>
 
-          <li><a class="card" href="mppi.html">
-            <img class="thumb white" src="media/mppi-stall-maps.png" alt="Goal-behind controller stall analysis" loading="lazy">
-            <div class="card-body">
-              <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-              <div class="card-title">RL-Guided MPPI &amp; Robot Navigation</div>
-              <div class="desc">I traced stalled turns to the way a motion planner scored trajectories and tested whether changing its objective could recover motion.</div>
-
-            </div>
-          </a></li>
+          <li><a class="card" href="teacher-student.html">
+<div class="thumb chart-thumb" aria-hidden="true"><span>Stopping distance</span><b>13.9 cm</b><i></i><b>6.4 cm</b><i></i></div><div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+<div class="card-title">Teacher–Student Learning for Mobile Robot Navigation</div>
+<div class="desc">I built a navigation simulator and identified the robot’s motion dynamics from driving logs. Median position error over two seconds fell from 2.7 cm to 0.3 cm.</div>
+<div class="project-status">System identification · Imitation learning · Gazebo</div></div></a></li>
           </ul>
         </section>
 
@@ -194,6 +191,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=3"></script>
+  <script src="assets/js/language.js?v=4"></script>
 </body>
 </html>

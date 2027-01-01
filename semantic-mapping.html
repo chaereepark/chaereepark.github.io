@@ -6,11 +6,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Semantic Mapping &amp; Language-Guided Navigation · Chaeree Park</title>
-  <meta name="description" content="I turned camera views into map annotations and tested whether a robot could find a named object, approach it and face it in Isaac Sim.">
+  <meta name="description" content="I turned object names into navigation goals. In an Isaac Sim hospital, the robot found 17 of 24 targets and reached 15 without contact.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=2">
+  <link rel="stylesheet" href="assets/css/home.css?v=4">
   <link rel="stylesheet" href="assets/css/pages.css">
   <script>
     (function () {
@@ -47,18 +47,15 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#perception">← Scene understanding</a>
-<h1>Semantic Mapping &amp; Language-Guided Navigation</h1><ul class="tags"><li>Isaac Sim</li><li>Segmentation</li><li>Mapping</li></ul>
-<article>
-<p class="case-summary">I built a system that turns “Go to the hospital bed” into a position and heading the robot can reach in Isaac Sim.</p>
+<h1>Semantic Mapping &amp; Language-Guided Navigation</h1><ul class="tags"><li>Isaac Sim</li><li>OWLv2</li><li>VLM</li><li>Navigation</li></ul>
+<article><p class="case-summary">The robot found 17 of 24 targets, up from 7 with LSeg. It reached 15, stopped within one metre and faced the right object without contact.</p>
 <nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a></nav>
-<section class="project-section" id="problem"><h2>Problem</h2><p>A lidar map gives the shape of a room but leaves objects unnamed. Even a correct object match can put the navigation goal inside furniture.</p></section>
-<section class="project-section" id="role"><h2>My role</h2><p>I connected multi-view object search to goal selection and designed separate checks for retrieval, approach and final orientation.</p></section>
-<section class="project-section" id="approach"><h2>Approach</h2><p>I projected image features into the map with monocular depth and camera poses. A vision-language model checked the strongest candidates. I chose a nearby free position and aimed the robot toward the object.</p></section>
-<section class="project-section" id="results"><h2>Results</h2><p>In a simulated hospital, some commands found the right object but failed the final approach. Scoring contact-free arrival separately exposed failures that a search benchmark missed.</p></section>
-<section class="project-section" id="takeaway"><h2>Takeaway</h2><p>I also tested camera-based hazard annotations. Automatically generated labels improved detection in one office but lost ground on a second dataset. I kept site-level results separate.</p></section>
-<div class="evidence"><div class="case-gallery"><figure class="study"><a href="media/semantic-sim-frames.jpg"><img loading="lazy" decoding="async" src="media/semantic-sim-frames.jpg" alt="Simulation hazard perception: representative camera frames and visual candidates."></a><figcaption>Simulation hazard perception: representative camera frames and visual candidates.</figcaption></figure>
-<figure class="study"><a href="media/semantic-sim-maps.jpg"><img loading="lazy" decoding="async" src="media/semantic-sim-maps.jpg" alt="Simulation hazard mapping: projected candidate locations on floor maps."></a><figcaption>Simulation hazard mapping: projected candidate locations on floor maps.</figcaption></figure></div></div>
-
+<figure class="study demo-study"><video controls playsinline preload="metadata" aria-label="Language-guided navigation in a simulated hospital" src="media/go_to_object.mp4"></video><figcaption>Isaac Sim · 55 seconds at 13× speed. The demo includes successes and two failed attempts. Scores cover all 24 commands.</figcaption></figure>
+<section class="project-section" id="problem"><h2>Problem</h2><p>“Go to the hospital bed” leaves two questions. Which bed does the instruction refer to, and where can the robot stop to face it? A 2D lidar map alone cannot answer either.</p></section>
+<section class="project-section" id="role"><h2>My role</h2><p>I built an object map from RGB images, camera poses and lidar. I connected open-vocabulary search to goal selection and evaluated the full drive in an unseen Isaac Sim hospital.</p></section>
+<section class="project-section" id="approach"><h2>Approach</h2><p>I stored OWLv2 features from 1,281 photos, aligned monocular depth to the floor and merged detections across views. A vision-language model inspected the top five matches. I then selected a nearby free position and oriented the robot toward the object.</p></section>
+<section class="project-section" id="results"><h2>Results</h2><p>I fixed 24 instructions before mapping. The robot made no contact in any run, but two correct searches still failed the final approach. In a separate real office, adding image-based obstacles raised AUROC from 0.714 to 0.873 across 345 map tiles.</p></section><figure class="comparison"><figcaption>Object retrieval on the same 24 instructions</figcaption><div class="score-row"><span>LSeg</span><b>7 / 24</b></div><div class="score-row"><span>OWLv2</span><b>15 / 24</b></div><div class="score-row"><span>OWLv2 + VLM</span><b>17 / 24</b></div><p>The final drive also had to stop within one metre, face the object and avoid contact.</p></figure>
+<section class="project-section" id="takeaway"><h2>Takeaway</h2><p>The biggest improvement came from finding objects in the images. Switching from LSeg to OWLv2 raised retrieval from 7 to 15 commands. The final vision-language check added two more, too few to establish a separate gain.</p></section>
 </article>
 <div class="jump-list"><a href="projects.html#perception">← Scene understanding</a><a href="projects.html">All projects</a></div>
   </main>
@@ -86,6 +83,6 @@
     })();
   </script>
   <script src="assets/js/common.js?v=2"></script>
-  <script src="assets/js/language.js?v=3"></script>
+  <script src="assets/js/language.js?v=4"></script>
 </body>
 </html>
