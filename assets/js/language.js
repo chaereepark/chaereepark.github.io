@@ -33,7 +33,7 @@
   "Collision & Driving Anomaly Detection": "충돌 및 주행 이상 감지",
   "I built a motor-based contact detector deployed on 115 robots and trained a separate model to spot unexpected responses to driving commands.": "로봇 115대에 적용된 모터 기반 충돌 감지기를 개발하고, 주행 명령과 실제 반응의 차이를 찾는 모델을 따로 학습했습니다.",
   "Contact detector in production · US patent filed": "충돌 감지 기능 제품 적용 · 미국 특허 출원",
-  "Sim-to-Real Soft Robot Proprioception": "소프트 로봇의 고유수용감각과 실물 전이",
+  "Sim-to-Real Soft Robot Proprioception": "소프트 로봇의 고유수용감각 학습과 실기 검증",
   "I used simulated deformation to estimate a physical soft robot’s shape from embedded strain sensors, without pairing each real motion with a simulated one.": "가상·실물 동작을 하나씩 대응시키지 않고도 시뮬레이션에서 학습한 변형 정보로 실제 소프트 로봇의 형상을 추정했습니다.",
   "Other Projects": "기타 프로젝트",
   "Tray Perception & MLOps": "트레이 인식과 MLOps",
@@ -292,7 +292,18 @@
   "Simulation, robot learning and onboard perception for commercial mobile robots.": "상용 이동 로봇의 시뮬레이션, 주행 정책 학습과 온디바이스 인식",
   "I calibrated Gazebo using driving logs from 87 robots. Across 28 held-out robots, median wheel-odometry error over 20 m was 0.57 m in reality, 0.08 m in the original simulator and 0.74 m after calibration. I trained a goal ranker with behavior cloning and PPO, then used the pose graph to decide when to revisit.": "로봇 87대의 주행 로그로 Gazebo를 보정했습니다. 검증용 28대의 20m 구간에서 바퀴 기반 위치 오차 중앙값은 실측 0.57m, 보정 전 0.08m, 보정 후 0.74m였습니다. 행동 복제와 PPO로 목표 순위를 학습하고 위치 간 연결 정보로 재방문 여부를 결정했습니다.",
   "In a separate 30-pair test, changing only the revisit rule saved 27.5% in time. Mean trajectory error rose from 0.142 m to 0.169 m. The uncertainty exceeded our 5 cm tolerance, so the faster route still needed accuracy checks.": "별도 30쌍의 실험에서 재방문 규칙만 바꿔도 시간이 27.5% 줄었습니다. 평균 궤적 오차는 0.142m에서 0.169m로 증가했고 오차 차이의 신뢰구간 상한이 허용폭 5cm를 넘어 정확도 검증이 더 필요했습니다.",
-  "Compared with a simulation-only LSTM, my dual autoencoder reduced physical marker error from 2.12 to 1.68 mm during random motions and from 2.14 to 1.87 mm during obstructed crawling (Table 3). Contact detection was harder. Its F1 fell from 1.00 in simulation to 0.32 on hardware.": "논문 표 3에서 시뮬레이션만으로 학습한 LSTM과 비교해 이중 오토인코더의 실물 마커 위치 오차는 무작위 구동에서 2.12mm에서 1.68mm로, 장애물 접촉 보행에서 2.14mm에서 1.87mm로 줄었습니다. 접촉 감지 F1은 시뮬레이션 1.00에서 실물 0.32로 떨어졌습니다."
+  "Compared with a simulation-only LSTM, my dual autoencoder reduced physical marker error from 2.12 to 1.68 mm during random motions and from 2.14 to 1.87 mm during obstructed crawling (Table 3). Contact detection was harder. Its F1 fell from 1.00 in simulation to 0.32 on hardware.": "논문 표 3에서 시뮬레이션만으로 학습한 LSTM과 비교해 이중 오토인코더의 실물 마커 위치 오차는 무작위 구동에서 2.12mm에서 1.68mm로, 장애물 접촉 보행에서 2.14mm에서 1.87mm로 줄었습니다. 접촉 감지 F1은 시뮬레이션 1.00에서 실물 0.32로 떨어졌습니다.",
+  "Robot approaching the reception desk in an Isaac Sim hospital": "Isaac Sim 병원에서 안내 데스크에 접근하는 로봇",
+  "Service robot displaying the remapping interface, paired with a simulated exploration route": "재매핑 화면을 표시하는 서비스 로봇과 시뮬레이션에서 선택한 탐사 경로",
+  "Cables and power strip detected on a simulated warehouse floor": "가상 창고 바닥에서 검출한 케이블과 멀티탭",
+  "Mobile robot platform in a corridor, shown for hardware context": "주행 연구에 사용한 플랫폼을 설명하는 복도 주행 사진",
+  "Physical soft robot with embedded sensors from Figure 4c of the paper": "논문 그림 4(c)에 수록한 센서 내장 소프트 로봇",
+  "Drive base of the service robot used to illustrate motor-based contact sensing": "모터 기반 접촉 감지에 쓰이는 서비스 로봇의 구동부",
+  "Tray levels on the physical service robot": "실제 서비스 로봇의 다단 트레이",
+  "Industrial manipulator illustration from the research presentation": "연구 발표 자료의 산업용 로봇 팔 예시",
+  "Figure 4c · The physical soft robot and its simulated counterpart during motion.": "그림 4(c) · 동작 중인 실물 소프트 로봇과 이에 대응하는 시뮬레이션 모델입니다.",
+  "Simulated deformation of the soft robot from Figure 4c": "논문 그림 4(c)의 소프트 로봇 변형 시뮬레이션",
+  "Learned navigation trajectory in one Gazebo test map": "Gazebo 테스트 맵 한 곳에서 학습 정책으로 주행한 경로"
 };
   const root = document.documentElement;
   const button = document.querySelector('.language-toggle');

@@ -358,3 +358,52 @@ html[lang="ko"] .detail h1,html[lang="ko"] .brand {font-family:var(--sans);lette
   .stop-row {grid-template-columns:100px minmax(0,1fr) 56px;gap:8px;font-size:13px}
   .selected .card .demo-thumb,.catalog .card .demo-thumb {max-height:250px}
 }
+
+/* Stills from the project recordings and published experiments */
+.project-photo {position:relative;display:block;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1.65;background:var(--slot-bg);border-radius:8px;box-shadow:0 0 0 1px var(--line-soft)}
+.project-photo img {display:block;position:absolute;width:100%;height:100%;object-fit:cover;max-width:none;inset:0}
+.photo-semantic-mapping img {width:204%;height:auto;top:-17%}
+.photo-floor-hazard img {object-position:50% 60%}
+.photo-teacher-student img {object-position:50% 38%}
+.photo-trays img {object-position:50% 31%}
+.photo-anomalies img {object-position:50% 63%}
+.photo-remapping>img {width:50%;object-position:50% 47%}
+.photo-plan {position:absolute;inset:0 0 0 50%;overflow:hidden;border-left:2px solid var(--bg)}
+.photo-plan img {width:365%;height:auto;left:-190%;top:-21%}
+.photo-force-torque {background:#fff}
+.photo-force-torque img {object-fit:contain}
+.detail .paper-pair {margin:0 0 26px}
+.paper-pair>div {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.paper-pair img {display:block;width:100%;height:100%;object-fit:cover}
+.paper-pair figcaption {font:400 14px/1.5 var(--sans);margin-top:9px;color:var(--muted)}
+.paper-pair cite {display:inline-block}
+@media(max-width:600px){.additional .project-photo {aspect-ratio:1.25}.photo-anomalies img{object-position:center 69%}}
+
+.photo-remapping>img {object-position:50% 25%}
+.photo-teacher-student>img {width:46%}
+.route-pane {position:absolute;inset:0 0 0 46%;background:white;overflow:hidden}
+.route-pane img {width:278%;height:auto;left:-151%;top:50%;transform:translateY(-50%)}
+
+@font-face {
+  font-family:'Pretendard Variable';
+  src:url('../fonts/PretendardVariable.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap;
+}
+html[lang="ko"] {
+  --sans:'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:var(--sans);
+  --mono:var(--sans);
+}
+html[lang="ko"] body {letter-spacing:-.012em;font-weight:430}
+html[lang="ko"] :is(.brand,h1,h2,h3,.card-title) {font-weight:730;letter-spacing:-.032em;line-height:1.33;text-wrap:balance}
+html[lang="ko"] .hero h1 {font-weight:780;letter-spacing:-.044em}
+html[lang="ko"] :is(.nav-links a,.btn,.chips li,.tags li,.language-toggle) {font-family:var(--sans);font-weight:580;letter-spacing:-.015em}
+html[lang="ko"] :is(.meta,.project-status,.role) {font-weight:580;letter-spacing:-.005em}
+html[lang="ko"] :is(.bio,.desc,.detail .project-section p) {line-height:1.73;letter-spacing:-.014em;text-wrap:pretty}
+html[lang="ko"] .detail .case-summary {font-weight:540;line-height:1.62;letter-spacing:-.021em}
+html[lang="ko"] .card .desc {font-size:15px}
+@media(max-width:600px){
+  html[lang="ko"] .detail h1 {font-size:clamp(25px,7vw,32px)}
+  html[lang="ko"] .bio {font-size:16px}
+}

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=4">
+  <link rel="stylesheet" href="assets/css/home.css?v=5">
   <script>
     (function () {
       var t = null;
@@ -81,14 +81,14 @@
         <img src="assets/img/research-overview.svg" width="1200" height="395" alt="Robot state estimation from joint torque, strain and motor current. Scene understanding through obstacle reasoning, tray detection and semantic mapping. Autonomous navigation from exploration goal selection to local motion planning.">
         <div class="overview-links">
           <a href="projects.html#proprioception" aria-label="View 3 projects in Robot state estimation"><span>View 3 projects <span aria-hidden="true">→</span></span></a>
-          <a href="projects.html#perception" aria-label="View 4 projects in Scene understanding"><span>View 4 projects <span aria-hidden="true">→</span></span></a>
+          <a href="projects.html#perception" aria-label="View 3 projects in Scene understanding"><span>View 3 projects <span aria-hidden="true">→</span></span></a>
           <a href="projects.html#planning" aria-label="View 2 projects in Autonomous navigation"><span>View 2 projects <span aria-hidden="true">→</span></span></a>
         </div>
       </figure>
 
       <div class="mobile-areas" role="group" aria-label="Research areas">
         <div class="mobile-overview proprio"><a href="projects.html#proprioception" aria-label="View 3 projects in Robot state estimation"><span class="area-art"><img src="assets/img/research-overview.svg#individual" alt=""></span><span>View 3 projects <span aria-hidden="true">→</span></span></a></div>
-        <div class="mobile-overview scene"><a href="projects.html#perception" aria-label="View 4 projects in Scene understanding"><span class="area-art"><img src="assets/img/research-overview.svg#individual" alt=""></span><span>View 4 projects <span aria-hidden="true">→</span></span></a></div>
+        <div class="mobile-overview scene"><a href="projects.html#perception" aria-label="View 3 projects in Scene understanding"><span class="area-art"><img src="assets/img/research-overview.svg#individual" alt=""></span><span>View 3 projects <span aria-hidden="true">→</span></span></a></div>
         <div class="mobile-overview planning"><a href="projects.html#planning" aria-label="View 2 projects in Autonomous navigation"><span class="area-art"><img src="assets/img/research-overview.svg#individual" alt=""></span><span>View 2 projects <span aria-hidden="true">→</span></span></a></div>
       </div>
 
@@ -97,13 +97,14 @@
           <h3>Selected Projects</h3>
           <ul class="project-list" role="list">
 <li id="perception"><a class="card" href="semantic-mapping.html">
-<img class="thumb demo-thumb" loading="lazy" src="media/go_to_object.gif" alt="Isaac Sim hospital · Three successful approaches at 13× speed. The scores cover all 24 instructions."><div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+<span class="project-photo photo-semantic-mapping"><img loading="lazy" src="media/covers/hospital.jpg" alt="Robot approaching the reception desk in an Isaac Sim hospital"></span>
+<div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
 <div class="card-title">Semantic Mapping &amp; Language-Guided Navigation</div>
 <div class="desc">I turned object names into navigation goals. In an Isaac Sim hospital, the robot found 17 of 24 targets and reached 15 without contact.</div>
 <div class="project-status">Isaac Sim hospital · 24 instructions</div></div></a></li>
 <li id="planning"><a class="card" href="remapping.html">
-            <img class="thumb pos-top" src="media/frontiers.gif" alt="Learned frontier selection versus nearest-frontier baseline" loading="lazy">
-            <div class="card-body">
+<span class="project-photo photo-remapping"><img loading="lazy" src="media/covers/area.jpg" alt="Service robot displaying the remapping interface, paired with a simulated exploration route"><span class="photo-plan"><img loading="lazy" src="media/covers/explore.png" alt=""></span></span>
+<div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Autonomous Mapping &amp; Remapping</div>
               <div class="desc">I combined learned exploration with selective revisits to cut mapping time by 28.4% in a Gazebo hall, then tested each decision separately.</div>
@@ -111,18 +112,20 @@
             </div>
           </a></li>
 <li><a class="card" href="floor-hazard.html">
-<img class="thumb demo-thumb" loading="lazy" src="media/floor-hazard.gif" alt="Isaac Sim · The lidar-only robot crosses two cables and a power strip. With a visual hazard layer, it drives around them."><div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+<span class="project-photo photo-floor-hazard"><img loading="lazy" src="media/covers/hazard.jpg" alt="Cables and power strip detected on a simulated warehouse floor"></span>
+<div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
 <div class="card-title">On-Device Floor Hazard Detection</div>
 <div class="desc">I trained a detector with Isaac Sim images and deployed it on a robot’s integrated GPU. It reached 0.832 F1 at a median latency of 90 ms.</div>
 <div class="project-status">Isaac Sim · OpenVINO INT8 · ROS</div></div></a></li>
 <li><a class="card" href="teacher-student.html">
-<div class="thumb chart-thumb" aria-hidden="true"><span>Stopping distance</span><b>13.9 cm</b><i></i><b>6.4 cm</b><i></i></div><div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
+<span class="project-photo photo-teacher-student"><img loading="lazy" src="media/covers/nav.jpg" alt="Mobile robot platform in a corridor, shown for hardware context"><span class="route-pane"><img loading="lazy" src="media/covers/route.jpg" alt="Learned navigation trajectory in one Gazebo test map"></span></span>
+<div class="card-body"><div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
 <div class="card-title">Teacher–Student Learning for Mobile Robot Navigation</div>
 <div class="desc">I built a navigation simulator and identified the robot’s motion dynamics from driving logs. Median position error over two seconds fell from 2.7 cm to 0.3 cm.</div>
 <div class="project-status">System identification · Imitation learning · Gazebo</div></div></a></li>
 <li id="proprioception"><a class="card" href="proprioception.html">
-            <img class="thumb" src="assets/img/soft-proprioception.svg" alt="Soft robot sim-to-real learning schematic" loading="lazy">
-            <div class="card-body">
+<span class="project-photo photo-proprioception"><img loading="lazy" src="media/covers/physical.png" alt="Physical soft robot with embedded sensors from Figure 4c of the paper"></span>
+<div class="card-body">
               <div class="meta"><span class="dot kaist" aria-hidden="true"></span>KAIST · 2021–23</div>
               <div class="card-title">Sim-to-Real Soft Robot Proprioception</div>
               <div class="desc">I used simulated deformation to estimate a physical soft robot’s shape from embedded strain sensors, without pairing each real motion with a simulated one.</div>
@@ -136,26 +139,18 @@
           <h3>Other Projects</h3>
           <ul class="project-list" role="list">
 <li><a class="card" href="anomalies.html">
-            <img class="thumb white pos-top" src="media/contact.png" alt="Motor signals during reverse contact" loading="lazy">
-            <div class="card-body">
+<span class="project-photo photo-anomalies"><img loading="lazy" src="media/covers/base.jpg" alt="Drive base of the service robot used to illustrate motor-based contact sensing"></span>
+<div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Collision &amp; Driving Anomaly Detection</div>
               <div class="desc">I built a motor-based contact detector deployed on 115 robots and trained a separate model to spot unexpected responses to driving commands.</div>
               <div class="project-status">Contact detector in production · US patent filed</div>
             </div>
           </a></li>
-<li><a class="card" href="vision-language.html">
-            <img class="thumb" src="assets/img/vlm-pipeline.svg" alt="Edge VLM architecture schematic" loading="lazy">
-            <div class="card-body">
-              <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
-              <div class="card-title">Stuck Situation Understanding</div>
-              <div class="desc">I fine-tuned SmolVLM2 to explain why a robot stopped. A CPU scheduling fix cut on-robot inference from about 40 seconds to 2.</div>
 
-            </div>
-          </a></li>
 <li><a class="card" href="trays.html">
-            <img class="thumb pos-left" src="media/trays.png" alt="Hard cases for empty-tray classification" loading="lazy">
-            <div class="card-body">
+<span class="project-photo photo-trays"><img loading="lazy" src="media/covers/trays.jpg" alt="Tray levels on the physical service robot"></span>
+<div class="card-body">
               <div class="meta"><span class="dot" aria-hidden="true"></span>Bear Robotics</div>
               <div class="card-title">Tray Perception &amp; MLOps</div>
               <div class="desc">I recovered 2,886 training labels and built condition-level tests for a tray classifier. The team’s release passed 93% of 130 robot trials.</div>
@@ -163,8 +158,8 @@
             </div>
           </a></li>
 <li><a class="card" href="force-torque.html">
-            <img class="thumb" src="assets/img/force-torque-flow.svg" alt="Sensorless wrench estimation schematic" loading="lazy">
-            <div class="card-body">
+<span class="project-photo photo-force-torque"><img loading="lazy" src="media/covers/arm.png" alt="Industrial manipulator illustration from the research presentation"></span>
+<div class="card-body">
               <div class="meta"><span class="dot tefa" aria-hidden="true"></span>TEFA Robotics · 2024</div>
               <div class="card-title">Manipulator Force/Torque Estimation</div>
               <div class="desc">I designed a Transformer to estimate six-axis forces and torques on an industrial arm from motor currents and joint motion.</div>
@@ -251,6 +246,6 @@
       });
     })();
   </script>
-  <script src="assets/js/language.js?v=4"></script>
-<script src="assets/js/common.js?v=2"></script></body>
+  <script src="assets/js/language.js?v=5"></script>
+</body>
 </html>
