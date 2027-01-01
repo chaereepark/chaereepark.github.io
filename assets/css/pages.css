@@ -32,7 +32,17 @@
 .bibliography .bibone { display: block; width: 152px; height: auto; }
 .bibliography details { margin-top: 10px; font-size: 15px; }
 .bibliography summary { cursor: pointer; color: var(--link); }
-.detail { max-width: 812px; }
+.detail { max-width: 1160px; }
+@media screen and (min-width: 960px) {
+  .wrap:not(.page), .page.catalog { max-width: 1160px; }
+  main.detail > h1 + figure { float: left; width: 53%; margin: 8px 32px 20px 0 !important; }
+  main.detail > h1 + figure img { margin-inline: auto; }
+  main.detail > h1 + figure + .tags { padding-top: 8px; }
+  main.detail article .case-summary { display: flow-root; }
+  main.detail article .contents { clear: both; gap: 0 20px; }
+  main.detail article .project-section { grid-template-columns: 180px minmax(0,1fr); gap: 8px 24px; }
+  main.detail article .project-section .trial-figure img { max-height: 360px; }
+}
 .detail h1 { margin: 14px 0; }
 .detail article { font-size: 17px; margin-top: 30px; }
 .detail .jump-list { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 40px; }
