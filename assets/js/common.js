@@ -1,8 +1,6 @@
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('img[src$=".gif"]').forEach(img => {
   const host = img.closest('.study, .project-list > li')
   if (!host) return
-  const hero = host.matches('main.detail > h1 + figure')
   function setup() {
     if (!img.naturalWidth) return
     const still = document.createElement('canvas')
@@ -32,9 +30,8 @@ document.querySelectorAll('img[src$=".gif"]').forEach(img => {
       updateLabel(stop)
     }
     document.addEventListener('portfolio-language', () => updateLabel(img.hidden))
-    pause(!hero && reduced.matches)
+    pause(false)
     button.addEventListener('click', () => pause(!img.hidden))
-    if (!hero) reduced.addEventListener?.('change', event => pause(event.matches))
   }
   if (img.complete) setup()
   else img.addEventListener('load', setup, { once: true })
