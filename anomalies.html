@@ -47,8 +47,11 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#proprioception">← Robot state estimation</a>
-<h1>Collision &amp; Driving Anomaly Detection</h1><ul class="tags"><li class="badge release-status">Contact detector in production</li><li class="badge">US Patent Filed</li><li>Time series</li><li>Anomaly detection</li></ul>
+<h1>Collision &amp; Driving Anomaly Detection</h1>
+<figure style="margin:12px 0 20px" class="study demo-study"><a href="media/contact.png"><img style="max-height:390px;object-fit:contain" loading="eager" decoding="async" src="media/contact.png" alt="Measured motor signals during reverse contact."></a><figcaption>Measured motor signals during reverse contact.</figcaption></figure>
+<ul class="tags"><li class="badge release-status">Contact detector in production</li><li class="badge">US Patent Filed</li><li>Time series</li><li>Anomaly detection</li></ul>
 <article>
+<div style="font:600 13px/1.5 var(--mono,monospace);color:var(--muted);margin-bottom:6px">TL;DR</div>
 <ul class="facts case-summary"><li>Reverse-contact stopping logic deployed on 115 robots at 83 sites in four countries</li><li>A separate model flags unusual sensor responses in recorded drives</li></ul>
 <nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a><a href="#future">Future work</a></nav>
 <section class="project-section" id="problem"><h2>Problem</h2><ul class="facts"><li>Heavy loads and uneven floors can raise motor torque without contact</li><li>A fixed threshold can stop the robot during normal driving</li></ul></section>
@@ -59,7 +62,7 @@
 <section class="project-section" id="results"><h2>Results</h2><ul class="facts"><li>In 21.7 hours of offline testing, false contact windows fell from 32.1 to 5.8 per hour</li><li>Both settings detected the same five tuning clips</li></ul><figure class="trial-figure"><a href="media/experiments/diagnostic-recall.png"><img src="media/experiments/diagnostic-recall.png" loading="lazy" decoding="async" alt="Separate benchmark of false alarms per hour against recall. The left panel uses four collisions and four slips. The confidence intervals overlap, so the data do not establish a winner."></a><figcaption>Separate benchmark of false alarms per hour against recall. The left panel uses four collisions and four slips. The confidence intervals overlap, so the data do not establish a winner.</figcaption></figure></section>
 <section class="project-section" id="takeaway"><h2>Deployment decision</h2><ul class="facts"><li>Five tuning clips cannot establish recall on unseen collisions</li><li>Kept the learned model in diagnostics and the stop logic in control</li><li>Compared against normal drives from the same robots to check whether the detector was responding to differences between robots</li></ul></section>
 <section class="project-section" id="future"><h2>Fleet monitoring</h2><ul class="facts"><li>Connect fleet telemetry to the MLOps pipeline and build a support dashboard</li><li>Flag site usage drops and tire, gyro or motor issues before customers report them</li></ul></section>
-<div class="evidence"><figure class="study"><a href="media/contact.png"><img loading="lazy" decoding="async" src="media/contact.png" alt="Measured motor signals during reverse contact."></a><figcaption>Measured motor signals during reverse contact.</figcaption></figure></div>
+
 
 </article>
 <div class="jump-list"><a href="projects.html#proprioception">← Robot state estimation</a><a href="projects.html">All projects</a></div>

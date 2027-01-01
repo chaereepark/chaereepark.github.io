@@ -47,10 +47,13 @@
 
   <main id="main" class="wrap page detail">
 <a class="back" href="projects.html#perception">← Scene understanding</a>
-<h1>Semantic Mapping &amp; Language-Guided Navigation</h1><ul class="tags"><li>Isaac Sim</li><li>OpenUSD</li><li>OWLv2</li><li>VLM</li><li>Navigation</li></ul>
-<article><ul class="facts case-summary"><li>Converted requests such as “Go to the hospital bed” into a stopping position and heading</li><li>In an Isaac Sim hospital, the robot identified 17 of 24 targets and reached 15 without contact</li></ul>
+<h1>Semantic Mapping &amp; Language-Guided Navigation</h1>
+<figure style="margin:12px 0 20px" class="study demo-study"><video style="max-height:390px;object-fit:contain" controls playsinline preload="metadata" aria-label="Language-guided navigation in a simulated hospital" src="media/go_to_object.mp4"></video><figcaption>Isaac Sim · 55 seconds at 13× speed. The demo includes successes and two failed attempts. Scores cover all 24 commands.</figcaption></figure>
+<ul class="tags"><li>Isaac Sim</li><li>OpenUSD</li><li>OWLv2</li><li>VLM</li><li>Navigation</li></ul>
+<article><div style="font:600 13px/1.5 var(--mono,monospace);color:var(--muted);margin-bottom:6px">TL;DR</div>
+<ul class="facts case-summary"><li>Converted requests such as “Go to the hospital bed” into a stopping position and heading</li><li>In an Isaac Sim hospital, the robot identified 17 of 24 targets and reached 15 without contact</li></ul>
 <nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#takeaway">Takeaway</a><a href="#future">Future work</a></nav>
-<figure class="study demo-study"><video controls playsinline preload="metadata" aria-label="Language-guided navigation in a simulated hospital" src="media/go_to_object.mp4"></video><figcaption>Isaac Sim · 55 seconds at 13× speed. The demo includes successes and two failed attempts. Scores cover all 24 commands.</figcaption></figure>
+
 <section class="project-section" id="problem"><h2>Problem</h2><ul class="facts"><li>A 2D lidar map cannot tell the robot which bed the user means</li><li>The robot also needs an accessible spot facing the selected bed</li></ul></section>
 <section class="project-section" id="role"><h2>My role</h2><ul class="facts"><li>Compared a VLMaps-style feature map with a multi-view object map</li><li>Connected language queries to goal selection and tested full drives in an unseen simulated hospital</li><li>Used ground-truth robot poses and a map derived from simulated geometry</li></ul></section>
 <section class="project-section" id="approach"><h2>Approach</h2>
