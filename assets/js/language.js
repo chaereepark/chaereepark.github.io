@@ -867,7 +867,7 @@
   "Reduced hall mapping time by 28.4% in Gazebo with RL goal selection and conditional sweeps": "강화학습으로 탐사 목표를 고르고 조건부 재주행을 적용해 Gazebo 홀 매핑 시간 28.4% 단축",
   "Office test · The robot explores the selected area on the left. Its touchscreen shows the map taking shape on the right. Video at 7.5× speed.": "사무실 실로봇 테스트 · 왼쪽은 지정 구역을 탐사하는 로봇, 오른쪽은 주행에 따라 지도가 갱신되는 터치스크린 화면. 7.5배속.",
   "Obstacle avoidance": "장애물 회피 주행",
-  "Exploration without a prior map": "사전 지도 없는 탐사",
+  "Exploration": "자율 탐사",
   "Sensor calibration": "센서 보정",
   "Used driving logs from 87 robots to model sensor errors in Gazebo and validated the calibration on 28 other robots.": "실로봇 87대의 주행 로그로 Gazebo 센서 오차를 모델링하고 별도 28대로 보정값 검증",
   "When a store layout changed, robots could lose track of their position. An engineer had to visit the site and guide a robot through the space to rebuild the map.": "매장 배치가 바뀌면 기존 지도와 실제 공간이 달라져 로봇이 위치를 놓치는 문제가 발생. 지도를 다시 만들려면 엔지니어가 현장을 방문해 직접 로봇을 이동시켜야 했음.",

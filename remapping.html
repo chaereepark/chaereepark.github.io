@@ -61,7 +61,7 @@ html[lang="ko"] .map-overview [lang="en"],html:not([lang="ko"]) .map-overview [l
 <a class="back" href="projects.html#planning">← Autonomous navigation</a>
 <h1>Autonomous Mapping for Service Robots</h1>
 <figure id="robot-demo" class="study"><video style="width:100%;max-height:480px;display:block" controls autoplay muted loop playsinline preload="auto" src="media/experiments/remapping-robot.mp4"></video><figcaption>Office test · The robot explores the selected area on the left. Its touchscreen shows the map taking shape on the right. Video at 7.5× speed.</figcaption></figure>
-<ul class="tags"><li class="badge release-status">Mapping · Beta release</li><li class="badge">US Patent Filed</li><li>Obstacle avoidance</li><li>Exploration without a prior map</li><li>Sensor calibration</li><li>PPO</li><li>Gazebo</li><li>SLAM</li></ul>
+<ul class="tags"><li class="badge release-status">Mapping · Beta release</li><li class="badge">US Patent Filed</li><li>Obstacle avoidance</li><li>Exploration</li><li>Active SLAM</li><li>Sensor calibration</li><li>PPO</li><li>Gazebo</li></ul>
 <article class="mapcase">
 <div style="font:600 13px/1.5 var(--mono,monospace);color:var(--muted);margin-bottom:6px">TL;DR</div>
 <ul class="facts case-summary"><li>Built a feature that lets a robot explore a selected area, avoid obstacles and save a new map</li><li>Used driving logs from 87 robots to model sensor errors in Gazebo and validated the calibration on 28 other robots.</li><li>In a Gazebo hall, an RL policy and a selective return rule together cut mapping time by 28.4%.</li></ul>
@@ -99,6 +99,6 @@ html[lang="ko"] .map-overview [lang="en"],html:not([lang="ko"]) .map-overview [l
     })();
   </script>
   <script src="assets/js/common.js?v=4"></script>
-  <script src="assets/js/language.js?v=24"></script>
+  <script src="assets/js/language.js?v=25"></script>
 </body>
 </html>
