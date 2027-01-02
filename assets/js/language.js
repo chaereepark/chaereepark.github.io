@@ -1047,7 +1047,30 @@
   "Published occupied cells as PointCloud2 so the local costmap could retain hazards outside the camera’s view.": "점유 셀을 PointCloud2로 전송해 카메라 시야에서 벗어난 위험물도 로컬 비용 지도에 유지",
   "In three of five Isaac Sim scenes, adding the vision layer reduced contacts from three to zero. Each setup ran once per scene.": "Isaac Sim 장면 5개 중 3개에서 시각 정보를 추가하자 위험물 접촉이 3건에서 0건으로 감소. 장면별로 각 조건을 한 번씩 실행",
   "Navigation integration": "주행 지도 연동",
-  "Robot trials and next test": "실로봇 시험과 남은 과제"
+  "Robot trials and next test": "실로봇 시험과 남은 과제",
+  "Built autonomous mapping for a service robot: staff select a zone on the touchscreen, and the robot explores and remaps it on its own.": "서비스 로봇 자율 매핑 개발: 직원이 터치스크린에서 구역을 고르면 로봇이 스스로 탐사하고 지도를 다시 그림",
+  "A PPO policy picks the next goal, including revisits that help SLAM correct drift. It runs onboard.": "PPO 정책이 다음 목표를 고르고, 재방문으로 SLAM의 위치 오차를 보정. 로봇에 탑재해 동작",
+  "When a layout changes, the map goes stale and the robot can lose its position. Remapping needed an engineer on site.": "배치가 바뀌면 지도가 맞지 않아 로봇이 위치를 잃을 수 있음. 기존에는 엔지니어가 현장에서 직접 지도를 다시 만들어야 했음",
+  "Position error builds up while the robot explores, so after exploring it drove the whole route a second time to correct the map. This second pass took 21–45% of mapping time.": "탐사 중 위치 오차가 쌓여, 탐사가 끝나면 지도를 바로잡으려고 전체 경로를 한 번 더 주행. 이 재주행이 매핑 시간의 21–45%를 차지",
+  "Office robot runs · Exploration and the second pass that corrects drift.": "사무실 실로봇 주행 · 탐사 시간과 오차 보정용 재주행 시간",
+  "Mapping time of seven office runs, split into exploration and the second pass that corrects drift": "사무실 7회 주행의 매핑 시간. 탐사와 오차 보정용 재주행으로 나눔",
+  "Led autonomous mapping end to end, from zone selection to the saved map, on Cartographer and the navigation stack.": "구역 선택부터 지도 저장까지 자율 매핑 전체를 주도. Cartographer와 주행 스택을 연동",
+  "Built the fleet-to-Gazebo sensor calibration and trained the PPO goal-selection policy.": "실로봇 데이터로 Gazebo 센서 보정을 만들고 PPO 목표 선택 정책을 학습",
+  "The robot updates the map, picks a goal and drives, until nothing is left to explore. Then it saves the map.": "로봇이 지도를 갱신하고 목표를 골라 주행하기를 탐사할 곳이 없을 때까지 반복한 뒤 지도를 저장",
+  "Mapping on the robot and how it picks goals and decides on a final sweep": "실로봇 매핑 과정과 목표 선택 및 재주행 판단",
+  "Mapping on the robot (a) and how it picks goals and decides on a final sweep (b).": "실로봇 매핑 과정(a)과 목표 선택 및 재주행 판단(b)",
+  "Reproduced wheel and gyro drift measured on 87 robots in Gazebo and validated it on 28 others.": "로봇 87대에서 측정한 바퀴·자이로 오차를 Gazebo에 재현하고 다른 28대로 검증",
+  "PPO chooses between new frontiers and revisiting known places. Revisits close loops early, so the final sweep runs only when needed.": "PPO가 새 탐사 경계와 이미 지나온 장소 중 다음 목표를 선택. 재방문으로 루프를 일찍 닫아 마무리 재주행은 필요할 때만 실행",
+  "Zone selection, exploration and map saving ran end to end in a 490 m² office. The policy uses 1.4% of the robot's memory.": "490m² 사무실에서 구역 선택, 탐사, 지도 저장까지 전 과정을 실로봇으로 수행. 정책은 로봇 메모리의 1.4%만 사용",
+  "02 · Exploration": "02 · 탐사 비교",
+  "Revisits lowered trajectory error at the end of exploration in 7 of 10 paired runs.": "재방문으로 10쌍 중 7쌍에서 탐사 종료 시 위치 오차가 낮아짐",
+  "Exploration time and end-of-exploration trajectory error for ten paired Gazebo runs": "Gazebo 10쌍의 탐사 시간과 탐사 종료 시 위치 오차",
+  "Gazebo hall · Exploration time and end-of-exploration trajectory error, 10 paired runs.": "Gazebo 홀 · 10쌍의 탐사 시간과 탐사 종료 시 위치 오차",
+  "03 · Full mapping run": "03 · 전체 매핑",
+  "Skipping unneeded sweeps cut total mapping time by 28.4% and lowered final error from 0.144 to 0.110 m.": "불필요한 재주행을 생략해 전체 매핑 시간을 28.4% 줄이고 최종 오차를 0.144m에서 0.110m로 낮춤",
+  "Total mapping time and final trajectory error, baseline and proposed system": "기존 방식과 제안 시스템의 전체 매핑 시간과 최종 위치 오차",
+  "Gazebo hall · Total mapping time and final trajectory error.": "Gazebo 홀 · 전체 매핑 시간과 최종 위치 오차",
+  "Use the semantic map to detect moved equipment and remap only the affected zone.": "시맨틱 지도로 옮겨진 장비를 찾아 해당 구역만 다시 매핑"
 };
   const root = document.documentElement;
   const button = document.querySelector('.language-toggle');
