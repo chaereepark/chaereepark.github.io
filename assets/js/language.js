@@ -1081,7 +1081,11 @@
   "Gazebo hall · Total mapping time and final trajectory error.": "Gazebo 홀 · 전체 매핑 시간과 최종 위치 오차",
   "Use the semantic map to detect moved equipment and remap only the affected zone.": "시맨틱 지도로 옮겨진 장비를 찾아 해당 구역만 다시 매핑",
   "Gyro and wheel error on held-out robots before and after calibration, and simulated drift relative to the real robot": "보정 전후 검증용 로봇의 gyro·바퀴 오차와 실로봇 대비 시뮬레이션 오차",
-  "Fleet calibration · Sensor error on held-out robots (a, b) and simulated drift relative to the real robot (c).": "실로봇 데이터 보정 · 검증용 로봇의 센서 오차(a, b)와 실로봇 대비 시뮬레이션 오차(c)"
+  "Fleet calibration · Sensor error on held-out robots (a, b) and simulated drift relative to the real robot (c).": "실로봇 데이터 보정 · 검증용 로봇의 센서 오차(a, b)와 실로봇 대비 시뮬레이션 오차(c)",
+  "A rack moves, staff select the zone on the touchscreen, and the robot remaps it on its own; mapping time before and after": "랙이 옮겨지면 직원이 터치스크린에서 구역을 고르고 로봇이 스스로 다시 매핑. 전후 매핑 시간 비교",
+  "Auto remapping: staff select the changed zone, and the robot explores and saves the new map on its own.": "자동 재매핑: 직원이 바뀐 구역을 고르면 로봇이 스스로 탐사하고 새 지도를 저장",
+  "Position and heading error after 20 m for a noise-free simulation, the real robot and the calibrated simulation": "노이즈 없는 시뮬레이션, 실로봇, 보정한 시뮬레이션의 20m 주행 후 위치·방향 오차",
+  "Drift after 20 m on 28 held-out robots · The calibrated simulation drifts like the real robot.": "검증용 로봇 28대의 20m 주행 후 오차 · 보정한 시뮬레이션이 실로봇만큼 오차를 냄"
 };
   const root = document.documentElement;
   const button = document.querySelector('.language-toggle');
