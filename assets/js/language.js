@@ -1079,7 +1079,9 @@
   "Skipping unneeded sweeps cut total mapping time by 28.4% and lowered final error from 0.144 to 0.110 m.": "불필요한 재주행을 생략해 전체 매핑 시간을 28.4% 줄이고 최종 오차를 0.144m에서 0.110m로 낮춤",
   "Total mapping time and final trajectory error, baseline and proposed system": "기존 방식과 제안 시스템의 전체 매핑 시간과 최종 위치 오차",
   "Gazebo hall · Total mapping time and final trajectory error.": "Gazebo 홀 · 전체 매핑 시간과 최종 위치 오차",
-  "Use the semantic map to detect moved equipment and remap only the affected zone.": "시맨틱 지도로 옮겨진 장비를 찾아 해당 구역만 다시 매핑"
+  "Use the semantic map to detect moved equipment and remap only the affected zone.": "시맨틱 지도로 옮겨진 장비를 찾아 해당 구역만 다시 매핑",
+  "Gyro and wheel error on held-out robots before and after calibration, and simulated drift relative to the real robot": "보정 전후 검증용 로봇의 gyro·바퀴 오차와 실로봇 대비 시뮬레이션 오차",
+  "Fleet calibration · Sensor error on held-out robots (a, b) and simulated drift relative to the real robot (c).": "실로봇 데이터 보정 · 검증용 로봇의 센서 오차(a, b)와 실로봇 대비 시뮬레이션 오차(c)"
 };
   const root = document.documentElement;
   const button = document.querySelector('.language-toggle');
