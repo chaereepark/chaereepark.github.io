@@ -106,9 +106,9 @@ html[lang="ko"] .isaac-vid figcaption [lang="en"],html:not([lang="ko"]) .isaac-v
 <h1>RL-Based Autonomous Mapping and Remapping</h1>
 <article class="mapcase">
 <div class="map-lead"><figure id="robot-demo" class="study"><video style="width:100%;max-height:480px;display:block" controls autoplay muted loop playsinline preload="auto" src="media/experiments/remapping-robot.mp4"></video><figcaption><b class="fig-no">Fig. 1</b> Office beta test · Robot and live map on the touchscreen, 7.5× speed.</figcaption></figure>
-<div><ul class="tags"><li class="badge release-status">Mapping · Beta release</li><li class="badge">US Patent Filed</li><li>Active SLAM</li><li>Exploration</li><li>Obstacle avoidance</li><li>Gazebo</li><li>PPO</li></ul>
+<div><ul class="tags"><li class="badge release-status">Mapping · Beta release</li><li class="badge">US Patent Filed</li><li>Active SLAM</li><li>Exploration</li><li>Obstacle avoidance</li><li>Gazebo</li><li>PPO</li><li>Real-to-Sim</li><li>Sim-to-Real</li><li>Fleet Data</li></ul>
 <div class="tl">TL;DR</div>
-<ul class="facts case-summary"><li>Built autonomous mapping for a service robot: staff select a zone on the touchscreen, and the robot explores and remaps it on its own.</li><li>A PPO policy picks the next goal, including revisits that help SLAM correct drift. It runs onboard.</li><li>In Gazebo tests, it built more accurate maps and cut total mapping time by 28.4%.</li></ul></div></div>
+<ul class="facts case-summary"><li>Built autonomous mapping and zone remapping for service robots.</li><li>Calibrated Gazebo with fleet data from 87 robots and validated it on 28 more.</li><li>PPO exploration and conditional sweeps cut total mapping time by 28.4% in a Gazebo hall.</li></ul></div></div>
 <nav class="contents" aria-label="On this page"><a href="#problem">Problem definition</a><a href="#role">My role</a><a href="#approach">Method</a><a href="#results">Results</a></nav>
 <section class="project-section" id="problem"><h2>Problem definition</h2>
 <h3>Keeping factory maps up to date</h3>
@@ -156,6 +156,6 @@ html[lang="ko"] .isaac-vid figcaption [lang="en"],html:not([lang="ko"]) .isaac-v
     })();
   </script>
   <script src="assets/js/common.js?v=4"></script>
-  <script src="assets/js/language.js?v=34"></script>
+  <script src="assets/js/language.js?v=35"></script>
 </body>
 </html>
