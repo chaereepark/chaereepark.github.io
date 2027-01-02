@@ -988,7 +988,7 @@
   "02 · Real-to-sim calibration with fleet data": "02 · Fleet Data 기반 시뮬레이터 보정",
   "Reproduced fleet-measured wheel and gyro drift in Gazebo and validated it on 28 robots excluded from calibration. Fixing the simulated filter cut peak heading error from 79° to 8°.": "실측한 바퀴·자이로 오차를 Gazebo에 재현하고 보정에 쓰지 않은 28대로 검증. 시뮬레이터 필터를 고쳐 최대 방향 오차를 79°에서 8°로 줄임",
   "Sensor noise, odometry replay and calibration diagram": "센서 노이즈 모델과 추측항법 검증 과정",
-  "03 · Active SLAM with reinforcement learning": "03 · 강화학습 기반 Active SLAM",
+  "03 · Loop-closure-aware active SLAM with reinforcement learning": "03 · 강화학습 기반 Loop closure aware Active SLAM",
   "PPO chooses between an unexplored boundary and a previously visited location. Revisiting a known corridor can help SLAM correct drift before the map is complete.": "새 구역을 탐사할지, 지나온 곳으로 돌아가 누적 오차를 줄일지 PPO가 결정. 이전에 본 복도를 다시 인식하면 SLAM이 주행 궤적을 보정하는 루프 폐쇄가 가능해짐",
   "The policy selects only the next goal. In Gazebo, a separate rule requests a final sweep if the longest stretch without a loop constraint exceeds 40 m.": "학습 정책은 다음 목표만 선택. Gazebo에서는 루프 제약이 없는 최장 구간이 40m를 넘을 때만 별도 규칙으로 마무리 재주행을 수행",
   "Grid training and the loop closure approximation": "격자 시뮬레이터 학습과 루프 폐쇄 근사 방법",
