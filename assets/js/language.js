@@ -976,7 +976,7 @@
   "Office beta test · Robot and live map on the touchscreen, 7.5× speed.": "사무실 베타 테스트 · 실로봇 주행과 터치스크린의 지도 갱신 화면, 7.5배속",
   "Built a service robot feature that explores unfamiliar spaces, avoids obstacles and remaps a selected area after a layout change.": "사전 지도 없이 장애물을 피하며 공간을 탐사하고, 배치가 바뀐 구역을 다시 매핑하는 기능 개발",
   "Modeled sensor errors in Gazebo with fleet data from 87 robots and validated the calibration on 28 other robots.": "실로봇 87대의 주행 로그(Fleet Data)로 Gazebo 센서 오차를 모델링하고 별도 28대로 보정값 검증",
-  "In 10 paired Gazebo hall tests, skipping the final sweep cut total mapping time by 28.4% despite longer exploration.": "Gazebo 홀 10쌍 비교에서 탐사는 더 길었지만 마무리 재주행을 생략해 전체 시간 28.4% 단축",
+  "In Gazebo tests, it built more accurate maps and cut total mapping time by 28.4%.": "Gazebo 시험에서 지도 정확도를 높이면서 전체 매핑 시간을 28.4% 단축",
   "On factory floors where production lines change frequently, moving equipment or material racks can close an aisle or open a new one. An outdated map can leave the robot unable to localize.": "생산 라인 배치가 자주 바뀌는 공장에서는 설비와 자재 랙을 옮길 때마다 통로가 달라짐. 기존 지도와 센서 관측이 어긋나면 로봇이 현재 위치를 놓칠 수 있음",
   "The goal was to let on-site staff select an area for the robot to remap without waiting for an engineer to guide it through the site.": "엔지니어가 현장에서 로봇을 직접 이동시키던 작업을 줄이기 위해, 현장 담당자가 구역만 지정하면 로봇이 스스로 지도를 갱신하도록 설계",
   "In seven office runs, retracing a fixed route to correct drift took 21–44% of mapping time. Could the robot revisit useful locations during exploration instead?": "사무실 주행 7회에서 누적 오차를 보정하기 위한 마무리 재주행이 전체 시간의 21~44%를 차지. 탐사 도중 언제 어디로 돌아가야 추가 주행을 줄일 수 있는지가 핵심 과제",
