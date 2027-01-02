@@ -851,7 +851,6 @@
   "In Gazebo, Cartographer provided the actual pose graph.": "Gazebo에서는 Cartographer가 만든 실제 포즈 그래프를 사용",
   "Mapping time and trajectory error": "매핑 시간과 궤적 오차",
   "Compared nearest-frontier exploration with a fixed return route against learned exploration with selective returns. I aligned each final SLAM trajectory with Gazebo ground truth to measure absolute trajectory error (ATE).": "최근접 탐사와 고정 재주행을 기준으로 학습 정책과 선택적 재주행을 함께 적용한 결과를 비교. 최종 SLAM 궤적을 Gazebo 정답 궤적에 정렬해 절대 궤적 오차(ATE)를 측정",
-  "In a separate hall test, changing only the return rule saved 27.5% across 30 pairs and increased mean ATE by 2.7 cm. This accounts for much of the time saving seen with the combined system.": "탐사 정책을 그대로 두고 재주행 규칙만 바꾼 별도 홀 실험 30쌍에서도 시간이 27.5% 줄고 평균 ATE는 2.7cm 증가. 홀에서 시간을 아낀 주된 요인은 재주행을 줄인 것",
   "Checking the map against the walls": "벽 위치로 확인한 지도 정합도",
   "Compared 109 saved occupancy maps with the walls in the Gazebo world. I checked the original map, aligned the full map with ICP, then aligned 10 m tiles to isolate local distortion.": "저장한 점유 지도 109장을 Gazebo의 실제 벽 좌표와 대조. 원본, 지도 전체를 정합한 결과, 10m 구역별로 다시 정합한 결과를 비교해 전체 회전과 국소 왜곡을 구분",
   "Two hall maps were rotated by about 1° despite ATE values of just 6 cm and 10 cm. Checking the walls exposed errors that a trajectory score alone missed.": "홀에서 ATE가 각각 6cm와 10cm에 불과한 지도 두 장이 약 1°씩 돌아가 있었음. 궤적 오차만으로 놓치기 쉬운 지도의 회전을 벽 위치 비교로 확인",
