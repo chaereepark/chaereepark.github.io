@@ -949,6 +949,7 @@
   "Development environment": "개발 환경",
   "Docker, GPU servers, ROS 2 Nav2": "Docker, GPU 서버, ROS 2 Nav2",
   "Reverse-contact detection": "후진 접촉 감지",
+  "Robot test · The robot stops when it makes contact with a box while reversing.": "실로봇 테스트 · 후진 중 상자에 닿자 접촉을 감지하고 정지하는 모습",
   "Ongoing study": "실험 진행 중",
   "Floor Hazard Detection for Mobile Robots": "온디바이스 바닥 위험물 검출",
   "Mapped unexpected floor hazards that 2D lidar can miss": "2D 라이다가 놓치기 쉬운 바닥 위험물을 카메라로 찾아 지도에 반영",
